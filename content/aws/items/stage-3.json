@@ -1,0 +1,3572 @@
+{
+  "items": [
+    {
+      "id": "s3-data-validation-lambda-gap-01",
+      "concept": "data-validation-lambda",
+      "round_type": "architecture_gap",
+      "level": 1,
+      "domain": 1,
+      "stem": "Kestrel Ridge teams drop fine-tuning files for a Titan Text model into the incoming/ prefix of an S3 bucket. Some files are not valid JSONL or are missing the prompt or completion field, and they are only discovered when a customization job fails. Each file must be checked automatically as soon as it lands, without running servers. Which component fills the gap?",
+      "nodes": [
+        "Teams upload JSONL to S3 incoming/ prefix",
+        "S3 event notification (object created)",
+        "?",
+        "S3 validated/ prefix",
+        "Amazon Bedrock model customization job"
+      ],
+      "gap_index": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "An AWS Lambda function that parses each line and checks for the prompt and completion fields",
+          "correct": true,
+          "explanation": "Amazon S3 can send an event to Lambda when an object is created, so a function can check every new file as it lands. For non-conversational text models, each JSONL record needs a prompt field and a completion field, which the function can verify before copying the file onward."
+        },
+        {
+          "id": "b",
+          "text": "An Amazon Macie sensitive data discovery job on the bucket",
+          "correct": false,
+          "ref": "Amazon Macie",
+          "explanation": "Macie discovers sensitive data at rest in S3. It does not check whether each line is valid JSON with the fields a customization job needs."
+        },
+        {
+          "id": "c",
+          "text": "An S3 Lifecycle rule that transitions objects in incoming/ after one day",
+          "correct": false,
+          "ref": "S3 Lifecycle configuration",
+          "explanation": "Lifecycle rules move or expire objects on a schedule. They never open a file, so broken records would still reach the customization job."
+        },
+        {
+          "id": "d",
+          "text": "An Amazon Comprehend custom classifier trained on good and bad files",
+          "correct": false,
+          "ref": "Amazon Comprehend custom classification",
+          "explanation": "Comprehend classifies text by meaning. A format check (valid JSON per line, required fields present) is deterministic logic that belongs in a small validation function, not in a trained classifier."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html",
+      "evidence": "Amazon S3 can send an event to a Lambda Event Function when an object is created or deleted.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html",
+          "evidence": "Each dataset sample includes a prompt field containing the input text and a completion field with the expected output."
+        }
+      ],
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-data-validation-lambda-gap-02",
+      "concept": "data-validation-lambda",
+      "round_type": "architecture_gap",
+      "level": 2,
+      "domain": 1,
+      "stem": "A validation function checks each uploaded training file and writes a cleaned copy back to the same S3 bucket. Since launch, invocations have climbed without end even though no one is uploading. The design must keep a single bucket. Which trigger configuration fills the gap?",
+      "nodes": [
+        "Training data bucket",
+        "?",
+        "Validation Lambda function",
+        "Cleaned file written to clean/ prefix"
+      ],
+      "gap_index": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "An S3 event notification scoped to the incoming/ prefix only",
+          "correct": true,
+          "explanation": "When the function writes to the bucket that triggers it, it can invoke itself in a loop. Scoping the trigger to the prefix used for incoming objects means writes to clean/ do not fire the function again."
+        },
+        {
+          "id": "b",
+          "text": "An S3 event notification for all object-created events in the bucket",
+          "correct": false,
+          "ref": "Amazon S3 event notifications",
+          "explanation": "This is the configuration that causes the loop: every cleaned file the function writes is itself a new object that invokes the function again."
+        },
+        {
+          "id": "c",
+          "text": "An S3 Replication rule that copies new objects to the same bucket's clean/ prefix",
+          "correct": false,
+          "ref": "S3 Replication",
+          "explanation": "Replication copies objects; it does not invoke the validation code at all, so nothing would be checked."
+        },
+        {
+          "id": "d",
+          "text": "S3 Versioning enabled on the bucket",
+          "correct": false,
+          "ref": "S3 Versioning",
+          "explanation": "Versioning keeps prior versions of objects. Each write still creates an object-created event, so the loop continues."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html",
+      "evidence": "To avoid this, use two buckets, or configure the trigger to only apply to a prefix used for incoming objects.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-data-validation-lambda-strike-01",
+      "concept": "data-validation-lambda",
+      "round_type": "distractor_strike",
+      "level": 2,
+      "domain": 1,
+      "stem": "Several Amazon Nova fine-tuning jobs for Ridgeline have failed with data issues. Investigation shows that some support-chat transcripts in the dataset contain strings such as \"Bot:\" and \"[EOS]\" inside user prompts. The team wants these records caught as soon as files are uploaded to S3, before any job is submitted. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add an S3-triggered Lambda function that scans each record for Nova's reserved keywords and quarantines files that contain them",
+          "correct": true,
+          "explanation": "Nova treats terms such as User:, Bot:, Assistant:, System:, <image>, <video> and [EOS] as reserved; a prompt that contains them makes the training job fail. A function invoked on upload can find and quarantine those records before a job is submitted."
+        },
+        {
+          "id": "b",
+          "text": "Run an Amazon Macie job on the training bucket to flag the records",
+          "correct": false,
+          "ref": "Amazon Macie",
+          "reason_tag": "wrong-service",
+          "explanation": "Macie looks for sensitive data such as PII. It has no notion of Nova's reserved training keywords."
+        },
+        {
+          "id": "c",
+          "text": "Submit the job anyway and read the failure reason from the job details, then fix the file",
+          "correct": false,
+          "ref": "Amazon Bedrock model customization job",
+          "reason_tag": "misses-constraint",
+          "explanation": "The requirement is to catch bad records at upload time, before a job is submitted. Learning about them from a failed job is exactly what the team wants to stop."
+        },
+        {
+          "id": "d",
+          "text": "Increase the number of training epochs so the model learns to ignore the strings",
+          "correct": false,
+          "ref": "Model customization hyperparameters",
+          "reason_tag": "wrong-service",
+          "explanation": "Hyperparameters do not change how the dataset is validated. Records containing reserved keywords still make the job fail."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/nova/latest/userguide/fine-tune-prepare-data-understanding.html",
+      "evidence": "If a user prompt or system prompt starts with any of these keywords, or has these keywords anywhere in the prompt, your training job will fail due to data issues.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html",
+          "evidence": "Amazon S3 invokes your function asynchronously with an event that contains details about the object."
+        }
+      ],
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-data-validation-lambda-strike-02",
+      "concept": "data-validation-lambda",
+      "round_type": "distractor_strike",
+      "level": 3,
+      "domain": 1,
+      "stem": "Ridgeline is fine-tuning an Amazon Nova Understanding model on gear photos and short trail videos. Uploaded datasets often reference images in a separate media bucket, and some records mix an image and a video. The training data must stay private, and problems must be caught automatically on upload. What should the upload-time validation do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use an S3-triggered Lambda function to reject datasets whose media URIs point outside the dataset's bucket or that mix images and videos",
+          "correct": true,
+          "explanation": "Nova requires the images or videos to be in the same S3 bucket as the dataset, and a dataset can contain text with images or text with videos but not both. A function triggered on upload can enforce both rules before a job runs."
+        },
+        {
+          "id": "b",
+          "text": "Make the media bucket public so Amazon Bedrock can read the images wherever they are",
+          "correct": false,
+          "ref": "S3 Block Public Access",
+          "reason_tag": "insecure",
+          "explanation": "This exposes private training data. Access is granted through the Bedrock service role, and the same-bucket requirement still applies."
+        },
+        {
+          "id": "c",
+          "text": "Turn on Amazon Bedrock model invocation logging to capture the bad records",
+          "correct": false,
+          "ref": "Bedrock model invocation logging",
+          "reason_tag": "wrong-scope",
+          "explanation": "Invocation logging records inference requests and responses. It does not inspect training datasets sitting in S3."
+        },
+        {
+          "id": "d",
+          "text": "Set up S3 Cross-Region Replication from the media bucket to the dataset bucket",
+          "correct": false,
+          "ref": "S3 Cross-Region Replication",
+          "reason_tag": "misses-constraint",
+          "explanation": "Copying media does not check anything: records that mix images and videos would still pass, and nothing rejects a bad dataset on upload."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/nova/latest/userguide/fine-tune-prepare-data-understanding.html",
+      "evidence": "Dataset can't contain different media modalities.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/nova/latest/userguide/fine-tune-prepare-data-understanding.html",
+          "evidence": "The images or videos must be in the same Amazon S3 bucket as your dataset."
+        }
+      ],
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-data-validation-lambda-duel-01",
+      "concept": "data-validation-lambda",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 1,
+      "stem": "Ridgeline's validation function must check that each fine-tuning file has the record shape its target model expects. Sort each target to the record format the function should enforce.",
+      "duel": {
+        "left": "prompt and completion records",
+        "right": "Conversation records with a messages array"
+      },
+      "cards": [
+        {
+          "text": "Fine-tuning Amazon Titan Text G1 - Express to summarize trail reports.",
+          "answer": "left",
+          "explanation": "Titan Text G1 - Express is listed among the non-conversational models, whose samples use a prompt field and a completion field.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html",
+          "evidence": "The following non-conversational models are optimized for tasks like summarization, translation, and question answering:"
+        },
+        {
+          "text": "Fine-tuning Meta Llama 3.2 11B Instruct Vision on gear photos with questions and answers.",
+          "answer": "right",
+          "explanation": "Llama 3.2 11B Instruct Vision uses the Converse API format, so records need system, user and assistant messages.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html",
+          "evidence": "If a model uses the Converse API, your fine-tuning dataset must follow the Converse API message format and include system, user, and assistant messages."
+        },
+        {
+          "text": "Fine-tuning Meta Llama 3.1 8B Instruct for question answering on the product catalog.",
+          "answer": "left",
+          "explanation": "Llama 3.1 8B Instruct is listed among the non-conversational models that use prompt and completion samples.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html",
+          "evidence": "The following non-conversational models are optimized for tasks like summarization, translation, and question answering:"
+        },
+        {
+          "text": "Fine-tuning an Amazon Nova Understanding model, where the first turn must have the user role.",
+          "answer": "right",
+          "explanation": "Nova datasets use a messages array whose first turn starts with the user role and whose last turn is the assistant's response.",
+          "source_url": "https://docs.aws.amazon.com/nova/latest/userguide/fine-tune-prepare-data-understanding.html",
+          "evidence": "The first turn in messages should always start with \"role\": \"user\"."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html",
+      "evidence": "If a model uses the Converse API, your fine-tuning dataset must follow the Converse API message format and include system, user, and assistant messages.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/nova/latest/userguide/fine-tune-prepare-data-understanding.html",
+          "evidence": "Supported roles are user and assistant."
+        }
+      ],
+      "verified_on": "2026-12-14"
+    },
+    {
+      "id": "s3-data-validation-lambda-pressure-01",
+      "concept": "data-validation-lambda",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "pool": "session",
+      "response": "single",
+      "stem": "Ridgeline's reference files arrive in an S3 bucket throughout the day. A validation function must run on every new object automatically, without polling. What should invoke the function?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An Amazon S3 event notification for object-created events",
+          "correct": true,
+          "explanation": "S3 sends an event to the Lambda function when an object is created and invokes it asynchronously with details about the object, so no polling is needed."
+        },
+        {
+          "id": "b",
+          "text": "AWS CloudTrail management events for the bucket",
+          "correct": false,
+          "ref": "AWS CloudTrail management events",
+          "explanation": "Management events record control-plane operations such as bucket configuration changes, not individual object uploads."
+        },
+        {
+          "id": "c",
+          "text": "An Amazon S3 Inventory report",
+          "correct": false,
+          "ref": "Amazon S3 Inventory",
+          "explanation": "Inventory produces scheduled lists of objects. It does not invoke a function when each object arrives."
+        },
+        {
+          "id": "d",
+          "text": "Amazon S3 Storage Lens metrics",
+          "correct": false,
+          "ref": "Amazon S3 Storage Lens",
+          "explanation": "Storage Lens reports aggregate storage usage and activity. It does not trigger per-object processing."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html",
+      "evidence": "Amazon S3 invokes your function asynchronously with an event that contains details about the object.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-data-validation-lambda-pressure-02",
+      "concept": "data-validation-lambda",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 1,
+      "pool": "session",
+      "response": "multiple",
+      "stem": "A Lambda function validates support-chat datasets before they are used to fine-tune Anthropic Claude 3 Haiku in Amazon Bedrock. Which TWO checks match the documented requirements for this model? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each line is a JSON object with a messages array that alternates user and assistant roles",
+          "correct": true,
+          "explanation": "Claude 3 Haiku samples use a messages array with alternating user and assistant roles (plus an optional system message), one JSON object per line.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html",
+          "evidence": "Each dataset sample uses a messages array, with alternating roles of user and assistant."
+        },
+        {
+          "id": "b",
+          "text": "The dataset contains at least 32 records",
+          "correct": true,
+          "explanation": "The model requirements for Claude 3 Haiku list a minimum of 32 records.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html",
+          "evidence": "The records in it must conform to size requirements depending your model."
+        },
+        {
+          "id": "c",
+          "text": "Each record has a prompt field and a completion field",
+          "correct": false,
+          "ref": "Non-conversational fine-tuning format",
+          "explanation": "prompt and completion is the format for non-conversational models. Claude 3 Haiku uses the conversational messages format.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html",
+          "evidence": "If a model uses the Converse API, your fine-tuning dataset must follow the Converse API message format and include system, user, and assistant messages."
+        },
+        {
+          "id": "d",
+          "text": "The dataset contains at least 1,000 records",
+          "correct": false,
+          "ref": "Amazon Titan Multimodal Embeddings G1 dataset requirements",
+          "explanation": "1,000 is the minimum for Titan Multimodal Embeddings G1. Rejecting Haiku datasets below 1,000 would block valid data.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html",
+          "evidence": "The records in it must conform to size requirements depending your model."
+        },
+        {
+          "id": "e",
+          "text": "The file is a CSV with a header row naming the columns",
+          "correct": false,
+          "ref": "Amazon Bedrock training dataset format",
+          "explanation": "Training and validation datasets are .jsonl files with one JSON object per line, not CSV.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html",
+          "evidence": "To prepare training and validation datasets for your custom model, you create .jsonl files, where each line is a JSON object corresponding to a record."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html",
+      "evidence": "Each dataset sample uses a messages array, with alternating roles of user and assistant.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html",
+          "evidence": "To prepare training and validation datasets for your custom model, you create .jsonl files, where each line is a JSON object corresponding to a record."
+        }
+      ],
+      "verified_on": "2026-12-14"
+    },
+    {
+      "id": "s3-data-validation-lambda-pressure-03",
+      "concept": "data-validation-lambda",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 1,
+      "pool": "session",
+      "response": "single",
+      "stem": "Ridgeline's data team fine-tunes Amazon Nova models from datasets that partner teams upload to S3 at random times. Jobs keep failing hours after submission because of format errors. The team wants every upload checked against Nova's dataset rules within seconds, with as little custom code and infrastructure as possible. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trigger a Lambda function from S3 uploads that runs the dataset validation script AWS publishes for Nova and moves failing files to a quarantine prefix",
+          "correct": true,
+          "explanation": "AWS provides a dataset validation script for checking Nova datasets before a fine-tuning job. Running it in a Lambda function invoked by S3 checks each upload within seconds with no servers to manage."
+        },
+        {
+          "id": "b",
+          "text": "Run an EC2 instance with a cron job that downloads and checks all files every hour",
+          "correct": false,
+          "ref": "Amazon EC2",
+          "explanation": "It works, but it adds a server to patch and run, and files wait up to an hour instead of being checked within seconds."
+        },
+        {
+          "id": "c",
+          "text": "Submit every upload as a fine-tuning job immediately and delete the file if the job fails",
+          "correct": false,
+          "ref": "Amazon Bedrock model customization job",
+          "explanation": "This turns the expensive training job into the validator and still finds errors only after the job fails."
+        },
+        {
+          "id": "d",
+          "text": "Store the datasets in an S3 bucket with Object Lock so they cannot be changed after upload",
+          "correct": false,
+          "ref": "S3 Object Lock",
+          "explanation": "Object Lock prevents deletion or overwriting. It does not check the format, and it would block quarantining or fixing bad files."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/nova/latest/userguide/fine-tune-prepare-data-understanding.html",
+      "evidence": "To validate your dataset before submitting a fine-tuning job, you can use the dataset validation script available on GitHub.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html",
+          "evidence": "Amazon S3 can send an event to a Lambda Event Function when an object is created or deleted."
+        }
+      ],
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-data-validation-lambda-mock-01",
+      "concept": "data-validation-lambda",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 1,
+      "pool": "mock",
+      "response": "multiple",
+      "stem": "A company will fine-tune Meta Llama 3.2 11B Instruct Vision in Amazon Bedrock on product photos paired with questions and answers. A Lambda function validates each uploaded dataset before a job is created. Which TWO rules should the function enforce? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Records follow the Converse API message format with system, user and assistant messages",
+          "correct": true,
+          "explanation": "Llama 3.2 11B Instruct Vision is a Converse API format model, so its dataset must follow that message format.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html",
+          "evidence": "If a model uses the Converse API, your fine-tuning dataset must follow the Converse API message format and include system, user, and assistant messages."
+        },
+        {
+          "id": "b",
+          "text": "Images are in gif, jpeg, png or webp format",
+          "correct": true,
+          "explanation": "These are the supported image formats for Llama 3.2 11B and 90B Vision Instruct fine-tuning.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html",
+          "evidence": "Supported image formats for Meta Llama-3.2 11B Vision Instruct and Meta Llama-3.2 90B Vision Instruct include: gif, jpeg, png, and webp."
+        },
+        {
+          "id": "c",
+          "text": "Each record contains a prompt field and a completion field",
+          "correct": false,
+          "ref": "Non-conversational fine-tuning format",
+          "explanation": "prompt and completion is the non-conversational format. A Converse-format model needs the messages structure.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html",
+          "evidence": "If a model uses the Converse API, your fine-tuning dataset must follow the Converse API message format and include system, user, and assistant messages."
+        },
+        {
+          "id": "d",
+          "text": "Each image is up to 50 MB",
+          "correct": false,
+          "ref": "Amazon Titan Image Generator G1 dataset requirements",
+          "explanation": "50 MB is the Titan Image Generator limit. The input image size limit listed for the Llama 3.2 instruct models is 10 MB.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html",
+          "evidence": "The records in it must conform to size requirements depending your model."
+        },
+        {
+          "id": "e",
+          "text": "The dataset has at least 1,000 records",
+          "correct": false,
+          "ref": "Amazon Titan Multimodal Embeddings G1 dataset requirements",
+          "explanation": "1,000 is the minimum for Titan Multimodal Embeddings G1. Llama 3.2 lists a minimum of 100 training and validation records.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html",
+          "evidence": "The records in it must conform to size requirements depending your model."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html",
+      "evidence": "Supported image formats for Meta Llama-3.2 11B Vision Instruct and Meta Llama-3.2 90B Vision Instruct include: gif, jpeg, png, and webp.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html",
+          "evidence": "If a model uses the Converse API, your fine-tuning dataset must follow the Converse API message format and include system, user, and assistant messages."
+        }
+      ],
+      "verified_on": "2026-12-14"
+    },
+    {
+      "id": "s3-data-validation-lambda-mock-02",
+      "concept": "data-validation-lambda",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 1,
+      "pool": "mock",
+      "response": "single",
+      "stem": "A company validates training files with a Lambda function that is triggered by object-created events on an S3 bucket. The function writes a normalized copy of each file back into the same bucket. After deployment, Lambda invocations and costs rise continuously even though uploads have stopped. Which change fixes the problem with the least effort?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write normalized files to a second bucket, or limit the trigger to the prefix used for incoming files",
+          "correct": true,
+          "explanation": "The function triggers itself by writing to the bucket that invokes it. AWS recommends using two buckets or scoping the trigger to an incoming prefix."
+        },
+        {
+          "id": "b",
+          "text": "Lower the function timeout so each invocation ends sooner",
+          "correct": false,
+          "ref": "Lambda function timeout",
+          "explanation": "Shorter runs do not stop the loop: every written file still creates a new event that invokes the function."
+        },
+        {
+          "id": "c",
+          "text": "Turn on S3 Versioning for the bucket",
+          "correct": false,
+          "ref": "S3 Versioning",
+          "explanation": "Versioning keeps old versions of objects. New writes still raise object-created events, so the loop continues."
+        },
+        {
+          "id": "d",
+          "text": "Place an Amazon SQS queue between the bucket and the function",
+          "correct": false,
+          "ref": "Amazon SQS",
+          "explanation": "A queue buffers the events but still delivers one for every file the function writes, so the loop remains."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html",
+      "evidence": "If your Lambda Event Function uses the same bucket that triggers it, it could cause the function to run in a loop.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-transcribe-audio-processing-gap-01",
+      "concept": "transcribe-audio-processing",
+      "round_type": "architecture_gap",
+      "level": 1,
+      "domain": 1,
+      "stem": "Kestrel Ridge's support calls are transcribed so Ridgeline can learn from them, but brand names such as \"TrailHawk\" and \"Kestrel Ridge\" come out misspelled or split into common words. You need these specific terms recognized and displayed correctly. Which component fills the gap?",
+      "nodes": [
+        "Support call recordings in S3",
+        "?",
+        "Amazon Transcribe batch transcription job",
+        "Transcripts in S3",
+        "Ridgeline knowledge base"
+      ],
+      "gap_index": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A custom vocabulary table listing the brand names, referenced by the transcription job",
+          "correct": true,
+          "explanation": "Custom vocabularies tune recognition and formatting of specific words; the word-specific approach is the one AWS recommends for brand names and acronyms."
+        },
+        {
+          "id": "b",
+          "text": "A custom vocabulary filter that tags the brand names",
+          "correct": false,
+          "ref": "Amazon Transcribe custom vocabulary filter",
+          "explanation": "Vocabulary filters mask, remove or tag words that Transcribe already produced. They do not improve how a word is recognized in the first place."
+        },
+        {
+          "id": "c",
+          "text": "Speaker partitioning (diarization) on the job",
+          "correct": false,
+          "ref": "Amazon Transcribe speaker diarization",
+          "explanation": "Diarization labels which speaker said each part of the transcript. It does not change how product names are recognized."
+        },
+        {
+          "id": "d",
+          "text": "PII redaction on the job",
+          "correct": false,
+          "ref": "Amazon Transcribe PII redaction",
+          "explanation": "Redaction masks or removes personal information from transcripts. It has no effect on misrecognized brand names."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/transcribe/latest/dg/improving-accuracy.html",
+      "evidence": "This word-specific approach is most appropriate for correcting terms like brand names and acronyms.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-transcribe-audio-processing-gap-02",
+      "concept": "transcribe-audio-processing",
+      "round_type": "architecture_gap",
+      "level": 2,
+      "domain": 1,
+      "stem": "Ridgeline's trail-safety hotline produces thousands of hours of calls full of mountaineering jargon. Transcripts keep picking the wrong homophone for technical terms depending on context. The team has more than 50,000 words of accurate, human-corrected transcripts from past calls. Which component fills the gap?",
+      "nodes": [
+        "Hotline recordings in S3",
+        "Amazon Transcribe batch job",
+        "?",
+        "Accurate transcripts",
+        "Embeddings for the knowledge base"
+      ],
+      "gap_index": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "A custom language model trained on the corrected transcripts",
+          "correct": true,
+          "explanation": "Custom language models learn the context in which terms are used, which is what fixes wrong homophones. Accurate in-domain transcripts are the best training data, and more than 10,000 words of them is the ideal case."
+        },
+        {
+          "id": "b",
+          "text": "A custom vocabulary listing every jargon term",
+          "correct": false,
+          "ref": "Amazon Transcribe custom vocabulary",
+          "explanation": "A custom vocabulary boosts specific words but does not teach the context that decides between homophones. AWS notes custom language models can give significant improvements over vocabularies alone for large volumes of domain speech."
+        },
+        {
+          "id": "c",
+          "text": "A custom vocabulary filter that removes the wrong homophones",
+          "correct": false,
+          "ref": "Amazon Transcribe custom vocabulary filter",
+          "explanation": "A filter deletes, masks or tags exact words after recognition. Removing the wrong word leaves a gap instead of the right word."
+        },
+        {
+          "id": "d",
+          "text": "Automatic language identification on each job",
+          "correct": false,
+          "ref": "Amazon Transcribe language identification",
+          "explanation": "Language identification picks the spoken language; it does nothing for domain terms. It also can't be enabled in a request that uses a custom language model."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/transcribe/latest/dg/improving-accuracy.html",
+      "evidence": "If Amazon Transcribe is not correctly rendering technical terms or is using the incorrect homophone in your transcripts, you can create a custom language model that teaches Amazon Transcribe your domain-specific language.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-language-models.html",
+          "evidence": "If you have more than 10,000 words of accurate, in-domain transcript text, use it as training data."
+        }
+      ],
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-transcribe-audio-processing-strike-01",
+      "concept": "transcribe-audio-processing",
+      "round_type": "distractor_strike",
+      "level": 2,
+      "domain": 1,
+      "stem": "You are adding the tent model \"TrailHawk X2\" to Ridgeline's Amazon Transcribe custom vocabulary table so call transcripts show it exactly as written. Which entry should you add?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Phrase: TrailHawk-X.-two, DisplayAs: TrailHawk X2",
+          "correct": true,
+          "explanation": "The Phrase column takes no spaces (words joined by hyphens), spells out numbers, and writes pronounced letters with periods, like the V.X.-zero-two example. DisplayAs can contain spaces and digits and sets how the term appears in the transcript."
+        },
+        {
+          "id": "b",
+          "text": "Phrase: TrailHawk X2, DisplayAs left empty",
+          "correct": false,
+          "ref": "Custom vocabulary Phrase column",
+          "reason_tag": "misses-constraint",
+          "explanation": "The Phrase column cannot contain spaces or digits, so this row breaks the table's formatting rules."
+        },
+        {
+          "id": "c",
+          "text": "Phrase: TrailHawk-X.-two, with a SoundsLike pronunciation and no DisplayAs",
+          "correct": false,
+          "ref": "Custom vocabulary SoundsLike column",
+          "reason_tag": "misses-constraint",
+          "explanation": "SoundsLike is no longer supported and its values are ignored. Without DisplayAs, the output is taken from the Phrase column, so the transcript would not show TrailHawk X2."
+        },
+        {
+          "id": "d",
+          "text": "Add TrailHawk X2 to a custom vocabulary filter with the tag method",
+          "correct": false,
+          "ref": "Amazon Transcribe custom vocabulary filter",
+          "reason_tag": "wrong-service",
+          "explanation": "Vocabulary filters only mask, remove or tag exact matches of words already transcribed. They do not teach Transcribe a new term."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary-create-table.html",
+      "evidence": "If you want to include numbers in the Phrase column, you must spell them out.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary-create-table.html",
+          "evidence": "SoundsLike is no longer supported for Custom Vocabulary."
+        }
+      ],
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-transcribe-audio-processing-strike-02",
+      "concept": "transcribe-audio-processing",
+      "round_type": "distractor_strike",
+      "level": 3,
+      "domain": 1,
+      "stem": "Ridgeline's call transcription jobs use a custom language model for trail terminology. The team added a custom vocabulary with DisplayAs values for product names to the same requests. The vocabulary is READY, small, and in the same Region, yet the DisplayAs formatting never appears in the output. What explains this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Custom vocabulary effects such as DisplayAs are not applied when a custom language model is active in the same request",
+          "correct": true,
+          "explanation": "AWS documents that although the API accepts both in one request, custom vocabulary features such as DisplayAs are not applied to the output when a custom language model is active, for batch and streaming."
+        },
+        {
+          "id": "b",
+          "text": "The custom vocabulary must be created in a different Region from the language model",
+          "correct": false,
+          "ref": "Amazon Transcribe custom vocabulary Region",
+          "reason_tag": "misses-constraint",
+          "explanation": "A custom vocabulary must be in the same Region as the transcription, and the stem says it already is."
+        },
+        {
+          "id": "c",
+          "text": "The vocabulary file exceeds the 50 KB size limit",
+          "correct": false,
+          "ref": "Amazon Transcribe custom vocabulary quotas",
+          "reason_tag": "misses-constraint",
+          "explanation": "An oversized file would fail to process and never reach READY. The vocabulary is small and READY."
+        },
+        {
+          "id": "d",
+          "text": "Automatic language identification must be turned on for DisplayAs to work",
+          "correct": false,
+          "ref": "Amazon Transcribe language identification",
+          "reason_tag": "wrong-service",
+          "explanation": "Language identification is unrelated to DisplayAs, and it cannot be enabled in a request that includes a custom language model."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/transcribe/latest/dg/improving-accuracy.html",
+      "evidence": "Custom vocabulary features (such as the DisplayAs field) are not applied to transcription output when a custom language model is active in the same request.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-transcribe-audio-processing-duel-01",
+      "concept": "transcribe-audio-processing",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 1,
+      "stem": "Sort each Ridgeline transcription problem to the Amazon Transcribe feature that best fixes it.",
+      "duel": {
+        "left": "Custom vocabulary",
+        "right": "Custom language model"
+      },
+      "cards": [
+        {
+          "text": "A dozen brand names and acronyms are misspelled in otherwise good transcripts.",
+          "answer": "left",
+          "explanation": "The word-specific custom vocabulary is the approach AWS recommends for brand names and acronyms.",
+          "source_url": "https://docs.aws.amazon.com/transcribe/latest/dg/improving-accuracy.html",
+          "evidence": "This word-specific approach is most appropriate for correcting terms like brand names and acronyms."
+        },
+        {
+          "text": "Transcripts of guide-training calls pick 'flow' where the speaker meant 'floe', depending on context.",
+          "answer": "right",
+          "explanation": "Custom language models learn the context of terms, such as when to use 'floe' instead of 'flow'.",
+          "source_url": "https://docs.aws.amazon.com/transcribe/latest/dg/improving-accuracy.html",
+          "evidence": "For example, a custom language model can learn when to use 'floe' (ice floe) versus 'flow' (linear flow)."
+        },
+        {
+          "text": "You have about 1 GB of trail guides and accurate past transcripts to train from.",
+          "answer": "right",
+          "explanation": "Custom language models are trained on large volumes of domain-specific text, up to 2 GB of training data.",
+          "source_url": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-language-models.html",
+          "evidence": "If you have more than 10,000 words of accurate, in-domain transcript text, use it as training data."
+        },
+        {
+          "text": "Product codes must appear with digits, such as VX02, in the transcript output.",
+          "answer": "left",
+          "explanation": "A custom vocabulary table's DisplayAs column can include digits and controls how the entry is displayed.",
+          "source_url": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary-create-table.html",
+          "evidence": "Digits (0-9) are only supported in the DisplayAs column."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/transcribe/latest/dg/improving-accuracy.html",
+      "evidence": "Custom language models are designed to capture the context associated with terms.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary-create-table.html",
+          "evidence": "You can include digits (0-9) in this column."
+        }
+      ],
+      "verified_on": "2026-12-14"
+    },
+    {
+      "id": "s3-transcribe-audio-processing-pressure-01",
+      "concept": "transcribe-audio-processing",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "pool": "session",
+      "response": "single",
+      "stem": "Amazon Transcribe renders Kestrel Ridge's product names incorrectly in support-call transcripts, which pollutes Ridgeline's knowledge base. What should you create to fix these specific words?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A custom vocabulary",
+          "correct": true,
+          "explanation": "Custom vocabularies improve accuracy for specific words such as brand names, acronyms and proper nouns that Transcribe isn't rendering correctly."
+        },
+        {
+          "id": "b",
+          "text": "A custom vocabulary filter",
+          "correct": false,
+          "ref": "Amazon Transcribe custom vocabulary filter",
+          "explanation": "A vocabulary filter changes words after recognition by masking, removing or tagging them. It cannot make Transcribe recognize a name correctly."
+        },
+        {
+          "id": "c",
+          "text": "Speaker diarization",
+          "correct": false,
+          "ref": "Amazon Transcribe speaker diarization",
+          "explanation": "Diarization separates speakers in the output; it does not affect word recognition."
+        },
+        {
+          "id": "d",
+          "text": "PII redaction",
+          "correct": false,
+          "ref": "Amazon Transcribe PII redaction",
+          "explanation": "Redaction removes personal information. Product names are not PII and would still be wrong."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary.html",
+      "evidence": "These are generally domain-specific terms, such as brand names and acronyms, proper nouns, and words that Amazon Transcribe isn't rendering correctly.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-transcribe-audio-processing-pressure-02",
+      "concept": "transcribe-audio-processing",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 1,
+      "pool": "session",
+      "response": "multiple",
+      "stem": "You are preparing data to train an Amazon Transcribe custom language model for Ridgeline's trail-guide hotline. Which TWO practices follow AWS guidance? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use accurate transcripts of past hotline calls as the training data",
+          "correct": true,
+          "explanation": "Accurate transcripts are the best training data because they are in-domain: the same terms, usage and context as the audio.",
+          "source_url": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-language-models.html",
+          "evidence": "The best data for training a model are accurate transcripts."
+        },
+        {
+          "id": "b",
+          "text": "Keep the training data and the tuning data free of overlap",
+          "correct": true,
+          "explanation": "Training and tuning data should be unique; overlapping data can bias and skew the model.",
+          "source_url": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-language-models.html",
+          "evidence": "If you choose to include both data types, do not overlap your training and tuning data; training and tuning data should be unique."
+        },
+        {
+          "id": "c",
+          "text": "Put all 2 GB of text in the tuning data set",
+          "correct": false,
+          "ref": "Custom language model tuning data",
+          "explanation": "Tuning data is optional and limited to 200 MB. The bulk of the text, up to 2 GB, goes in the training data.",
+          "source_url": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-language-models.html",
+          "evidence": "Tuning data are not required to create a custom language model."
+        },
+        {
+          "id": "d",
+          "text": "Enable automatic language identification on jobs that use the model",
+          "correct": false,
+          "ref": "Amazon Transcribe language identification",
+          "explanation": "A request that includes a custom language model can't use language identification; you must specify the language code.",
+          "source_url": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-language-models.html",
+          "evidence": "Note that if you include a custom language model in your request, you can't enable language identification (you must specify a language code)."
+        },
+        {
+          "id": "e",
+          "text": "Rely on custom vocabulary DisplayAs entries in the same request to format product names",
+          "correct": false,
+          "ref": "Custom vocabulary DisplayAs",
+          "explanation": "DisplayAs rendering is not applied when a custom language model is active in the same request.",
+          "source_url": "https://docs.aws.amazon.com/transcribe/latest/dg/improving-accuracy.html",
+          "evidence": "Custom vocabulary features (such as the DisplayAs field) are not applied to transcription output when a custom language model is active in the same request."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-language-models.html",
+      "evidence": "The best data for training a model are accurate transcripts.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-language-models.html",
+          "evidence": "Overlapping data can bias and skew your custom language model, impacting its accuracy."
+        }
+      ],
+      "verified_on": "2026-12-14"
+    },
+    {
+      "id": "s3-transcribe-audio-processing-pressure-03",
+      "concept": "transcribe-audio-processing",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 1,
+      "pool": "session",
+      "response": "single",
+      "stem": "Kestrel Ridge's European support center has separate English and French phone lines. The team trained an en-US custom language model for gear terminology and wants it applied to English calls. A developer proposes turning on automatic language identification for all calls so each job picks the right language. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Set the language code explicitly for jobs from the English line and include the custom language model in those requests",
+          "correct": true,
+          "explanation": "A request that includes a custom language model can't use language identification; it must specify a language code. The phone line already tells you the language, so set it and apply the model."
+        },
+        {
+          "id": "b",
+          "text": "Enable language identification and attach the custom language model to every job",
+          "correct": false,
+          "ref": "Amazon Transcribe language identification",
+          "explanation": "Language identification can't be combined with a custom language model in the same request."
+        },
+        {
+          "id": "c",
+          "text": "Drop the custom language model and use a custom vocabulary so language identification can stay on",
+          "correct": false,
+          "ref": "Amazon Transcribe custom vocabulary",
+          "explanation": "This gives up the context learning the team trained for. Custom language models can produce significant accuracy improvements over custom vocabularies alone."
+        },
+        {
+          "id": "d",
+          "text": "Turn on speaker diarization so Transcribe can tell English and French speakers apart",
+          "correct": false,
+          "ref": "Amazon Transcribe speaker diarization",
+          "explanation": "Diarization labels different speakers. It does not set the language or let a custom language model be used."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-language-models.html",
+      "evidence": "Note that if you include a custom language model in your request, you can't enable language identification (you must specify a language code).",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-transcribe-audio-processing-mock-01",
+      "concept": "transcribe-audio-processing",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 1,
+      "pool": "mock",
+      "response": "single",
+      "stem": "A company is training an Amazon Transcribe custom language model for its field-service calls. It has only about 4,000 words of accurate in-domain transcripts, plus a large library of technical manuals. The first model is not accurate enough. How should the company prepare its data for the next model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add the technical manuals to the training data and reserve 10-25% of the in-domain transcripts as tuning data",
+          "correct": true,
+          "explanation": "With fewer than 10,000 words of in-domain transcripts and poor results, AWS suggests augmenting training data with domain-related text and reserving a small portion (10-25%) of the transcripts for tuning."
+        },
+        {
+          "id": "b",
+          "text": "Use the same transcripts as both training data and tuning data",
+          "correct": false,
+          "ref": "Custom language model tuning data",
+          "explanation": "Training and tuning data should not overlap; overlap can bias and skew the model."
+        },
+        {
+          "id": "c",
+          "text": "Replace the custom language model with a custom vocabulary listing every term in the manuals",
+          "correct": false,
+          "ref": "Amazon Transcribe custom vocabulary",
+          "explanation": "Vocabularies boost specific words but do not learn context, and each vocabulary file is limited to 50 KB."
+        },
+        {
+          "id": "d",
+          "text": "Upload only the technical manuals as tuning data and no training data",
+          "correct": false,
+          "ref": "Custom language model training data",
+          "explanation": "Training data teaches the model new terms and their context; tuning data only refines it and is not required. A model needs training data."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-language-models.html",
+      "evidence": "In this case, reserve a small portion (10-25%) of your in-domain transcript data to use as tuning data.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-transcribe-audio-processing-mock-02",
+      "concept": "transcribe-audio-processing",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 1,
+      "pool": "mock",
+      "response": "multiple",
+      "stem": "A developer is writing a custom vocabulary table file for Amazon Transcribe to improve recognition of product SKUs in calls transcribed in eu-west-1. Which TWO requirements must the file meet? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Include all four column headers and separate every column with a TAB or a comma",
+          "correct": true,
+          "explanation": "The table must contain the Phrase, SoundsLike, IPA and DisplayAs headers, and each column must be TAB or comma delimited, even when a column is empty.",
+          "source_url": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary-create-table.html",
+          "evidence": "Your table must contain all four column headers (Phrase, SoundsLike, IPA, and DisplayAs)."
+        },
+        {
+          "id": "b",
+          "text": "Spell out numbers in the Phrase column and use digits only in DisplayAs",
+          "correct": true,
+          "explanation": "Digits are only supported in the DisplayAs column; numbers in Phrase must be spelled out.",
+          "source_url": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary-create-table.html",
+          "evidence": "Digits (0-9) are only supported in the DisplayAs column."
+        },
+        {
+          "id": "c",
+          "text": "Separate the words of multi-word phrases with spaces in the Phrase column",
+          "correct": false,
+          "ref": "Custom vocabulary Phrase column",
+          "explanation": "Spaces are not allowed in the Phrase column; multiple words are joined with hyphens.",
+          "source_url": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary-create-table.html",
+          "evidence": "If your entry contains multiple words, separate each word with a hyphen (-)."
+        },
+        {
+          "id": "d",
+          "text": "Fill the IPA column with pronunciations to improve recognition",
+          "correct": false,
+          "ref": "Custom vocabulary IPA column",
+          "explanation": "IPA is no longer supported; any values in the column are ignored.",
+          "source_url": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary-create-table.html",
+          "evidence": "IPA is no longer supported for Custom Vocabulary."
+        },
+        {
+          "id": "e",
+          "text": "Create the vocabulary in us-east-1 and reference it from the eu-west-1 jobs",
+          "correct": false,
+          "ref": "Amazon Transcribe custom vocabulary Region",
+          "explanation": "A custom vocabulary must be created in the same AWS Region as the transcription that uses it.",
+          "source_url": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary.html",
+          "evidence": "To use a custom vocabulary, it must have been created in the same AWS Region as your transcription."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary-create-table.html",
+      "evidence": "Each column must be TAB or comma (,) delineated; this applies to every row in your custom vocabulary file.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary.html",
+          "evidence": "To use a custom vocabulary, it must have been created in the same AWS Region as your transcription."
+        }
+      ],
+      "verified_on": "2026-12-14"
+    },
+    {
+      "id": "s3-kb-chunking-strategies-gap-01",
+      "concept": "kb-chunking-strategies",
+      "round_type": "architecture_gap",
+      "level": 1,
+      "domain": 1,
+      "stem": "Ridgeline answers questions from long tent manuals stored in an Amazon Bedrock knowledge base. Small chunks match questions precisely, but the answers lose the surrounding setup steps the model needs. You want precise matching on small chunks while the model receives broader context. Which data source setting fills the gap?",
+      "nodes": [
+        "Tent manuals in S3",
+        "?",
+        "Embeddings model",
+        "Vector index",
+        "Retrieve results sent to the model"
+      ],
+      "gap_index": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Hierarchical chunking with parent and child chunk sizes",
+          "correct": true,
+          "explanation": "Hierarchical chunking retrieves the precise child chunks first, then replaces them with their broader parent chunks so the model gets more complete context."
+        },
+        {
+          "id": "b",
+          "text": "Fixed-size chunking with a small maximum token size",
+          "correct": false,
+          "ref": "Fixed-size chunking",
+          "explanation": "Small fixed chunks give precise matches but return only the small chunk, which is exactly the lost-context problem."
+        },
+        {
+          "id": "c",
+          "text": "Default chunking",
+          "correct": false,
+          "ref": "Default chunking",
+          "explanation": "Default chunking splits text into chunks of about 300 tokens and returns those chunks; it has no parent context to swap in."
+        },
+        {
+          "id": "d",
+          "text": "No chunking",
+          "correct": false,
+          "ref": "No chunking",
+          "explanation": "No chunking embeds each whole manual as one chunk, giving up the precise matching on small chunks."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+      "evidence": "During retrieval, the system initially retrieves child chunks, but replaces them with broader parent chunks so as to provide the model with more comprehensive context.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-kb-chunking-strategies-gap-02",
+      "concept": "kb-chunking-strategies",
+      "round_type": "architecture_gap",
+      "level": 2,
+      "domain": 1,
+      "stem": "Kestrel Ridge's trail guides must be split at each \"Trail segment\" heading so one chunk never covers two segments. No built-in Bedrock knowledge base chunking strategy splits on these headings. Which ingestion configuration fills the gap?",
+      "nodes": [
+        "Trail guides in S3 data source",
+        "Knowledge base ingestion job",
+        "?",
+        "Embeddings model",
+        "Vector index"
+      ],
+      "gap_index": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "No chunking plus a custom transformation Lambda function that splits on the headings, with an intermediate S3 bucket",
+          "correct": true,
+          "explanation": "For chunking logic the knowledge base doesn't support natively, choose no chunking and specify a Lambda function containing your logic, plus an S3 bucket the function reads from and writes chunked files back to."
+        },
+        {
+          "id": "b",
+          "text": "Semantic chunking with a high breakpoint percentile threshold",
+          "correct": false,
+          "ref": "Semantic chunking",
+          "explanation": "Semantic chunking splits where sentence meaning changes, not on your headings, so a chunk could still span two segments."
+        },
+        {
+          "id": "c",
+          "text": "Fixed-size chunking with 20% overlap",
+          "correct": false,
+          "ref": "Fixed-size chunking",
+          "explanation": "Fixed-size chunks cut by token count, and overlap deliberately repeats text across chunks, so segments would be mixed."
+        },
+        {
+          "id": "d",
+          "text": "Hierarchical chunking with a large parent chunk size",
+          "correct": false,
+          "ref": "Hierarchical chunking",
+          "explanation": "Parent and child chunks are sized by tokens, not by your headings, so large parents can easily cover two segments."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-custom-transformation.html",
+      "evidence": "Use the no chunking strategy option, while specifying a Lambda function that contains your chunking logic.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-kb-chunking-strategies-strike-01",
+      "concept": "kb-chunking-strategies",
+      "round_type": "distractor_strike",
+      "level": 2,
+      "domain": 1,
+      "stem": "Ridgeline's product manuals work well with fixed-size chunking. The team now wants each chunk tagged with the SKU of the product section it came from, so Retrieve can filter by SKU. Different sections of one file cover different SKUs. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep fixed-size chunking and add a custom transformation Lambda function that adds chunk-level SKU metadata",
+          "correct": true,
+          "explanation": "You can keep a built-in chunking strategy and reference a Lambda function; the knowledge base stores the pre-chunked files in S3 and calls the function to add chunk-level metadata."
+        },
+        {
+          "id": "b",
+          "text": "Switch to no chunking and reimplement fixed-size chunking in the Lambda function along with the tagging",
+          "correct": false,
+          "ref": "No chunking with custom transformation",
+          "reason_tag": "extra-overhead",
+          "explanation": "This works, but it rewrites chunking that the knowledge base already does well. Only the metadata step needs custom code."
+        },
+        {
+          "id": "c",
+          "text": "Add a .metadata.json file with a SKU attribute for each manual",
+          "correct": false,
+          "ref": "Knowledge base document metadata files",
+          "reason_tag": "wrong-scope",
+          "explanation": "A metadata file applies to the whole document. Sections of one manual cover different SKUs, so file-level metadata would tag every chunk with the same value."
+        },
+        {
+          "id": "d",
+          "text": "Switch to semantic chunking so chunks align with product sections",
+          "correct": false,
+          "ref": "Semantic chunking",
+          "reason_tag": "wrong-service",
+          "explanation": "Semantic chunking changes where text is split but adds no SKU metadata, so there is still nothing to filter on."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-custom-transformation.html",
+      "evidence": "In this case, the knowledge base will store parsed and pre-chunked files in the pre-defined S3 bucket, before calling your Lambda function for further adding chunk-level metadata.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-kb-chunking-strategies-strike-02",
+      "concept": "kb-chunking-strategies",
+      "round_type": "distractor_strike",
+      "level": 3,
+      "domain": 1,
+      "stem": "Ridgeline's trail guide knowledge base uses semantic chunking. Retrieval returns many tiny fragments that each miss part of the answer. The team wants fewer, larger chunks, still split at meaning boundaries, and must keep page numbers in citations for PDF guides. What should you change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Raise the breakpoint percentile threshold",
+          "correct": true,
+          "explanation": "A higher threshold requires sentences to be more distinguishable before they are split into different chunks, which results in fewer chunks and a typically larger average chunk size, while still splitting on meaning."
+        },
+        {
+          "id": "b",
+          "text": "Lower the maximum tokens setting",
+          "correct": false,
+          "ref": "Semantic chunking maximum tokens",
+          "reason_tag": "misses-constraint",
+          "explanation": "A lower maximum makes chunks smaller, the opposite of what is needed."
+        },
+        {
+          "id": "c",
+          "text": "Switch to no chunking so each guide stays whole",
+          "correct": false,
+          "ref": "No chunking",
+          "reason_tag": "misses-constraint",
+          "explanation": "With no chunking you cannot view page numbers in citations, which breaks a stated requirement, and the split at meaning boundaries is lost."
+        },
+        {
+          "id": "d",
+          "text": "Switch to default chunking",
+          "correct": false,
+          "ref": "Default chunking",
+          "reason_tag": "misses-constraint",
+          "explanation": "Default chunking produces chunks of about 300 tokens at sentence boundaries, not meaning boundaries, so the requirement to keep semantic splits is lost."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+      "evidence": "A higher threshold results in fewer chunks and typically larger average chunk size.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-kb-chunking-strategies-duel-01",
+      "concept": "kb-chunking-strategies",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 1,
+      "stem": "Sort each Ridgeline requirement to the Bedrock knowledge base chunking strategy it describes.",
+      "duel": {
+        "left": "Hierarchical chunking",
+        "right": "Semantic chunking"
+      },
+      "cards": [
+        {
+          "text": "Match on small chunks, but give the model the larger section each match came from.",
+          "answer": "left",
+          "explanation": "Hierarchical chunking retrieves child chunks and replaces them with broader parent chunks.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+          "evidence": "During retrieval, the system initially retrieves child chunks, but replaces them with broader parent chunks so as to provide the model with more comprehensive context."
+        },
+        {
+          "text": "Split guides where the meaning of the text changes, using sentence dissimilarity.",
+          "answer": "right",
+          "explanation": "Semantic chunking draws breakpoints using a percentile threshold of sentence distance or dissimilarity.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+          "evidence": "Semantic chunking is a natural language processing technique that divides text into meaningful chunks to enhance understanding and information retrieval."
+        },
+        {
+          "text": "Set a parent chunk size, a child chunk size and overlap tokens.",
+          "answer": "left",
+          "explanation": "Hierarchical chunking is configured with maximum parent and child token sizes and the overlap between them.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+          "evidence": "Parent: You set the maximum parent chunk token size."
+        },
+        {
+          "text": "Accept an extra charge because a foundation model is used during chunking.",
+          "answer": "right",
+          "explanation": "Semantic chunking has additional costs because it uses a foundation model.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+          "evidence": "There are additional costs to using semantic chunking due to its use of a foundation model."
+        },
+        {
+          "text": "Avoid it with an S3 vector bucket when combined chunk sizes exceed 8,000 tokens.",
+          "answer": "left",
+          "explanation": "AWS does not recommend hierarchical chunking with S3 vector buckets, where high token counts can hit metadata size limits.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+          "evidence": "When using high number of tokens for chunking (over 8000 tokens combined), you may run into metadata size limitations."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+      "evidence": "Hierarchical chunking involves organizing information into nested structures of child and parent chunks.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+          "evidence": "There are additional costs to using semantic chunking due to its use of a foundation model."
+        }
+      ],
+      "verified_on": "2026-12-14"
+    },
+    {
+      "id": "s3-kb-chunking-strategies-pressure-01",
+      "concept": "kb-chunking-strategies",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "pool": "session",
+      "response": "single",
+      "stem": "Kestrel Ridge's FAQ team already stores every question and answer as its own short file. They want the knowledge base to keep each file whole as a single chunk. Which chunking option should you choose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No chunking",
+          "correct": true,
+          "explanation": "With no chunking, each document is treated as a single chunk. AWS suggests pre-splitting documents into separate files first, which the team has already done."
+        },
+        {
+          "id": "b",
+          "text": "Default chunking",
+          "correct": false,
+          "ref": "Default chunking",
+          "explanation": "Default chunking splits content into chunks of about 300 tokens, so a file could be split."
+        },
+        {
+          "id": "c",
+          "text": "Fixed-size chunking",
+          "correct": false,
+          "ref": "Fixed-size chunking",
+          "explanation": "Fixed-size chunking splits by a token count you choose rather than keeping each file whole."
+        },
+        {
+          "id": "d",
+          "text": "Hierarchical chunking",
+          "correct": false,
+          "ref": "Hierarchical chunking",
+          "explanation": "Hierarchical chunking creates parent and child chunks, which adds structure the short files don't need."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+      "evidence": "You might want to pre-process your documents by splitting them into separate files before choosing no chunking as your chunking approach/strategy.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-kb-chunking-strategies-pressure-02",
+      "concept": "kb-chunking-strategies",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 1,
+      "pool": "session",
+      "response": "multiple",
+      "stem": "A teammate proposes switching Ridgeline's PDF gear manuals to the no chunking strategy. Which TWO consequences should you raise? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Citations can no longer show page numbers",
+          "correct": true,
+          "explanation": "If you choose no chunking, you cannot view page numbers in citations.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+          "evidence": "If you choose no chunking for your documents, you cannot view page number in citation or filter by the x-amz-bedrock-kb-document-page-number metadata field/attribute."
+        },
+        {
+          "id": "b",
+          "text": "Retrieve can no longer filter on the x-amz-bedrock-kb-document-page-number attribute",
+          "correct": true,
+          "explanation": "No chunking also removes the ability to filter by the page-number metadata attribute.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+          "evidence": "If you choose no chunking for your documents, you cannot view page number in citation or filter by the x-amz-bedrock-kb-document-page-number metadata field/attribute."
+        },
+        {
+          "id": "c",
+          "text": "Every chunk is capped at about 300 tokens",
+          "correct": false,
+          "ref": "Default chunking",
+          "explanation": "That describes default chunking. With no chunking each document is a single chunk.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+          "evidence": "Default chunking: Splits content into text chunks of approximately 300 tokens."
+        },
+        {
+          "id": "d",
+          "text": "Retrieved child chunks are replaced by their parent chunks",
+          "correct": false,
+          "ref": "Hierarchical chunking",
+          "explanation": "That is how hierarchical chunking works, not no chunking.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+          "evidence": "A hierarchical chunking system balances these needs by replacing retrieved child chunks with their parent chunks when appropriate."
+        },
+        {
+          "id": "e",
+          "text": "Ingestion incurs foundation model charges to find breakpoints",
+          "correct": false,
+          "ref": "Semantic chunking",
+          "explanation": "Foundation model charges apply to semantic chunking, not to no chunking.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+          "evidence": "There are additional costs to using semantic chunking due to its use of a foundation model."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+      "evidence": "If you choose no chunking for your documents, you cannot view page number in citation or filter by the x-amz-bedrock-kb-document-page-number metadata field/attribute.",
+      "verified_on": "2026-12-14"
+    },
+    {
+      "id": "s3-kb-chunking-strategies-pressure-03",
+      "concept": "kb-chunking-strategies",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 1,
+      "pool": "session",
+      "response": "single",
+      "stem": "To cut costs, Ridgeline moved its knowledge base to an Amazon S3 vector bucket. It uses hierarchical chunking with large parent and child chunks totaling more than 8,000 tokens, and ingestion now throws exceptions when populating the vector index. Retrieval quality from mid-sized chunks is acceptable. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Switch the data source to fixed-size chunking with a moderate maximum token size",
+          "correct": true,
+          "explanation": "Hierarchical chunking stores parent-child relationships as non-filterable metadata in S3 Vectors, and high token counts can exceed the per-vector metadata limit. AWS does not recommend hierarchical chunking with S3 vector buckets."
+        },
+        {
+          "id": "b",
+          "text": "Increase the parent chunk size so fewer parent chunks are created",
+          "correct": false,
+          "ref": "Hierarchical chunking parent size",
+          "explanation": "Larger parents mean more context stored per vector, which pushes metadata further over the limit."
+        },
+        {
+          "id": "c",
+          "text": "Make AMAZON_BEDROCK_TEXT a filterable metadata key on the vector index",
+          "correct": false,
+          "ref": "S3 Vectors non-filterable metadata keys",
+          "explanation": "AWS says to add AMAZON_BEDROCK_TEXT and AMAZON_BEDROCK_METADATA as non-filterable keys. Making them filterable does not reduce metadata size."
+        },
+        {
+          "id": "d",
+          "text": "Switch the embeddings to binary vectors to shrink each record",
+          "correct": false,
+          "ref": "Binary vector embeddings",
+          "explanation": "S3 Vectors supports only floating-point embeddings, and the problem is metadata size, not vector size."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+      "evidence": "Hierarchical chunking is not recommended when using S3 vector bucket as your vector store.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+          "evidence": "Amazon S3 Vectors only support floating-point embeddings."
+        }
+      ],
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-kb-chunking-strategies-mock-01",
+      "concept": "kb-chunking-strategies",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 1,
+      "pool": "mock",
+      "response": "single",
+      "stem": "A company's knowledge base ingests product specification sheets with large tables, parsed into markdown by a foundation model parser. When a query matches one row, retrieval returns the entire table, which crowds the prompt. The company wants chunk-level results for table content. What should it do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Choose no chunking and chunk the table content in a custom transformation Lambda function",
+          "correct": true,
+          "explanation": "For parsed content with tables, a matching chunk can be replaced by the full table. AWS says to choose no chunking and chunk the content yourself in a custom transformation Lambda function to get chunk-level results."
+        },
+        {
+          "id": "b",
+          "text": "Switch to hierarchical chunking with small child chunks",
+          "correct": false,
+          "ref": "Hierarchical chunking",
+          "explanation": "The table-context behavior applies to every strategy that sets a maximum token limit, including hierarchical, and hierarchical itself swaps in larger parents."
+        },
+        {
+          "id": "c",
+          "text": "Switch to semantic chunking",
+          "correct": false,
+          "ref": "Semantic chunking",
+          "explanation": "Semantic chunking also sets a maximum token limit, so a match in a table can still be replaced by the full table."
+        },
+        {
+          "id": "d",
+          "text": "Lower numberOfResults in the Retrieve request",
+          "correct": false,
+          "ref": "Retrieve numberOfResults",
+          "explanation": "Fewer results still return whole tables for the ones that match; it does not change what each result contains."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+      "evidence": "To return chunk-level results for table content, choose no chunking and chunk the content yourself in a custom transformation Lambda function.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-kb-chunking-strategies-mock-02",
+      "concept": "kb-chunking-strategies",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 1,
+      "pool": "mock",
+      "response": "multiple",
+      "stem": "A developer is writing a custom transformation Lambda function for an Amazon Bedrock knowledge base data source. Which TWO statements about how the function works are correct? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "The function writes its chunked files back to the intermediate S3 bucket and returns references to them",
+          "correct": true,
+          "explanation": "After chunking, the function writes chunked files into the same bucket and returns references for the knowledge base to process further.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-custom-transformation.html",
+          "evidence": "After chunking, your Lambda function will write back chunked files into the same bucket and return references for the knowledge base for further processing."
+        },
+        {
+          "id": "b",
+          "text": "Chunk-level metadata the function adds overrides file-level metadata when keys collide",
+          "correct": true,
+          "explanation": "Chunk-level metadata takes precedence and overwrites file-level metadata in case of collisions.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-custom-transformation.html",
+          "evidence": "Please note that chunk-level metadata take precedence and overwrite file-level metadata, in case of any collisions."
+        },
+        {
+          "id": "c",
+          "text": "The function returns the chunk text inline in its response payload",
+          "correct": false,
+          "ref": "Custom transformation output format",
+          "explanation": "The output format returns outputFiles with S3 locations and content batch keys, not the chunk text itself.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-custom-transformation.html",
+          "evidence": "After chunking, your Lambda function will write back chunked files into the same bucket and return references for the knowledge base for further processing."
+        },
+        {
+          "id": "d",
+          "text": "The function runs before parsing when stepToApply is set to PRE_PARSING",
+          "correct": false,
+          "ref": "Custom transformation stepToApply",
+          "explanation": "The documented stepToApply value is POST_CHUNKING.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-custom-transformation.html",
+          "evidence": "In this case, the knowledge base will store parsed and pre-chunked files in the pre-defined S3 bucket, before calling your Lambda function for further adding chunk-level metadata."
+        },
+        {
+          "id": "e",
+          "text": "When a web connector is used, the function receives the raw HTML of each page",
+          "correct": false,
+          "ref": "Web crawler data source",
+          "explanation": "With web connectors, markdown text is passed to the Lambda function instead of HTML.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-custom-transformation.html",
+          "evidence": "If web connectors are used, a markdown text is passed to Lambda instead of HTML."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-custom-transformation.html",
+      "evidence": "After chunking, your Lambda function will write back chunked files into the same bucket and return references for the knowledge base for further processing.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-custom-transformation.html",
+          "evidence": "Please note that chunk-level metadata take precedence and overwrite file-level metadata, in case of any collisions."
+        }
+      ],
+      "verified_on": "2026-12-14"
+    },
+    {
+      "id": "s3-embedding-batch-sqs-lambda-gap-01",
+      "concept": "embedding-batch-sqs-lambda",
+      "round_type": "architecture_gap",
+      "level": 1,
+      "domain": 1,
+      "stem": "Ridgeline re-embeds 20,000 trail guides by queuing one SQS message per guide. A Lambda function receives messages in batches and calls an embeddings model for each. When one guide fails, the whole batch is retried and guides that already succeeded are embedded again. Which event source mapping setting fills the gap?",
+      "nodes": [
+        "Amazon SQS queue (one message per guide)",
+        "Lambda event source mapping with ?",
+        "Lambda function calls embeddings model",
+        "Function returns batchItemFailures"
+      ],
+      "gap_index": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "FunctionResponseTypes set to ReportBatchItemFailures",
+          "correct": true,
+          "explanation": "Turning on ReportBatchItemFailures lets the function return a partial batch response, so only the failed messages become visible again instead of the whole batch."
+        },
+        {
+          "id": "b",
+          "text": "A batch window (MaximumBatchingWindowInSeconds)",
+          "correct": false,
+          "ref": "SQS event source mapping batch window",
+          "explanation": "The batch window controls how long Lambda gathers records before invoking the function. It does not change which messages are retried after a failure."
+        },
+        {
+          "id": "c",
+          "text": "Maximum concurrency",
+          "correct": false,
+          "ref": "SQS event source mapping maximum concurrency",
+          "explanation": "Maximum concurrency limits how many concurrent function invocations the event source can start. Failed batches are still retried whole."
+        },
+        {
+          "id": "d",
+          "text": "Filter criteria",
+          "correct": false,
+          "ref": "Lambda event filtering",
+          "explanation": "Filter criteria decide which messages are sent to the function at all. They do not affect retries after processing."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html",
+      "evidence": "To turn on partial batch responses, specify ReportBatchItemFailures for the FunctionResponseTypes action when configuring your event source mapping.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-embedding-batch-sqs-lambda-gap-02",
+      "concept": "embedding-batch-sqs-lambda",
+      "round_type": "architecture_gap",
+      "level": 2,
+      "domain": 1,
+      "stem": "A handful of corrupted trail guides fail embedding every time. Their messages keep returning to Ridgeline's SQS queue and are retried indefinitely, wasting invocations. The team wants such messages moved aside for inspection after a few attempts, while transient failures still get retried. Which component fills the gap?",
+      "nodes": [
+        "Amazon SQS source queue",
+        "Lambda embedding function",
+        "?"
+      ],
+      "gap_index": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "A dead-letter queue set in the source queue's redrive policy with maxReceiveCount of at least 5",
+          "correct": true,
+          "explanation": "If a function fails to process a message multiple times, Amazon SQS can send it to a dead-letter queue. AWS recommends a maxReceiveCount of at least 5 so Lambda gets a few retries first."
+        },
+        {
+          "id": "b",
+          "text": "Filter criteria on the event source mapping that drop guides with errors",
+          "correct": false,
+          "ref": "Lambda event filtering",
+          "explanation": "Filtering happens before processing, based on message content. A corrupted guide only fails during embedding, so a filter can't know to drop it, and dropped messages are not kept for inspection."
+        },
+        {
+          "id": "c",
+          "text": "Maximum concurrency on the event source mapping",
+          "correct": false,
+          "ref": "SQS event source mapping maximum concurrency",
+          "explanation": "Limiting concurrency slows processing but the failing messages still return to the queue forever."
+        },
+        {
+          "id": "d",
+          "text": "A larger batch size on the event source mapping",
+          "correct": false,
+          "ref": "SQS event source mapping batch size",
+          "explanation": "Bigger batches change how many messages arrive per invocation; failing messages still cycle back indefinitely."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html",
+      "evidence": "We recommend setting the maxReceiveCount on your source queue's redrive policy to at least 5.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-embedding-batch-sqs-lambda-strike-01",
+      "concept": "embedding-batch-sqs-lambda",
+      "round_type": "distractor_strike",
+      "level": 2,
+      "domain": 1,
+      "stem": "Ridgeline's embedding pipeline uses an SQS standard queue with a Lambda batch size of 10. Occasional throttling on the embeddings model makes one message fail, and then all ten guides are embedded again. The team wants to keep batching for efficiency and only retry the failures. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Enable ReportBatchItemFailures and have the function return the IDs of failed messages in batchItemFailures",
+          "correct": true,
+          "explanation": "A partial batch response makes only the failed messages visible again, so successfully processed guides in the batch are not reprocessed."
+        },
+        {
+          "id": "b",
+          "text": "Set the batch size to 1",
+          "correct": false,
+          "ref": "SQS event source mapping batch size",
+          "reason_tag": "extra-overhead",
+          "explanation": "One message per invocation avoids reprocessing, but it gives up batching and multiplies invocations, which the team wants to avoid."
+        },
+        {
+          "id": "c",
+          "text": "Raise the function timeout above the queue's visibility timeout",
+          "correct": false,
+          "ref": "SQS visibility timeout",
+          "reason_tag": "misses-constraint",
+          "explanation": "If the function timeout exceeds the visibility timeout, messages can reappear while still being processed and be handled more than once, making duplicates worse."
+        },
+        {
+          "id": "d",
+          "text": "Catch any failure and raise an exception so Lambda retries the batch",
+          "correct": false,
+          "ref": "Lambda SQS error handling",
+          "reason_tag": "misses-constraint",
+          "explanation": "That is the current behavior: an error returns every message in the batch to the queue, including the ones that succeeded."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html",
+      "evidence": "To avoid reprocessing successfully processed messages in a failed batch, you can configure your event source mapping to make only the failed messages visible again.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-embedding-batch-sqs-lambda-strike-02",
+      "concept": "embedding-batch-sqs-lambda",
+      "round_type": "distractor_strike",
+      "level": 3,
+      "domain": 1,
+      "stem": "ReportBatchItemFailures is enabled on Ridgeline's SQS event source mapping, yet whenever one guide in a batch fails, every message in the batch is still retried. The handler loops over the records, calls the embeddings model, and lets any exception propagate. What should you change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Catch exceptions per message and return the failed messages' IDs as itemIdentifier values in batchItemFailures",
+          "correct": true,
+          "explanation": "If the function throws an exception, the entire batch is considered a failure. The code must catch errors and return the failed message IDs in a batchItemFailures response."
+        },
+        {
+          "id": "b",
+          "text": "Switch the source to a FIFO queue",
+          "correct": false,
+          "ref": "Amazon SQS FIFO queues",
+          "reason_tag": "wrong-service",
+          "explanation": "Queue type does not change this: an uncaught exception still fails the whole batch."
+        },
+        {
+          "id": "c",
+          "text": "Raise maxReceiveCount on the redrive policy",
+          "correct": false,
+          "ref": "SQS redrive policy",
+          "reason_tag": "wrong-scope",
+          "explanation": "maxReceiveCount controls when messages move to a dead-letter queue. It does not make Lambda retry only the failed messages."
+        },
+        {
+          "id": "d",
+          "text": "Return the failed messages' bodies in batchItemFailures",
+          "correct": false,
+          "ref": "batchItemFailures response",
+          "reason_tag": "misses-constraint",
+          "explanation": "The response must list message IDs as itemIdentifier values, not message bodies."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html",
+      "evidence": "If your function throws an exception, the entire batch is considered a complete failure.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html",
+          "evidence": "The batchItemFailures response must include a list of message IDs, as itemIdentifier JSON values."
+        }
+      ],
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-embedding-batch-sqs-lambda-duel-01",
+      "concept": "embedding-batch-sqs-lambda",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 1,
+      "stem": "Sort each requirement for Ridgeline's SQS-to-Lambda embedding pipeline to the feature that meets it.",
+      "duel": {
+        "left": "Partial batch response (ReportBatchItemFailures)",
+        "right": "Dead-letter queue (redrive policy)"
+      },
+      "cards": [
+        {
+          "text": "When 2 of 10 guides in a batch fail, only those 2 return to the queue.",
+          "answer": "left",
+          "explanation": "A partial batch response makes only the failed messages visible again.",
+          "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html",
+          "evidence": "You can configure your event source mapping to use partial batch responses to return only the failed messages back to the queue."
+        },
+        {
+          "text": "A guide that has failed five times is set aside for a person to inspect.",
+          "answer": "right",
+          "explanation": "After repeated failures, Amazon SQS can send a message to a dead-letter queue.",
+          "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html",
+          "evidence": "In addition, if your function fails to process a message multiple times, Amazon SQS can send it to a dead-letter queue."
+        },
+        {
+          "text": "The function returns a list of itemIdentifier values for the messages it could not embed.",
+          "answer": "left",
+          "explanation": "Failed message IDs are returned as itemIdentifier values in the batchItemFailures response.",
+          "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html",
+          "evidence": "The batchItemFailures response must include a list of message IDs, as itemIdentifier JSON values."
+        },
+        {
+          "text": "Set maxReceiveCount on the source queue.",
+          "answer": "right",
+          "explanation": "maxReceiveCount on the source queue's redrive policy decides when messages move to the dead-letter queue.",
+          "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html",
+          "evidence": "We recommend setting the maxReceiveCount on your source queue's redrive policy to at least 5."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html",
+      "evidence": "This is called a partial batch response.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html",
+          "evidence": "In addition, if your function fails to process a message multiple times, Amazon SQS can send it to a dead-letter queue."
+        }
+      ],
+      "verified_on": "2026-12-14"
+    },
+    {
+      "id": "s3-embedding-batch-sqs-lambda-pressure-01",
+      "concept": "embedding-batch-sqs-lambda",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "pool": "session",
+      "response": "single",
+      "stem": "Ridgeline's embedding function has a 60-second timeout and reads from an SQS queue with no batch window. What is the minimum visibility timeout AWS recommends for the queue?",
+      "options": [
+        {
+          "id": "a",
+          "text": "360 seconds",
+          "correct": true,
+          "explanation": "AWS recommends a visibility timeout of at least six times the function timeout, which gives Lambda room to retry if the function is throttled."
+        },
+        {
+          "id": "b",
+          "text": "30 seconds",
+          "correct": false,
+          "ref": "SQS visibility timeout",
+          "explanation": "The function timeout must be less than or equal to the visibility timeout; Lambda returns an error when creating the mapping otherwise."
+        },
+        {
+          "id": "c",
+          "text": "60 seconds",
+          "correct": false,
+          "ref": "SQS visibility timeout",
+          "explanation": "Equal to the function timeout is allowed, but it leaves no room for retries after throttling, so it is below the recommendation."
+        },
+        {
+          "id": "d",
+          "text": "120 seconds",
+          "correct": false,
+          "ref": "SQS visibility timeout",
+          "explanation": "Twice the function timeout is still below the recommended six times."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html",
+      "evidence": "To allow your function time to process each batch of records, set the source queue's visibility timeout to at least six times the configuration timeout on your function.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-embedding-batch-sqs-lambda-pressure-02",
+      "concept": "embedding-batch-sqs-lambda",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 1,
+      "pool": "session",
+      "response": "multiple",
+      "stem": "Catalog updates must be embedded in order per product, so Ridgeline uses an SQS FIFO queue with a Lambda event source mapping (not in provisioned mode). You want failed messages retried without reprocessing successful ones, while preserving order. Which TWO actions should you take? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Enable ReportBatchItemFailures on the event source mapping",
+          "correct": true,
+          "explanation": "ReportBatchItemFailures turns on partial batch responses so successfully processed messages are not made visible again.",
+          "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html",
+          "evidence": "To turn on partial batch responses, specify ReportBatchItemFailures for the FunctionResponseTypes action when configuring your event source mapping."
+        },
+        {
+          "id": "b",
+          "text": "Stop processing at the first failure and return that message and all unprocessed messages in batchItemFailures",
+          "correct": true,
+          "explanation": "With a FIFO queue, the function should stop after the first failure and return all failed and unprocessed messages, which preserves ordering.",
+          "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html",
+          "evidence": "If you're using this feature with a FIFO queue, your function should stop processing messages after the first failure and return all failed and unprocessed messages in batchItemFailures."
+        },
+        {
+          "id": "c",
+          "text": "Keep processing the rest of the batch after a failure and return only the failed message",
+          "correct": false,
+          "ref": "batchItemFailures response",
+          "explanation": "Later messages would be processed before the failed one is retried, breaking the order FIFO is meant to keep.",
+          "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html",
+          "evidence": "If you're using this feature with a FIFO queue, your function should stop processing messages after the first failure and return all failed and unprocessed messages in batchItemFailures."
+        },
+        {
+          "id": "d",
+          "text": "Raise the batch size to 100 to cut invocations",
+          "correct": false,
+          "ref": "SQS event source mapping batch size",
+          "explanation": "For a FIFO queue the maximum batch size is 10 unless the event source mapping uses provisioned mode.",
+          "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html",
+          "evidence": "For a FIFO queue, the maximum is 10, or 10,000 if the event source mapping uses provisioned mode."
+        },
+        {
+          "id": "e",
+          "text": "Throw an exception from the handler when any message fails",
+          "correct": false,
+          "ref": "Lambda SQS error handling",
+          "explanation": "An exception marks the entire batch as failed, so successful messages are retried too.",
+          "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html",
+          "evidence": "If you expect some messages to fail—and you don't want those failures to impact the message processing rate—return them in batchItemFailures instead of throwing an exception."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html",
+      "evidence": "This helps preserve the ordering of messages in your queue.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html",
+          "evidence": "For a FIFO queue, the maximum is 10, or 10,000 if the event source mapping uses provisioned mode."
+        }
+      ],
+      "verified_on": "2026-12-14"
+    },
+    {
+      "id": "s3-embedding-batch-sqs-lambda-pressure-03",
+      "concept": "embedding-batch-sqs-lambda",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 1,
+      "pool": "session",
+      "response": "single",
+      "stem": "Trail-guide messages are tiny, so Ridgeline wants each invocation of its embedding function (2-minute timeout) to handle 200 messages from an SQS standard queue. The configuration must be valid and follow AWS's visibility timeout guidance. Which configuration should you use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Batch size 200, batch window 5 seconds, queue visibility timeout of at least 12 minutes 5 seconds",
+          "correct": true,
+          "explanation": "A batch size over 10 needs a batch window of at least 1 second, and with a batch window AWS recommends a visibility timeout of six times the function timeout plus the batch window: 6 x 120 s + 5 s = 725 s."
+        },
+        {
+          "id": "b",
+          "text": "Batch size 200, batch window 0 seconds, visibility timeout 12 minutes",
+          "correct": false,
+          "ref": "SQS event source mapping batch window",
+          "explanation": "For a batch size over 10 you must set MaximumBatchingWindowInSeconds to at least 1 second."
+        },
+        {
+          "id": "c",
+          "text": "Batch size 200, batch window 5 seconds, visibility timeout 2 minutes",
+          "correct": false,
+          "ref": "SQS visibility timeout",
+          "explanation": "Two minutes only equals the function timeout and ignores the six-times-plus-batch-window recommendation, leaving no time for retries."
+        },
+        {
+          "id": "d",
+          "text": "Batch size 20,000, batch window 5 seconds, visibility timeout 15 minutes",
+          "correct": false,
+          "ref": "SQS event source mapping batch size",
+          "explanation": "For a standard queue the batch size can be up to 10,000 records."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html",
+      "evidence": "We recommend setting your queue's visibility timeout to six times your Event Function timeout, plus the value of MaximumBatchingWindowInSeconds.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html",
+          "evidence": "For a batch size over 10, you must also set the batch window (MaximumBatchingWindowInSeconds) to at least 1 second."
+        }
+      ],
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-embedding-batch-sqs-lambda-mock-01",
+      "concept": "embedding-batch-sqs-lambda",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 1,
+      "pool": "mock",
+      "response": "single",
+      "stem": "A company generates embeddings with a Lambda function that reads document messages from an SQS standard queue. During bulk loads Lambda scales out until the embeddings model starts throttling requests. The company wants to cap how many concurrent invocations the queue can drive, without causing Lambda throttling errors on the function. What should it configure?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Maximum concurrency on the SQS event source mapping",
+          "correct": true,
+          "explanation": "Maximum concurrency sets the maximum number of concurrent functions that the event source can invoke, capping load on the model at the source."
+        },
+        {
+          "id": "b",
+          "text": "Reserved concurrency of 1 on the function",
+          "correct": false,
+          "ref": "Lambda reserved concurrency",
+          "explanation": "AWS recommends at least five concurrent executions when you use reserved concurrency with SQS to reduce throttling errors; a value of 1 invites them."
+        },
+        {
+          "id": "c",
+          "text": "Provisioned mode together with maximum concurrency on the event source mapping",
+          "correct": false,
+          "ref": "SQS event source mapping provisioned mode",
+          "explanation": "Provisioned mode and maximum concurrency can't be used together; with provisioned mode you control concurrency through the maximum pollers setting."
+        },
+        {
+          "id": "d",
+          "text": "A batch size of 1 on the event source mapping",
+          "correct": false,
+          "ref": "SQS event source mapping batch size",
+          "explanation": "A smaller batch size does not cap concurrency; Lambda can still scale out and invoke more copies of the function."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html",
+      "evidence": "The maximum number of concurrent functions that the event source can invoke.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html",
+          "evidence": "Note: You cannot use Provisioned Mode and Maximum concurrency together."
+        }
+      ],
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-kb-vector-stores-gap-01",
+      "concept": "kb-vector-stores",
+      "round_type": "architecture_gap",
+      "level": 1,
+      "domain": 1,
+      "stem": "Kestrel Ridge's archive of old trail reports will be added to a Bedrock knowledge base. It is queried only a few times a day, sub-second responses are fine, and the team wants the lowest storage cost with no infrastructure to provision. Which vector store fills the gap?",
+      "nodes": [
+        "Trail report archive in S3",
+        "Bedrock knowledge base ingestion",
+        "?",
+        "Retrieve"
+      ],
+      "gap_index": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "An Amazon S3 vector bucket with a vector index",
+          "correct": true,
+          "explanation": "S3 Vectors provides cost-effective, durable vector storage with sub-second queries and no infrastructure to provision, and AWS positions it for infrequent query workloads."
+        },
+        {
+          "id": "b",
+          "text": "An Amazon Neptune Analytics graph with a vector search index",
+          "correct": false,
+          "ref": "Amazon Neptune Analytics (GraphRAG)",
+          "explanation": "Neptune Analytics is the GraphRAG option and allocates memory-optimized capacity (m-NCUs) to the graph, which is more than a rarely queried archive needs."
+        },
+        {
+          "id": "c",
+          "text": "An Amazon Aurora PostgreSQL cluster with pgvector",
+          "correct": false,
+          "ref": "Amazon Aurora PostgreSQL (pgvector)",
+          "explanation": "Aurora requires you to create and run a DB cluster, schema, table, indexes and a Secrets Manager secret, which conflicts with having no infrastructure to provision."
+        },
+        {
+          "id": "d",
+          "text": "An Amazon OpenSearch Service managed domain",
+          "correct": false,
+          "ref": "Amazon OpenSearch Service managed clusters",
+          "explanation": "A managed domain means sizing and running a cluster yourself, which conflicts with having no infrastructure to provision."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+      "evidence": "Amazon S3 Vectors is best suited for infrequent query workloads, and can help reduce costs when used in retrieval augmented generation (RAG) and semantic search applications.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-kb-vector-stores-strike-01",
+      "concept": "kb-vector-stores",
+      "round_type": "distractor_strike",
+      "level": 2,
+      "domain": 1,
+      "stem": "To shrink storage for Ridgeline's large product catalog, the team wants its Bedrock knowledge base to store binary vector embeddings instead of float32 embeddings. The team wants an AWS-managed option without running clusters. Which vector store should you choose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An Amazon OpenSearch Serverless vector search collection",
+          "correct": true,
+          "explanation": "OpenSearch Serverless and OpenSearch managed clusters are the only knowledge base vector stores that support binary vectors, and Serverless needs no cluster management."
+        },
+        {
+          "id": "b",
+          "text": "An Amazon S3 vector bucket",
+          "correct": false,
+          "ref": "Amazon S3 Vectors",
+          "reason_tag": "misses-constraint",
+          "explanation": "S3 Vectors supports only floating-point embeddings, so binary embeddings can't be stored."
+        },
+        {
+          "id": "c",
+          "text": "An Amazon Aurora PostgreSQL cluster with pgvector",
+          "correct": false,
+          "ref": "Amazon Aurora PostgreSQL (pgvector)",
+          "reason_tag": "misses-constraint",
+          "explanation": "Only the two OpenSearch options support binary vectors for knowledge bases, and Aurora also means running a DB cluster."
+        },
+        {
+          "id": "d",
+          "text": "An Amazon OpenSearch Service managed domain",
+          "correct": false,
+          "ref": "Amazon OpenSearch Service managed clusters",
+          "reason_tag": "extra-overhead",
+          "explanation": "A managed domain supports binary vectors (engine version 2.16 or later), but it is a cluster you size and run, which the team wants to avoid."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+      "evidence": "OpenSearch Serverless and Amazon OpenSearch Managed clusters are the only vector stores that support storing binary vectors.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-kb-vector-stores-duel-01",
+      "concept": "kb-vector-stores",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 1,
+      "stem": "Sort each setup step to the knowledge base vector store it belongs to.",
+      "duel": {
+        "left": "Amazon OpenSearch Serverless",
+        "right": "Amazon Aurora PostgreSQL"
+      },
+      "cards": [
+        {
+          "text": "Create a vector index with the faiss engine and map a text field and a Bedrock-managed metadata field.",
+          "answer": "left",
+          "explanation": "For OpenSearch Serverless you create a vector index (engine faiss) and add text and metadata mapping fields.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+          "evidence": "Make sure that the vector used for search is faiss. nmslib is not supported."
+        },
+        {
+          "text": "Create a table with a UUID primary key, a vector column, a text column for chunks and a JSON metadata column.",
+          "answer": "right",
+          "explanation": "Aurora setup uses a table with id, embedding, chunks and metadata columns.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+          "evidence": "You must create an index on the columns vector and text for your text and embeddings fields."
+        },
+        {
+          "text": "Create a GIN index on the custom_metadata column so metadata filtering is efficient.",
+          "answer": "right",
+          "explanation": "With Aurora's custom metadata field you must create a GIN index on that column.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+          "evidence": "If you're using the custom metadata field, you must also create a GIN index on this column."
+        },
+        {
+          "text": "Store binary vector embeddings to reduce storage.",
+          "answer": "left",
+          "explanation": "Only the OpenSearch vector stores support binary vectors.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+          "evidence": "OpenSearch Serverless and Amazon OpenSearch Managed clusters are the only vector stores that support storing binary vectors."
+        },
+        {
+          "text": "Provide a Secrets Manager secret ARN for the database credentials.",
+          "answer": "right",
+          "explanation": "Aurora setup needs an AWS Secrets Manager secret for the DB cluster, entered as credentialsSecretArn.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+          "evidence": "Credentials secret ARN – The Amazon Resource Name (ARN) of the secret that you created in AWS Secrets Manager that contains the username and password for a database user."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+      "evidence": "If you're using the custom metadata field, you must also create a GIN index on this column.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+          "evidence": "OpenSearch Serverless and Amazon OpenSearch Managed clusters are the only vector stores that support storing binary vectors."
+        }
+      ],
+      "verified_on": "2026-12-14"
+    },
+    {
+      "id": "s3-kb-vector-stores-pressure-01",
+      "concept": "kb-vector-stores",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 1,
+      "pool": "session",
+      "response": "single",
+      "stem": "You are creating your own OpenSearch Serverless vector index for Ridgeline's knowledge base. Embeddings come from Titan Text Embeddings V2 at 1,024 dimensions, and the team will use metadata filtering. How should the vector field be configured?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Engine faiss, 1,024 dimensions",
+          "correct": true,
+          "explanation": "The setup steps say to select faiss as the engine, and Titan V2 supports 1,024 dimensions. Metadata filtering on OpenSearch Serverless also requires a faiss index."
+        },
+        {
+          "id": "b",
+          "text": "Engine nmslib, 1,024 dimensions",
+          "correct": false,
+          "ref": "OpenSearch nmslib engine",
+          "explanation": "With an nmslib index you must create a new faiss index before you can use metadata filtering."
+        },
+        {
+          "id": "c",
+          "text": "Engine faiss, 1,536 dimensions",
+          "correct": false,
+          "ref": "Titan Embeddings G1 - Text dimensions",
+          "explanation": "1,536 is the dimension of Titan G1 Embeddings - Text. The index dimension must match the 1,024-dimension Titan V2 vectors."
+        },
+        {
+          "id": "d",
+          "text": "Engine faiss, 256 dimensions",
+          "correct": false,
+          "ref": "Titan Text Embeddings V2 dimensions",
+          "explanation": "Titan V2 can output 256 dimensions, but this pipeline produces 1,024-dimension vectors, which would not match the index."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+      "evidence": "If your knowledge base's vector index is in an OpenSearch Serverless vector store, check that the vector index is configured with the faiss engine.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+          "evidence": "Your choice of embeddings model and vector dimensions can affect the available vector store choices."
+        }
+      ],
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-kb-vector-stores-pressure-02",
+      "concept": "kb-vector-stores",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 1,
+      "pool": "session",
+      "response": "multiple",
+      "stem": "Ridgeline's knowledge base uses Aurora PostgreSQL (pgvector 0.8.0) with a custom_metadata JSONB column. Queries filtered on a narrow product category return fewer results than requested, and range filters on a numeric \"year\" key are slow. Which TWO changes should you make? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Enable HNSW iterative index scans at the database level",
+          "correct": true,
+          "explanation": "Without iterative scans, selective metadata filters can return fewer results than expected because filtering happens after the HNSW index scan. Iterative scans keep scanning until enough filtered results are found.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+          "evidence": "If you use metadata filtering with your knowledge base, we recommend enabling HNSW iterative index scans (requires pgvector 0.8.0 or later)."
+        },
+        {
+          "id": "b",
+          "text": "Create an expression index on the year key in custom_metadata",
+          "correct": true,
+          "explanation": "For frequent range filters over numeric metadata, AWS recommends an expression index on that specific key.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+          "evidence": "For example, if you use filters such as \"lessThan\": { \"key\": \"year\", \"value\": 1989 }, create an expression index on the year key."
+        },
+        {
+          "id": "c",
+          "text": "Drop the GIN index on custom_metadata to speed up writes",
+          "correct": false,
+          "ref": "PostgreSQL GIN index",
+          "explanation": "A GIN index on the custom metadata column is required when you use that field, and it is what makes metadata filtering efficient.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+          "evidence": "If you're using the custom metadata field, you must also create a GIN index on this column."
+        },
+        {
+          "id": "d",
+          "text": "Move the Aurora cluster to a separate analytics account",
+          "correct": false,
+          "ref": "Amazon Aurora",
+          "explanation": "The Aurora cluster must be in the same AWS account as the knowledge base.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+          "evidence": "The Aurora cluster must reside in the same AWS account as the one where the knowledge base is created for Amazon Bedrock."
+        },
+        {
+          "id": "e",
+          "text": "Rebuild the embedding index with the nmslib engine",
+          "correct": false,
+          "ref": "OpenSearch nmslib engine",
+          "explanation": "nmslib is an OpenSearch engine setting, not part of Aurora pgvector, which uses an HNSW index created with SQL.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+          "evidence": "Make sure that the vector used for search is faiss. nmslib is not supported."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+      "evidence": "Without iterative scans, selective metadata filters can return fewer results than expected because filtering is applied after the HNSW index scan.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+          "evidence": "If you frequently use range filters over numerical metadata, then to optimize performance, create an index for the specific key."
+        }
+      ],
+      "verified_on": "2026-12-14"
+    },
+    {
+      "id": "s3-kb-vector-stores-mock-01",
+      "concept": "kb-vector-stores",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 1,
+      "pool": "mock",
+      "response": "single",
+      "stem": "A company is creating an Amazon Bedrock knowledge base. Security policy requires that the vector store not be reachable over public networks, that the data stay in AWS services, and that the team not manage cluster capacity. Which vector store setup meets these requirements?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An OpenSearch Serverless vector search collection with VPC network access through a VPC endpoint",
+          "correct": true,
+          "explanation": "The setup guidance for a private collection is to choose VPC as the access type and select a VPC endpoint, and OpenSearch Serverless scales capacity automatically."
+        },
+        {
+          "id": "b",
+          "text": "An OpenSearch Service managed domain deployed inside a VPC",
+          "correct": false,
+          "ref": "Amazon OpenSearch Service managed clusters",
+          "explanation": "OpenSearch domains behind a VPC are not supported for knowledge bases, which require public access for managed domains, and domains need capacity management."
+        },
+        {
+          "id": "c",
+          "text": "A Pinecone index with its API key stored in AWS Secrets Manager",
+          "correct": false,
+          "ref": "Pinecone (third-party vector store)",
+          "explanation": "Pinecone is a third-party service; using it authorizes AWS to access an external source on your behalf, so the data leaves AWS services."
+        },
+        {
+          "id": "d",
+          "text": "An Aurora PostgreSQL cluster in a separate security account",
+          "correct": false,
+          "ref": "Amazon Aurora PostgreSQL (pgvector)",
+          "explanation": "The Aurora cluster must be in the same account as the knowledge base, and Aurora is a DB cluster the team would manage."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+      "evidence": "Then, in the Network access settings section, select VPC as the Access type and choose a VPC endpoint.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html",
+          "evidence": "OpenSearch domains that are behind a VPC are not supported for your Knowledge Base."
+        },
+        {
+          "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-scaling.html",
+          "evidence": "OpenSearch Serverless automatically scales compute capacity for your collections."
+        }
+      ],
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-dynamodb-vector-metadata-gap-01",
+      "concept": "dynamodb-vector-metadata",
+      "round_type": "architecture_gap",
+      "level": 1,
+      "domain": 1,
+      "stem": "Ridgeline's knowledge base returns up to 20 chunks, each tagged with a product_id. Live price and stock for those products live in a DynamoDB table keyed on product_id, which holds 400,000 items. You need all 20 products' attributes with as few requests and as little read capacity as possible. Which call fills the gap?",
+      "nodes": [
+        "Bedrock knowledge base Retrieve",
+        "Lambda collects product_id values",
+        "?",
+        "Prompt with chunks plus live price and stock"
+      ],
+      "gap_index": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "One BatchGetItem request with the 20 product_id keys",
+          "correct": true,
+          "explanation": "BatchGetItem returns the attributes of items you identify by primary key, up to 100 items per call, so it fetches exactly the 20 products in one request."
+        },
+        {
+          "id": "b",
+          "text": "A Scan with a FilterExpression on product_id",
+          "correct": false,
+          "ref": "DynamoDB Scan",
+          "explanation": "Scan reads every item in the table, and the filter is applied only after the read, so it consumes the same capacity as reading all 400,000 items."
+        },
+        {
+          "id": "c",
+          "text": "A parallel Scan with four segments",
+          "correct": false,
+          "ref": "DynamoDB parallel scan",
+          "explanation": "Splitting the Scan into segments speeds it up but still reads the whole table to find 20 items."
+        },
+        {
+          "id": "d",
+          "text": "Reading the table's DynamoDB stream",
+          "correct": false,
+          "ref": "DynamoDB Streams",
+          "explanation": "A stream holds recent item-level changes for up to 24 hours, not the current state of arbitrary products."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html",
+      "evidence": "You identify requested items by primary key.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html",
+          "evidence": "Therefore, a Scan consumes the same amount of read capacity, regardless of whether a filter expression is present."
+        }
+      ],
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-dynamodb-vector-metadata-gap-02",
+      "concept": "dynamodb-vector-metadata",
+      "round_type": "architecture_gap",
+      "level": 2,
+      "domain": 1,
+      "stem": "Kestrel Ridge's catalog lives in DynamoDB and changes every hour. Product embeddings and metadata are kept in a separate OpenSearch Serverless vector index, and discontinued gear must disappear from search results within minutes of the change. Which component fills the gap?",
+      "nodes": [
+        "DynamoDB catalog table",
+        "?",
+        "Lambda function",
+        "Update or delete the document in the vector index"
+      ],
+      "gap_index": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A DynamoDB stream on the table, consumed through a Lambda event source mapping",
+          "correct": true,
+          "explanation": "DynamoDB Streams captures every item-level change in near-real time, and a Lambda event source mapping sends those stream records to the function that updates the vector index."
+        },
+        {
+          "id": "b",
+          "text": "An hourly EventBridge Scheduler job that runs a full table Scan",
+          "correct": false,
+          "ref": "DynamoDB Scan",
+          "explanation": "A full Scan every hour reads every item to find a few changes and can leave discontinued gear visible for up to an hour."
+        },
+        {
+          "id": "c",
+          "text": "A DynamoDB Accelerator (DAX) cluster in front of the table",
+          "correct": false,
+          "ref": "DynamoDB Accelerator (DAX)",
+          "explanation": "DAX caches reads for the application. It does not deliver change events to the vector index."
+        },
+        {
+          "id": "d",
+          "text": "A global table replica in a second Region",
+          "correct": false,
+          "ref": "DynamoDB global tables",
+          "explanation": "A replica copies the table to another Region; the external vector index would still never hear about the changes."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html",
+      "evidence": "DynamoDB Streams captures a time-ordered sequence of item-level modifications in any DynamoDB table and stores this information in a log for up to 24 hours.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-dynamodb-eventsourcemapping.html",
+          "evidence": "Create an event source mapping to tell Lambda to send records from your stream to a Lambda Event Function."
+        }
+      ],
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-dynamodb-vector-metadata-strike-01",
+      "concept": "dynamodb-vector-metadata",
+      "round_type": "distractor_strike",
+      "level": 2,
+      "domain": 1,
+      "stem": "For gear-comparison answers, Ridgeline gathers 250 product IDs from retrieved chunks and sends them in one BatchGetItem request. The call fails with a ValidationException saying too many items were requested. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Split the keys into BatchGetItem requests of at most 100 keys each",
+          "correct": true,
+          "explanation": "BatchGetItem accepts up to 100 items per request; asking for more returns a ValidationException. Splitting the keys into groups of 100 or fewer fixes the error."
+        },
+        {
+          "id": "b",
+          "text": "Replace the call with a Scan and a FilterExpression on the 250 IDs",
+          "correct": false,
+          "ref": "DynamoDB Scan",
+          "reason_tag": "extra-overhead",
+          "explanation": "Scan reads the entire table in 1 MB pages to find 250 items, costing far more capacity and time than keyed reads."
+        },
+        {
+          "id": "c",
+          "text": "Set ConsistentRead to true on the request",
+          "correct": false,
+          "ref": "DynamoDB ConsistentRead",
+          "reason_tag": "wrong-service",
+          "explanation": "ConsistentRead switches to strongly consistent reads. It does not raise the 100-item limit."
+        },
+        {
+          "id": "d",
+          "text": "Retry the same 250-key request immediately in a loop",
+          "correct": false,
+          "ref": "DynamoDB BatchGetItem",
+          "reason_tag": "misses-constraint",
+          "explanation": "The request is invalid, not throttled. It will fail with the same ValidationException every time."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html",
+      "evidence": "If you request more than 100 items, BatchGetItem returns a ValidationException with the message \"Too many items requested for the BatchGetItem call.\"",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-dynamodb-vector-metadata-strike-02",
+      "concept": "dynamodb-vector-metadata",
+      "round_type": "distractor_strike",
+      "level": 3,
+      "domain": 1,
+      "stem": "During sales, Ridgeline's BatchGetItem calls for product metadata sometimes return fewer items than requested, with no error, and answers go out without prices. All requested products exist, and the table's provisioned throughput is near its limit at those times. What should the code do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Check UnprocessedKeys in each response and retry those keys with exponential backoff",
+          "correct": true,
+          "explanation": "When throughput is exceeded, BatchGetItem returns a partial result and lists the unread keys in UnprocessedKeys. AWS strongly recommends retrying them with exponential backoff."
+        },
+        {
+          "id": "b",
+          "text": "Sort the returned items to match the order of the requested keys",
+          "correct": false,
+          "ref": "DynamoDB BatchGetItem",
+          "reason_tag": "wrong-scope",
+          "explanation": "Items do come back in no particular order, but sorting cannot restore items that were never returned."
+        },
+        {
+          "id": "c",
+          "text": "Replace BatchGetItem with a Scan of the table",
+          "correct": false,
+          "ref": "DynamoDB Scan",
+          "reason_tag": "extra-overhead",
+          "explanation": "A Scan reads the whole table and uses far more read capacity, which makes throttling during peaks worse."
+        },
+        {
+          "id": "d",
+          "text": "Retry the unprocessed keys immediately in a tight loop",
+          "correct": false,
+          "ref": "DynamoDB BatchGetItem",
+          "reason_tag": "misses-constraint",
+          "explanation": "Immediate retries can keep failing because of throttling on the table; AWS recommends exponential backoff instead."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html",
+      "evidence": "If DynamoDB returns any unprocessed items, you should retry the batch operation on those items.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-dynamodb-vector-metadata-duel-01",
+      "concept": "dynamodb-vector-metadata",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 1,
+      "stem": "Sort each Ridgeline metadata task to the DynamoDB read operation that fits it.",
+      "duel": {
+        "left": "BatchGetItem",
+        "right": "Scan"
+      },
+      "cards": [
+        {
+          "text": "Fetch price and stock for the 15 product IDs attached to retrieved chunks.",
+          "answer": "left",
+          "explanation": "BatchGetItem retrieves items you identify by primary key, up to 100 per call.",
+          "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html",
+          "evidence": "You identify requested items by primary key."
+        },
+        {
+          "text": "Read every product once a week to rebuild all embeddings from scratch.",
+          "answer": "right",
+          "explanation": "Scan reads every item in a table or index, which is what a full rebuild needs.",
+          "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html",
+          "evidence": "A Scan operation in Amazon DynamoDB reads every item in a table or a secondary index."
+        },
+        {
+          "text": "Get up to 16 MB of data and 100 known items in one request.",
+          "answer": "left",
+          "explanation": "A single BatchGetItem can retrieve up to 16 MB of data and as many as 100 items.",
+          "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html",
+          "evidence": "A single operation can retrieve up to 16 MB of data, which can contain as many as 100 items."
+        },
+        {
+          "text": "Page through results 1 MB at a time using LastEvaluatedKey.",
+          "answer": "right",
+          "explanation": "Scan results are paginated in pages of 1 MB or less; LastEvaluatedKey becomes ExclusiveStartKey for the next request.",
+          "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html",
+          "evidence": "With pagination, the Scan results are divided into \"pages\" of data that are 1 MB in size (or less)."
+        },
+        {
+          "text": "A filter is applied only after the read, so it consumes the same capacity.",
+          "answer": "right",
+          "explanation": "A Scan's filter expression is applied after the Scan finishes, so read capacity is the same with or without it.",
+          "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html",
+          "evidence": "Therefore, a Scan consumes the same amount of read capacity, regardless of whether a filter expression is present."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html",
+      "evidence": "A single operation can retrieve up to 16 MB of data, which can contain as many as 100 items.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html",
+          "evidence": "A Scan operation in Amazon DynamoDB reads every item in a table or a secondary index."
+        }
+      ],
+      "verified_on": "2026-12-14"
+    },
+    {
+      "id": "s3-dynamodb-vector-metadata-pressure-01",
+      "concept": "dynamodb-vector-metadata",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "pool": "session",
+      "response": "single",
+      "stem": "Ridgeline must push every create, update and delete in its DynamoDB product table to a Lambda function that keeps the vector store in sync. Which DynamoDB feature provides these change records?",
+      "options": [
+        {
+          "id": "a",
+          "text": "DynamoDB Streams",
+          "correct": true,
+          "explanation": "When a stream is enabled, DynamoDB writes a stream record whenever an application creates, updates or deletes items, and Lambda can process those records."
+        },
+        {
+          "id": "b",
+          "text": "DynamoDB Accelerator (DAX)",
+          "correct": false,
+          "ref": "DynamoDB Accelerator (DAX)",
+          "explanation": "DAX is an in-memory read cache. It does not produce change records."
+        },
+        {
+          "id": "c",
+          "text": "BatchGetItem",
+          "correct": false,
+          "ref": "DynamoDB BatchGetItem",
+          "explanation": "BatchGetItem reads items you already know the keys of. It cannot tell you which items changed."
+        },
+        {
+          "id": "d",
+          "text": "Scan with a FilterExpression",
+          "correct": false,
+          "ref": "DynamoDB Scan",
+          "explanation": "A Scan reads the current items; it cannot see deletes and must read the whole table each time."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html",
+      "evidence": "Whenever an application creates, updates, or deletes items in the table, DynamoDB Streams writes a stream record with the primary key attributes of the items that were modified.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-dynamodb-vector-metadata-pressure-02",
+      "concept": "dynamodb-vector-metadata",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 1,
+      "pool": "session",
+      "response": "multiple",
+      "stem": "A Lambda function syncs Ridgeline's DynamoDB catalog changes to the vector store. It needs each item's previous and new attribute values to decide whether to update or remove a document, and batches that keep failing must be kept for investigation rather than lost. Which TWO configurations should you use? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Enable the stream with the NEW_AND_OLD_IMAGES view type",
+          "correct": true,
+          "explanation": "NEW_AND_OLD_IMAGES writes both the new and the old images of the item to the stream.",
+          "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html",
+          "evidence": "NEW_AND_OLD_IMAGES — Both the new and the old images of the item."
+        },
+        {
+          "id": "b",
+          "text": "Configure an on-failure destination (standard SQS queue or SNS topic) on the event source mapping",
+          "correct": true,
+          "explanation": "When Lambda discards a batch that is too old or has exhausted retries, it sends details about the batch to the on-failure destination.",
+          "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/services-dynamodb-eventsourcemapping.html",
+          "evidence": "On-failure destination – A standard SQS queue or standard SNS topic for records that can't be processed."
+        },
+        {
+          "id": "c",
+          "text": "Enable the stream with the KEYS_ONLY view type",
+          "correct": false,
+          "ref": "DynamoDB StreamViewType KEYS_ONLY",
+          "explanation": "KEYS_ONLY records only the key attributes, not the previous and new values the function needs.",
+          "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html",
+          "evidence": "Whenever an application creates, updates, or deletes items in the table, DynamoDB Streams writes a stream record with the primary key attributes of the items that were modified."
+        },
+        {
+          "id": "d",
+          "text": "Start with KEYS_ONLY and switch the stream's view type in place later if needed",
+          "correct": false,
+          "ref": "DynamoDB StreamViewType",
+          "explanation": "The StreamViewType cannot be edited once the stream is set up.",
+          "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html",
+          "evidence": "It is not possible to edit a StreamViewType once a stream has been setup."
+        },
+        {
+          "id": "e",
+          "text": "Create the Lambda trigger in a different Region from the table",
+          "correct": false,
+          "ref": "Lambda DynamoDB event source mapping",
+          "explanation": "Cross-Region triggers are not supported for DynamoDB event source mappings.",
+          "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html",
+          "evidence": "To read and process DynamoDB Streams records, your application must access a DynamoDB Streams endpoint in the same Region."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html",
+      "evidence": "NEW_AND_OLD_IMAGES — Both the new and the old images of the item.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-dynamodb-eventsourcemapping.html",
+          "evidence": "When Lambda discards a batch of records that's too old or has exhausted all retries, Lambda sends details about the batch to the queue or topic."
+        }
+      ],
+      "verified_on": "2026-12-14"
+    },
+    {
+      "id": "s3-dynamodb-vector-metadata-pressure-03",
+      "concept": "dynamodb-vector-metadata",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 1,
+      "pool": "session",
+      "response": "single",
+      "stem": "Kestrel Ridge is building a new gear-recommendation feature. Product descriptions, embeddings, price and stock all live in one DynamoDB table that uses on-demand capacity. The team wants similarity search filtered by stock, without operating a separate vector database or a replication pipeline. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Create a DynamoDB vector index on the embedding attribute with stock as an inline filter attribute, and query it with SearchVectors",
+          "correct": true,
+          "explanation": "DynamoDB vector indexes run similarity search on embeddings stored alongside operational data, removing the need for a separate vector database and a replication pipeline. The SearchSchema can include inline filter attributes."
+        },
+        {
+          "id": "b",
+          "text": "Stream table changes through Lambda into an OpenSearch Serverless collection and search there",
+          "correct": false,
+          "ref": "DynamoDB Streams with OpenSearch Serverless",
+          "explanation": "This works, but it is exactly the separate vector store and replication pipeline the team wants to avoid."
+        },
+        {
+          "id": "c",
+          "text": "Put a DynamoDB Accelerator (DAX) cluster in front of the table and send SearchVectors through it",
+          "correct": false,
+          "ref": "DynamoDB Accelerator (DAX)",
+          "explanation": "DAX does not support the SearchVectors operation; vector searches must go directly to DynamoDB."
+        },
+        {
+          "id": "d",
+          "text": "Switch the table to provisioned capacity before adding the vector index",
+          "correct": false,
+          "ref": "DynamoDB provisioned capacity",
+          "explanation": "Vector indexes use on-demand capacity only and require an on-demand table."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearch.html",
+      "evidence": "With vector indexes, you can store vector embeddings alongside your operational data in DynamoDB and perform similarity searches without needing a separate vector database.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearch.html",
+          "evidence": "DynamoDB Accelerator (DAX) does not support the SearchVectors operation."
+        }
+      ],
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-dynamodb-vector-metadata-mock-01",
+      "concept": "dynamodb-vector-metadata",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 1,
+      "pool": "mock",
+      "response": "multiple",
+      "stem": "A RAG application retrieves chunks from a vector store and then loads each chunk's document metadata (title, owner, last-reviewed date) from a DynamoDB table keyed on doc_id. The metadata step must be efficient and complete. Which TWO practices should the developer follow? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Call BatchGetItem with a ProjectionExpression that lists the needed attributes and includes doc_id",
+          "correct": true,
+          "explanation": "ProjectionExpression limits the attributes returned. Because DynamoDB returns items in no particular order, AWS suggests including the primary key in the projection so the response can be matched to each request.",
+          "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html",
+          "evidence": "To help parse the response by item, include the primary key values for the items in your request in the ProjectionExpression parameter."
+        },
+        {
+          "id": "b",
+          "text": "Retry any keys returned in UnprocessedKeys with exponential backoff",
+          "correct": true,
+          "explanation": "BatchGetItem can return a partial result; the unread keys appear in UnprocessedKeys and should be retried with exponential backoff.",
+          "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html",
+          "evidence": "If at least one of the items is successfully processed, then BatchGetItem completes successfully, while returning the keys of the unread items in UnprocessedKeys."
+        },
+        {
+          "id": "c",
+          "text": "Rely on items coming back in the same order as the requested keys",
+          "correct": false,
+          "ref": "DynamoDB BatchGetItem",
+          "explanation": "DynamoDB does not return items in any particular order.",
+          "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html",
+          "evidence": "When designing your application, keep in mind that DynamoDB does not return items in any particular order."
+        },
+        {
+          "id": "d",
+          "text": "Use a Scan with a FilterExpression on doc_id so that only matching items consume read capacity",
+          "correct": false,
+          "ref": "DynamoDB Scan",
+          "explanation": "A filter is applied after the Scan reads the data, so the Scan consumes the same read capacity with or without it.",
+          "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html",
+          "evidence": "Therefore, a Scan consumes the same amount of read capacity, regardless of whether a filter expression is present."
+        },
+        {
+          "id": "e",
+          "text": "List a doc_id twice in one request when two chunks share a document",
+          "correct": false,
+          "ref": "DynamoDB BatchGetItem",
+          "explanation": "Specifying the same key more than once in BatchGetItem results in a ValidationException; deduplicate the keys first.",
+          "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html",
+          "evidence": "BatchGetItem will result in a ValidationException if the same key is specified multiple times."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html",
+      "evidence": "To help parse the response by item, include the primary key values for the items in your request in the ProjectionExpression parameter.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html",
+          "evidence": "If DynamoDB returns any unprocessed items, you should retry the batch operation on those items."
+        }
+      ],
+      "verified_on": "2026-12-14"
+    },
+    {
+      "id": "s3-kb-retrieval-apis-gap-01",
+      "concept": "kb-retrieval-apis",
+      "round_type": "architecture_gap",
+      "level": 1,
+      "domain": 1,
+      "stem": "The web shop team wants Ridgeline to answer gear questions directly from the knowledge base, with citations to the source manuals, in a single API call and without writing their own prompt assembly. Which operation fills the gap?",
+      "nodes": [
+        "Ridgeline chat Lambda function",
+        "?",
+        "Knowledge base and foundation model",
+        "Answer with citations"
+      ],
+      "gap_index": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "RetrieveAndGenerate",
+          "correct": true,
+          "explanation": "RetrieveAndGenerate retrieves the most relevant chunks and generates a natural language response that includes citations to specific source chunks, all in one call."
+        },
+        {
+          "id": "b",
+          "text": "Retrieve",
+          "correct": false,
+          "ref": "Bedrock Agent Runtime Retrieve",
+          "explanation": "Retrieve returns only the matching chunks. The team would have to build the prompt and call a model themselves."
+        },
+        {
+          "id": "c",
+          "text": "InvokeModel",
+          "correct": false,
+          "ref": "Bedrock Runtime InvokeModel",
+          "explanation": "InvokeModel calls a model directly and never queries the knowledge base, so there is nothing to cite."
+        },
+        {
+          "id": "d",
+          "text": "GenerateQuery",
+          "correct": false,
+          "ref": "Bedrock Agent Runtime GenerateQuery",
+          "explanation": "GenerateQuery converts a natural language question into a query for a structured data store. It does not produce an answer."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html",
+      "evidence": "Includes citations to specific source chunks from the data.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-kb-retrieval-apis-strike-01",
+      "concept": "kb-retrieval-apis",
+      "round_type": "distractor_strike",
+      "level": 2,
+      "domain": 1,
+      "stem": "Ridgeline's support-tools team has its own carefully tuned prompt and calls the model through the Converse API. They only want the knowledge base passages that best match a question, to insert into that prompt. Which knowledge base operation should they call?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Retrieve",
+          "correct": true,
+          "explanation": "Retrieve returns the most relevant source chunks as an array, which the team can place in its own prompt before calling Converse."
+        },
+        {
+          "id": "b",
+          "text": "RetrieveAndGenerate",
+          "correct": false,
+          "ref": "Bedrock Agent Runtime RetrieveAndGenerate",
+          "reason_tag": "misses-constraint",
+          "explanation": "RetrieveAndGenerate also generates an answer with its own prompt template, which the team does not want; they only need the passages."
+        },
+        {
+          "id": "c",
+          "text": "RetrieveAndGenerateStream",
+          "correct": false,
+          "ref": "Bedrock Agent Runtime RetrieveAndGenerateStream",
+          "reason_tag": "misses-constraint",
+          "explanation": "This streams a generated answer. The team wants raw passages, not a generated response."
+        },
+        {
+          "id": "d",
+          "text": "GenerateQuery",
+          "correct": false,
+          "ref": "Bedrock Agent Runtime GenerateQuery",
+          "reason_tag": "wrong-service",
+          "explanation": "GenerateQuery is for turning questions into queries against a structured data store, not for returning passages."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html",
+      "evidence": "Retrieve – Retrieves the source chunks or images from your data that are most relevant to the query and returns them in the response as an array.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-kb-retrieval-apis-duel-01",
+      "concept": "kb-retrieval-apis",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 1,
+      "stem": "Sort each Ridgeline requirement to the knowledge base operation that supports it.",
+      "duel": {
+        "left": "Retrieve",
+        "right": "RetrieveAndGenerate"
+      },
+      "cards": [
+        {
+          "text": "Return the top matching chunks as an array for the team's own prompt.",
+          "answer": "left",
+          "explanation": "Retrieve returns the most relevant source chunks in an array.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html",
+          "evidence": "Retrieve – Retrieves the source chunks or images from your data that are most relevant to the query and returns them in the response as an array."
+        },
+        {
+          "text": "Return a written answer with citations to the source chunks.",
+          "answer": "right",
+          "explanation": "RetrieveAndGenerate generates a natural language response that includes citations.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html",
+          "evidence": "Includes citations to specific source chunks from the data."
+        },
+        {
+          "text": "Attach a guardrail through generationConfiguration.",
+          "answer": "right",
+          "explanation": "A guardrail is added in the generationConfiguration of a RetrieveAndGenerate request.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+          "evidence": "When you make a RetrieveAndGenerate request, include the guardrailConfiguration field within the generationConfiguration to use your guardrail with the request."
+        },
+        {
+          "text": "Set temperature and topP for the answer in textInferenceConfig.",
+          "answer": "right",
+          "explanation": "Inference parameters are supplied in the RetrieveAndGenerate call's inferenceConfig.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+          "evidence": "Within the inferenceConfig field is a textInferenceConfig field that contains the following parameters that you can:"
+        },
+        {
+          "text": "Break a complex question into sub-queries with QUERY_DECOMPOSITION.",
+          "answer": "right",
+          "explanation": "Query decomposition is set in the orchestrationConfiguration of a RetrieveAndGenerate request.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+          "evidence": "Query decomposition is a technique used to break down a complex queries into smaller, more manageable sub-queries."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html",
+      "evidence": "Retrieve – Retrieves the source chunks or images from your data that are most relevant to the query and returns them in the response as an array.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+          "evidence": "When you make a RetrieveAndGenerate request, include the guardrailConfiguration field within the generationConfiguration to use your guardrail with the request."
+        }
+      ],
+      "verified_on": "2026-12-14"
+    },
+    {
+      "id": "s3-kb-retrieval-apis-pressure-01",
+      "concept": "kb-retrieval-apis",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 1,
+      "pool": "session",
+      "response": "single",
+      "stem": "Ridgeline's trail guides carry a season metadata attribute in their .metadata.json files. Questions about winter routes often return summer guides. Only guides whose season is \"winter\" should be returned for these questions. What should you add to the Retrieve request?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A filter with equals on the season key in vectorSearchConfiguration",
+          "correct": true,
+          "explanation": "Metadata filters in the retrievalConfiguration restrict results to documents whose attributes match, such as season equals winter."
+        },
+        {
+          "id": "b",
+          "text": "A higher numberOfResults",
+          "correct": false,
+          "ref": "Retrieve numberOfResults",
+          "explanation": "More results only return more chunks, including more summer guides."
+        },
+        {
+          "id": "c",
+          "text": "overrideSearchType set to HYBRID",
+          "correct": false,
+          "ref": "Knowledge base hybrid search",
+          "explanation": "Hybrid search adds raw-text matching to semantic search, but it does not exclude documents by attribute."
+        },
+        {
+          "id": "d",
+          "text": "A reranking model",
+          "correct": false,
+          "ref": "Knowledge base reranking",
+          "explanation": "Reranking reorders retrieved results by relevance; summer guides can still appear in the results."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+      "evidence": "You can apply filters to document fields/attributes to help you further improve the relevancy of responses.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-kb-retrieval-apis-pressure-02",
+      "concept": "kb-retrieval-apis",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 1,
+      "pool": "session",
+      "response": "multiple",
+      "stem": "Ridgeline's knowledge base uses an OpenSearch Serverless vector index with a filterable text field. Questions that include exact product codes such as \"KR-TH2\" miss the right manual, and the best chunk often lands below weaker ones in the results. Which TWO changes should you make? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Set overrideSearchType to HYBRID in the retrieval configuration",
+          "correct": true,
+          "explanation": "Hybrid search combines vector search with searching the raw text, which helps exact codes; it is supported on OpenSearch Serverless with a filterable text field.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+          "evidence": "Hybrid – Combines searching vector embeddings (semantic search) with searching through the raw text."
+        },
+        {
+          "id": "b",
+          "text": "Add a reranking model to the query",
+          "correct": true,
+          "explanation": "A reranking model reranks the relevance of the documents retrieved, so the best chunk moves up.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html",
+          "evidence": "You can also use a reranking model when using Retrieve or RetrieveAndGenerate to rerank the relevance of documents retrieved during query."
+        },
+        {
+          "id": "c",
+          "text": "Move the index to an S3 vector bucket to enable hybrid search",
+          "correct": false,
+          "ref": "Amazon S3 Vectors",
+          "explanation": "Hybrid search is supported only for Amazon RDS, OpenSearch Serverless and MongoDB vector stores with a filterable text field; on other stores queries fall back to semantic search.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+          "evidence": "Hybrid search is only supported for Amazon RDS, OpenSearch Serverless, and MongoDB vector stores that contain a filterable text field."
+        },
+        {
+          "id": "d",
+          "text": "Set numberOfResults to 1",
+          "correct": false,
+          "ref": "Retrieve numberOfResults",
+          "explanation": "Returning one result keeps only the top-ranked chunk, which is often the wrong one in this scenario.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+          "evidence": "If you have configured hierarchical chunking for your chunking strategy, the numberOfResults parameter maps to the number of child chunks that the knowledge base will retrieve."
+        },
+        {
+          "id": "e",
+          "text": "Call GenerateQuery to rewrite the question first",
+          "correct": false,
+          "ref": "Bedrock Agent Runtime GenerateQuery",
+          "explanation": "GenerateQuery produces queries for structured data stores, not for an unstructured vector index.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html",
+          "evidence": "GenerateQuery – Converts natural language user queries into queries that are in a form suitable for the structured data store."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+      "evidence": "Hybrid search is only supported for Amazon RDS, OpenSearch Serverless, and MongoDB vector stores that contain a filterable text field.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html",
+          "evidence": "You can also use a reranking model when using Retrieve or RetrieveAndGenerate to rerank the relevance of documents retrieved during query."
+        }
+      ],
+      "verified_on": "2026-12-14"
+    },
+    {
+      "id": "s3-kb-retrieval-apis-mock-01",
+      "concept": "kb-retrieval-apis",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 1,
+      "pool": "mock",
+      "response": "single",
+      "stem": "A company's chat assistant answers from an Amazon Bedrock knowledge base. Users must see the answer appear as it is generated, with citations, and the developers want the least custom code. Which approach should they use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Call RetrieveAndGenerateStream",
+          "correct": true,
+          "explanation": "To stream responses from a knowledge base, AWS directs you to the RetrieveAndGenerateStream API, which keeps retrieval, generation and citations in one managed call."
+        },
+        {
+          "id": "b",
+          "text": "Call Retrieve, build a prompt, then call InvokeModelWithResponseStream",
+          "correct": false,
+          "ref": "Bedrock Runtime InvokeModelWithResponseStream",
+          "explanation": "This can stream, but the team must assemble prompts and citations themselves, which is more custom code."
+        },
+        {
+          "id": "c",
+          "text": "Call RetrieveAndGenerate",
+          "correct": false,
+          "ref": "Bedrock Agent Runtime RetrieveAndGenerate",
+          "explanation": "RetrieveAndGenerate returns the full response at once rather than streaming it."
+        },
+        {
+          "id": "d",
+          "text": "Call AgenticRetrieveStream",
+          "correct": false,
+          "ref": "Bedrock Agent Runtime AgenticRetrieveStream",
+          "explanation": "AgenticRetrieveStream returns deduplicated source chunks and trace events, not a generated answer."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+      "evidence": "To stream responses, use the RetrieveAndGenerateStream API.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html",
+          "evidence": "Returns deduplicated source chunks along with trace events for observability."
+        }
+      ],
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-kb-retrieval-latency-gap-01",
+      "concept": "kb-retrieval-latency",
+      "round_type": "architecture_gap",
+      "level": 1,
+      "domain": 5,
+      "stem": "Ridgeline's knowledge base stores vectors in an OpenSearch Serverless collection. You need a CloudWatch metric that shows how long search operations against that collection take, so you can tell whether the vector store is causing slow retrieval. Which metric fills the gap?",
+      "nodes": [
+        "Ridgeline Lambda function",
+        "Bedrock knowledge base Retrieve",
+        "OpenSearch Serverless collection",
+        "?"
+      ],
+      "gap_index": 3,
+      "options": [
+        {
+          "id": "a",
+          "text": "SearchRequestLatency in the AWS/AOSS namespace",
+          "correct": true,
+          "explanation": "SearchRequestLatency is the average time, in milliseconds, to complete a search operation against a collection."
+        },
+        {
+          "id": "b",
+          "text": "IngestionRequestLatency in the AWS/AOSS namespace",
+          "correct": false,
+          "ref": "OpenSearch Serverless IngestionRequestLatency",
+          "explanation": "IngestionRequestLatency measures bulk write operations to a collection, not searches."
+        },
+        {
+          "id": "c",
+          "text": "Knowledge base APPLICATION_LOGS in CloudWatch Logs",
+          "correct": false,
+          "ref": "Knowledge base logging (APPLICATION_LOGS)",
+          "explanation": "These logs track the status of files during data ingestion jobs, not query timing."
+        },
+        {
+          "id": "d",
+          "text": "InvocationLatency in the AWS/Bedrock namespace",
+          "correct": false,
+          "ref": "Amazon Bedrock InvocationLatency",
+          "explanation": "InvocationLatency measures model inference requests, not the vector store's search time."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/monitoring-cloudwatch.html",
+      "evidence": "The average time, in milliseconds, that it takes to complete a search operation against a collection.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-kb-retrieval-latency-gap-02",
+      "concept": "kb-retrieval-latency",
+      "round_type": "architecture_gap",
+      "level": 2,
+      "domain": 5,
+      "stem": "Ridgeline now uses an Amazon Bedrock managed knowledge base. Its CloudWatch runtime metrics show request counts, errors and throttles, but you need to see the latency of individual Retrieve requests and the internal steps of each one. Which delivery fills the gap?",
+      "nodes": [
+        "Ridgeline calls Retrieve",
+        "Managed knowledge base",
+        "?",
+        "Analyze each request's timing"
+      ],
+      "gap_index": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "A TRACES log delivery to an AWS X-Ray destination",
+          "correct": true,
+          "explanation": "A managed knowledge base can emit distributed traces for the Retrieve operation to X-Ray so you can analyze request latency and the internal steps of a request."
+        },
+        {
+          "id": "b",
+          "text": "An APPLICATION_LOGS delivery to CloudWatch Logs",
+          "correct": false,
+          "ref": "Knowledge base logging (APPLICATION_LOGS)",
+          "explanation": "APPLICATION_LOGS track ingestion job and document status, not runtime request latency."
+        },
+        {
+          "id": "c",
+          "text": "An alarm on the Invocations metric in AWS/Bedrock/KnowledgeBases",
+          "correct": false,
+          "ref": "Managed knowledge base runtime metrics",
+          "explanation": "Invocations is a count of requests; it carries no timing information."
+        },
+        {
+          "id": "d",
+          "text": "Model invocation logging to Amazon S3",
+          "correct": false,
+          "ref": "Bedrock model invocation logging",
+          "explanation": "Model invocation logging records model inference calls, not the internal steps of a knowledge base Retrieve."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-observability.html",
+      "evidence": "Amazon Bedrock can emit distributed traces (spans) for knowledge base runtime operations so that you can analyze request latency and the internal steps of a request.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-kb-retrieval-latency-strike-01",
+      "concept": "kb-retrieval-latency",
+      "round_type": "distractor_strike",
+      "level": 2,
+      "domain": 5,
+      "stem": "Users in Europe report that Ridgeline's knowledge-base answers have become slow. The app calls RetrieveAndGenerate, so you can't tell whether retrieval or generation is the slow part. You want separate measurements for each. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Split the flow into Retrieve and a separate Converse call, timing Retrieve and watching the model's InvocationLatency metric",
+          "correct": true,
+          "explanation": "Because the knowledge base exposes Retrieve on its own, you can decouple the RAG steps; then retrieval time and the model's InvocationLatency in AWS/Bedrock can be measured separately."
+        },
+        {
+          "id": "b",
+          "text": "Enable knowledge base APPLICATION_LOGS and query them in CloudWatch Logs Insights",
+          "correct": false,
+          "ref": "Knowledge base logging (APPLICATION_LOGS)",
+          "reason_tag": "wrong-scope",
+          "explanation": "These logs cover ingestion jobs and document status, not query-time latency."
+        },
+        {
+          "id": "c",
+          "text": "Watch IngestionRequestLatency for the OpenSearch Serverless collection",
+          "correct": false,
+          "ref": "OpenSearch Serverless IngestionRequestLatency",
+          "reason_tag": "wrong-scope",
+          "explanation": "IngestionRequestLatency measures bulk writes to the collection, not the searches that answers depend on."
+        },
+        {
+          "id": "d",
+          "text": "Raise numberOfResults so each answer has more context",
+          "correct": false,
+          "ref": "Retrieve numberOfResults",
+          "reason_tag": "wrong-service",
+          "explanation": "This changes the result set, not the measurement, and adds more text for the model to process."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html",
+      "evidence": "Because Amazon Bedrock Knowledge Bases also provides you access to the Retrieve operation, you have the flexibility to decouple the steps in RAG and customize them for your specific use case.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-runtime-metrics.html",
+          "evidence": "The time from when a request is sent to when the last token is received."
+        }
+      ],
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-kb-retrieval-latency-strike-02",
+      "concept": "kb-retrieval-latency",
+      "round_type": "distractor_strike",
+      "level": 3,
+      "domain": 5,
+      "stem": "During evening peaks, SearchRequestLatency for Ridgeline's OpenSearch Serverless vector collection climbs sharply, and the collection group's SearchOCU metric sits flat at the configured maximum. Ingestion is quiet. Query volume is high all evening, so the store must stay fast under heavy load. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Raise the collection group's maximum search OCU capacity",
+          "correct": true,
+          "explanation": "OpenSearch Serverless will not scale beyond the configured maximum OCUs. SearchOCU pinned at the maximum while latency rises means search capacity needs more headroom."
+        },
+        {
+          "id": "b",
+          "text": "Raise the maximum indexing OCU capacity",
+          "correct": false,
+          "ref": "OpenSearch Serverless indexing OCU",
+          "reason_tag": "wrong-scope",
+          "explanation": "Indexing and search capacity are set separately; ingestion is quiet, so indexing capacity is not the bottleneck."
+        },
+        {
+          "id": "c",
+          "text": "Set the minimum search OCU to 0",
+          "correct": false,
+          "ref": "OpenSearch Serverless minimum capacity",
+          "reason_tag": "misses-constraint",
+          "explanation": "Lowering the minimum only affects idle periods and can add cold-start delays; it does not lift the peak ceiling."
+        },
+        {
+          "id": "d",
+          "text": "Move the vectors to an Amazon S3 vector bucket",
+          "correct": false,
+          "ref": "Amazon S3 Vectors",
+          "reason_tag": "misses-constraint",
+          "explanation": "S3 Vectors is best suited for infrequent query workloads, which does not match sustained heavy query traffic."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-scaling.html",
+      "evidence": "Maximum capacity – OpenSearch Serverless will not scale beyond this number of OCUs.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/monitoring-cloudwatch.html",
+          "evidence": "The number of OpenSearch Compute Units (OCUs) used to search collection data."
+        }
+      ],
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-kb-retrieval-latency-duel-01",
+      "concept": "kb-retrieval-latency",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 5,
+      "stem": "Sort each Ridgeline monitoring question to the data source that answers it.",
+      "duel": {
+        "left": "OpenSearch Serverless CloudWatch metrics (AWS/AOSS)",
+        "right": "Knowledge base logs (APPLICATION_LOGS)"
+      },
+      "cards": [
+        {
+          "text": "How long does a search against the vector collection take on average?",
+          "answer": "left",
+          "explanation": "SearchRequestLatency reports the average time to complete a search operation against a collection.",
+          "source_url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/monitoring-cloudwatch.html",
+          "evidence": "The average time, in milliseconds, that it takes to complete a search operation against a collection."
+        },
+        {
+          "text": "Which trail guides failed to embed during last night's ingestion job?",
+          "answer": "right",
+          "explanation": "Knowledge base logs record per-document status such as EMBEDDING_FAILED during ingestion.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-observability.html",
+          "evidence": "APPLICATION_LOGS: Logs that track the status of the ingestion job and of each document that is processed during the job."
+        },
+        {
+          "text": "How many OCUs are being used to serve searches?",
+          "answer": "left",
+          "explanation": "SearchOCU reports OCUs used to search collection data.",
+          "source_url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/monitoring-cloudwatch.html",
+          "evidence": "The number of OpenSearch Compute Units (OCUs) used to search collection data."
+        },
+        {
+          "text": "Which documents were ignored during ingestion, and why?",
+          "answer": "right",
+          "explanation": "The RESOURCE_IGNORED status in knowledge base logs records ignored resources with reasons in status_reasons.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-bases-logging.html",
+          "evidence": "For example, you can query for all documents with the event status RESOURCE_IGNORED during ingestion of documents or data."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/monitoring-cloudwatch.html",
+      "evidence": "The average time, in milliseconds, that it takes to complete a search operation against a collection.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-bases-logging.html",
+          "evidence": "Amazon Bedrock supports a monitoring system to help you understand the execution of any data ingestion jobs for your knowledge bases."
+        }
+      ],
+      "verified_on": "2026-12-14"
+    },
+    {
+      "id": "s3-kb-retrieval-latency-pressure-01",
+      "concept": "kb-retrieval-latency",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 5,
+      "pool": "session",
+      "response": "single",
+      "stem": "You want a CloudWatch alarm when searches against Ridgeline's OpenSearch Serverless vector collection get slow. Which metric should the alarm watch?",
+      "options": [
+        {
+          "id": "a",
+          "text": "SearchRequestLatency",
+          "correct": true,
+          "explanation": "SearchRequestLatency is the average time in milliseconds to complete a search operation against a collection."
+        },
+        {
+          "id": "b",
+          "text": "SearchRequestRate",
+          "correct": false,
+          "ref": "OpenSearch Serverless SearchRequestRate",
+          "explanation": "SearchRequestRate counts search requests per minute; it shows load, not how long searches take."
+        },
+        {
+          "id": "c",
+          "text": "IngestionRequestLatency",
+          "correct": false,
+          "ref": "OpenSearch Serverless IngestionRequestLatency",
+          "explanation": "IngestionRequestLatency measures bulk write operations, not searches."
+        },
+        {
+          "id": "d",
+          "text": "SearchableDocuments",
+          "correct": false,
+          "ref": "OpenSearch Serverless SearchableDocuments",
+          "explanation": "SearchableDocuments counts documents in the collection or index; it says nothing about speed."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/monitoring-cloudwatch.html",
+      "evidence": "The average time, in milliseconds, that it takes to complete a search operation against a collection.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-kb-retrieval-latency-pressure-02",
+      "concept": "kb-retrieval-latency",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 5,
+      "pool": "session",
+      "response": "multiple",
+      "stem": "Ridgeline's first knowledge-base queries each morning are much slower than the rest of the day. The OpenSearch Serverless collection group has its minimum search capacity set to 0 OCUs. You want to confirm the pattern and remove the morning delay. Which TWO actions should you take? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Graph and alarm on SearchRequestLatency for the collection",
+          "correct": true,
+          "explanation": "SearchRequestLatency shows the time to complete searches against the collection, so you can confirm when and how much latency rises.",
+          "source_url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/monitoring-cloudwatch.html",
+          "evidence": "The average time, in milliseconds, that it takes to complete a search operation against a collection."
+        },
+        {
+          "id": "b",
+          "text": "Set the collection group's minimum search OCU above 0",
+          "correct": true,
+          "explanation": "Minimum capacity is provisioned regardless of traffic, and AWS recommends it to avoid cold-start delays when scaling from zero.",
+          "source_url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-scaling.html",
+          "evidence": "Use minimum capacity to avoid cold start delays when scaling from zero and to achieve deterministic startup performance for your workloads."
+        },
+        {
+          "id": "c",
+          "text": "Raise the maximum indexing OCU capacity",
+          "correct": false,
+          "ref": "OpenSearch Serverless indexing OCU",
+          "explanation": "Indexing capacity serves ingestion, not the morning searches.",
+          "source_url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-scaling.html",
+          "evidence": "To manage capacity for your collections and control costs, you specify minimum and maximum OCU values at the collection group level, separately for indexing and searching."
+        },
+        {
+          "id": "d",
+          "text": "Enable knowledge base APPLICATION_LOGS to time each query",
+          "correct": false,
+          "ref": "Knowledge base logging (APPLICATION_LOGS)",
+          "explanation": "APPLICATION_LOGS track ingestion job and file status, not query timing.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-bases-logging.html",
+          "evidence": "APPLICATION_LOGS: Logs that track the current status of a specific file during a data ingestion job."
+        },
+        {
+          "id": "e",
+          "text": "Watch IngestionRequestLatency to confirm the slowdown",
+          "correct": false,
+          "ref": "OpenSearch Serverless IngestionRequestLatency",
+          "explanation": "That metric measures bulk writes, not searches.",
+          "source_url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/monitoring-cloudwatch.html",
+          "evidence": "The latency, in milliseconds, for bulk write operations to a collection."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-scaling.html",
+      "evidence": "Use minimum capacity to avoid cold start delays when scaling from zero and to achieve deterministic startup performance for your workloads.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/monitoring-cloudwatch.html",
+          "evidence": "The average time, in milliseconds, that it takes to complete a search operation against a collection."
+        }
+      ],
+      "verified_on": "2026-12-14"
+    },
+    {
+      "id": "s3-kb-retrieval-latency-pressure-03",
+      "concept": "kb-retrieval-latency",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 5,
+      "pool": "session",
+      "response": "single",
+      "stem": "Ridgeline calls Retrieve, then streams the answer with ConverseStream. SearchRequestLatency on the vector store is flat, but users say they wait longer before the first words appear. Answers have also grown longer since a prompt change. Which metric isolates the delay before the first token?",
+      "options": [
+        {
+          "id": "a",
+          "text": "TimeToFirstToken in AWS/Bedrock for the model ID",
+          "correct": true,
+          "explanation": "TimeToFirstToken measures time from request to first token for ConverseStream and InvokeModelWithResponseStream, so longer answers do not affect it."
+        },
+        {
+          "id": "b",
+          "text": "InvocationLatency in AWS/Bedrock for the model ID",
+          "correct": false,
+          "ref": "Amazon Bedrock InvocationLatency",
+          "explanation": "InvocationLatency runs to the last token, so it also rises when answers get longer and can't isolate the wait before the first words."
+        },
+        {
+          "id": "c",
+          "text": "SearchRequestLatency for the OpenSearch Serverless collection",
+          "correct": false,
+          "ref": "OpenSearch Serverless SearchRequestLatency",
+          "explanation": "That covers the vector search, which is already flat; it says nothing about the model's first token."
+        },
+        {
+          "id": "d",
+          "text": "EstimatedTPMQuotaUsage in AWS/Bedrock",
+          "correct": false,
+          "ref": "Amazon Bedrock EstimatedTPMQuotaUsage",
+          "explanation": "This estimates token quota consumption, not latency."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-runtime-metrics.html",
+      "evidence": "Time from when a request is sent to when the first token is received, for the ConverseStream and InvokeModelWithResponseStream streaming API operations.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-kb-retrieval-latency-mock-01",
+      "concept": "kb-retrieval-latency",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 5,
+      "pool": "mock",
+      "response": "single",
+      "stem": "A RAG application uses an Amazon Bedrock knowledge base backed by an Amazon OpenSearch Serverless collection. Retrieval has become slower. The operations team must determine whether the vector store is responsible, without changing application code. What should they check?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The SearchRequestLatency metric for the collection in CloudWatch",
+          "correct": true,
+          "explanation": "OpenSearch Serverless publishes SearchRequestLatency, the average time to complete a search against a collection, to CloudWatch with no code changes."
+        },
+        {
+          "id": "b",
+          "text": "The knowledge base APPLICATION_LOGS in CloudWatch Logs",
+          "correct": false,
+          "ref": "Knowledge base logging (APPLICATION_LOGS)",
+          "explanation": "These logs describe ingestion jobs and document status, not query latency."
+        },
+        {
+          "id": "c",
+          "text": "The InvocationLatency metric for the generation model",
+          "correct": false,
+          "ref": "Amazon Bedrock InvocationLatency",
+          "explanation": "InvocationLatency measures model inference, not the vector store."
+        },
+        {
+          "id": "d",
+          "text": "The IngestionRequestLatency metric for the collection",
+          "correct": false,
+          "ref": "OpenSearch Serverless IngestionRequestLatency",
+          "explanation": "IngestionRequestLatency measures bulk write operations, not searches."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/monitoring-cloudwatch.html",
+      "evidence": "The average time, in milliseconds, that it takes to complete a search operation against a collection.",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s3-kb-retrieval-latency-mock-02",
+      "concept": "kb-retrieval-latency",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 5,
+      "pool": "mock",
+      "response": "multiple",
+      "stem": "A company's RAG assistant retrieves passages from an OpenSearch Serverless-backed knowledge base, then streams answers with ConverseStream. The model's InvocationLatency has risen 40% this month. The team must find out whether the model is generating more slowly or the slowdown is elsewhere. Which TWO actions should they take? (Select TWO.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Graph OTPS with metric math using OutputTokenCount, InvocationLatency and TimeToFirstToken",
+          "correct": true,
+          "explanation": "Output tokens per second separates a model throughput change from longer responses; a stable OTPS means the model is generating at expected speed.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-runtime-otps.html",
+          "evidence": "A stable OTPS over time indicates that the model is generating at expected throughput, even if InvocationLatency is elevated due to longer prompts or longer responses."
+        },
+        {
+          "id": "b",
+          "text": "Check SearchRequestLatency for the collection to rule the vector store in or out",
+          "correct": true,
+          "explanation": "SearchRequestLatency shows search time against the collection, covering the retrieval step separately from the model.",
+          "source_url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/monitoring-cloudwatch.html",
+          "evidence": "The average time, in milliseconds, that it takes to complete a search operation against a collection."
+        },
+        {
+          "id": "c",
+          "text": "Use EstimatedTPMQuotaUsage as the sole indicator of capacity problems",
+          "correct": false,
+          "ref": "Amazon Bedrock EstimatedTPMQuotaUsage",
+          "explanation": "AWS says not to use this approximation as the sole indicator for quota use or capacity planning, and it does not measure speed.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-runtime-metrics.html",
+          "evidence": "Do not use this metric as the sole indicator for quota use or capacity planning."
+        },
+        {
+          "id": "d",
+          "text": "Check IngestionRequestLatency for the collection",
+          "correct": false,
+          "ref": "OpenSearch Serverless IngestionRequestLatency",
+          "explanation": "This measures bulk writes during ingestion, not retrieval at query time.",
+          "source_url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/monitoring-cloudwatch.html",
+          "evidence": "The latency, in milliseconds, for bulk write operations to a collection."
+        },
+        {
+          "id": "e",
+          "text": "Query the knowledge base APPLICATION_LOGS for slow requests",
+          "correct": false,
+          "ref": "Knowledge base logging (APPLICATION_LOGS)",
+          "explanation": "These logs track ingestion jobs and documents, not runtime request latency.",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-observability.html",
+          "evidence": "Runtime metrics let you track request volume, errors, and throttling for your knowledge base API operations, and ingestion logs let you track the status of individual documents during a data ingestion job."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-runtime-otps.html",
+      "evidence": "Output tokens per second (OTPS) isolates the throughput component, so you can alarm on service-side degradation without producing false positives when output length grows.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/monitoring-cloudwatch.html",
+          "evidence": "The average time, in milliseconds, that it takes to complete a search operation against a collection."
+        }
+      ],
+      "verified_on": "2026-12-14"
+    },
+    {
+      "id": "s3-kb-retrieval-latency-mock-03",
+      "concept": "kb-retrieval-latency",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 5,
+      "pool": "mock",
+      "response": "single",
+      "stem": "A team uses an Amazon Bedrock managed knowledge base and wants CloudWatch alarms on throttled and failed Retrieve calls. Retrieve requests succeed, but no metrics appear in the AWS/Bedrock/KnowledgeBases namespace. What is the most likely fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Grant the knowledge base service role cloudwatch:PutMetricData for the AWS/Bedrock/KnowledgeBases namespace",
+          "correct": true,
+          "explanation": "For Retrieve, Bedrock publishes metrics using the knowledge base service role. If that identity lacks cloudwatch:PutMetricData for the namespace, metrics are not published but requests still succeed."
+        },
+        {
+          "id": "b",
+          "text": "Add an APPLICATION_LOGS delivery for the knowledge base",
+          "correct": false,
+          "ref": "Knowledge base logging (APPLICATION_LOGS)",
+          "explanation": "Log delivery covers ingestion logs; it does not cause runtime metrics to be published."
+        },
+        {
+          "id": "c",
+          "text": "Grant bedrock:AllowVendedLogDeliveryForResource to the caller",
+          "correct": false,
+          "ref": "Vended log delivery permissions",
+          "explanation": "That permission enables log and trace delivery, not CloudWatch metric publishing."
+        },
+        {
+          "id": "d",
+          "text": "Enable Bedrock model invocation logging",
+          "correct": false,
+          "ref": "Bedrock model invocation logging",
+          "explanation": "Invocation logging records model calls and is unrelated to knowledge base runtime metrics."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-observability.html",
+      "evidence": "If the identity does not have the required permission, the corresponding metrics are not published, but the knowledge base request itself is not affected.",
+      "extra_sources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-observability.html",
+          "evidence": "For the Retrieve operation, Amazon Bedrock uses the knowledge base service role."
+        }
+      ],
+      "verified_on": "2026-12-01"
+    }
+  ]
+}

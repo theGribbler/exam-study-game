@@ -1,0 +1,28 @@
+{
+  "name": "SnowPro Core Certification",
+  "short_name": "SnowPro Core",
+  "code": "COF-C03",
+  "domains": [
+    {"id": 1, "name": "Snowflake AI Data Cloud Features and Architecture", "weight": 0.31},
+    {"id": 2, "name": "Account Management and Data Governance", "weight": 0.2},
+    {"id": 3, "name": "Data Loading, Unloading, and Connectivity", "weight": 0.18},
+    {"id": 4, "name": "Performance Optimization, Querying, and Transformation", "weight": 0.21},
+    {"id": 5, "name": "Data Collaboration", "weight": 0.1}
+  ],
+  "tasks": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "2.1", "2.2", "2.3", "3.1", "3.2", "3.3", "4.1", "4.2", "4.3", "4.4", "5.1", "5.2", "5.3"],
+  "stages": [
+    {"stage": 1, "title": "Features and architecture"},
+    {"stage": 2, "title": "Account management and governance"},
+    {"stage": 3, "title": "Loading, unloading and connectivity"},
+    {"stage": 4, "title": "Performance, querying and transformation"},
+    {"stage": 5, "title": "Data collaboration"}
+  ],
+  "mock": {
+    "questions": 40,
+    "minutes": 46,
+    "pass_overall_percent": 80,
+    "pass_domain_percent": 70,
+    "ready_streak": 2,
+    "pool_target": 80
+  }
+}

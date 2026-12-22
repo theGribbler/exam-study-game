@@ -1,0 +1,6 @@
+{
+  "tracks": [
+    {"id": "aws", "label": "AWS GenAI", "content": "aws", "progress": "progress"},
+    {"id": "snowpro", "label": "SnowPro Core", "content": "snowpro", "progress": "progress/snowpro"}
+  ]
+}

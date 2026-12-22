@@ -1,0 +1,2852 @@
+{
+  "items": [
+    {
+      "id": "s4-sf-query-profile-gap-01",
+      "concept": "sf-query-profile",
+      "round_type": "architecture_gap",
+      "level": 2,
+      "domain": 4,
+      "stem": "A query that filters on a date is slow. In the TableScan operator, Partitions scanned is nearly equal to Partitions total. What does that point to?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity",
+      "evidence": "The efficiency of pruning can be observed by comparing Partitions scanned and Partitions total statistics in the TableScan operators.",
+      "verified_on": "2026-12-21",
+      "nodes": [
+        "Query with date filter",
+        "TableScan: scanned ≈ total",
+        "?"
+      ],
+      "gap_index": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Inefficient pruning: the filter isn't letting Snowflake skip micro-partitions",
+          "correct": true,
+          "explanation": "If partitions scanned is not a small fraction of partitions total, pruning had no effect."
+        },
+        {
+          "id": "b",
+          "text": "Memory spilling to remote storage",
+          "correct": false,
+          "explanation": "Spilling shows up as bytes spilled, not partition counts.",
+          "ref": "Bytes spilled to remote storage"
+        },
+        {
+          "id": "c",
+          "text": "An exploding join",
+          "correct": false,
+          "explanation": "Exploding joins show many more output rows than input rows.",
+          "ref": "Exploding join"
+        },
+        {
+          "id": "d",
+          "text": "Warehouse queuing",
+          "correct": false,
+          "explanation": "Queuing is waiting before execution, not scan statistics.",
+          "ref": "Queued load"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-query-profile-strike-01",
+      "concept": "sf-query-profile",
+      "round_type": "distractor_strike",
+      "level": 3,
+      "domain": 4,
+      "stem": "A join of orders and customers returns far more rows than either table holds. Query Profile flags an exploding join. What's the most likely cause?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity",
+      "evidence": "Common query problems identified by Query Profile¶ This section describes some of the problems you can identify and troubleshoot using Query Profile. “Exploding” joins¶ One of the common mistakes SQL users make is joining tables without providing a join condition (resulting in a “Cartesian product”), or providing a condition where records from one table match multiple records from another table.",
+      "verified_on": "2026-12-21",
+      "options": [
+        {
+          "id": "a",
+          "text": "A missing join condition, or one where a record matches many records in the other table",
+          "correct": true,
+          "explanation": "Exploding joins come from no join condition (a Cartesian product) or a condition matching multiple records."
+        },
+        {
+          "id": "b",
+          "text": "The warehouse is too small",
+          "correct": false,
+          "explanation": "A bigger warehouse runs the bad join faster but doesn't fix the row explosion.",
+          "ref": "Warehouse size",
+          "reason_tag": "misses-constraint"
+        },
+        {
+          "id": "c",
+          "text": "The result cache returned stale data",
+          "correct": false,
+          "explanation": "The result cache returns an earlier result unchanged; it doesn't multiply rows.",
+          "ref": "Result cache",
+          "reason_tag": "wrong-service"
+        },
+        {
+          "id": "d",
+          "text": "Search optimization isn't enabled",
+          "correct": false,
+          "explanation": "Search optimization speeds selective lookups; it doesn't cause duplicate join rows.",
+          "ref": "Search optimization",
+          "reason_tag": "wrong-service"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-query-profile-duel-01",
+      "concept": "sf-query-profile",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 4,
+      "stem": "Sort each symptom to the problem it signals.",
+      "source_url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity",
+      "evidence": "Spilling — information about disk usage for operations where intermediate results do not fit in memory:",
+      "verified_on": "2026-12-21",
+      "duel": {
+        "left": "Memory spilling",
+        "right": "Inefficient pruning"
+      },
+      "cards": [
+        {
+          "text": "Bytes spilled to local storage is high",
+          "answer": "left",
+          "explanation": "Bytes spilled to local storage is data spilled to local disk.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity",
+          "evidence": "Bytes spilled to local storage — volume of data spilled to local disk."
+        },
+        {
+          "text": "Partitions scanned is close to partitions total",
+          "answer": "right",
+          "explanation": "Pruning is efficient only when scanned is a small fraction of total.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity",
+          "evidence": "If the former is a small fraction of the latter, pruning is efficient."
+        },
+        {
+          "text": "Data overflowed local disk into remote disk",
+          "answer": "left",
+          "explanation": "When local disk isn't enough, spilled data goes to remote disks.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity",
+          "evidence": "If the local disk space is not sufficient, the spilled data is then saved to remote disks."
+        },
+        {
+          "text": "A WHERE clause filters out no rows",
+          "answer": "right",
+          "explanation": "A filter that removes nothing means the query scans more data than intended.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/query-insights",
+          "evidence": "Filter not applicable¶ A WHERE clause doesn’t filter out any rows, which means that the query might scan more data than intended."
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-query-profile-pressure-01",
+      "concept": "sf-query-profile",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "What do the nodes in a Query Profile execution plan represent?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity",
+      "evidence": "The query execution plan is composed of operator nodes, which represent rowset operators.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rowset operators, such as scans and joins",
+          "correct": true,
+          "explanation": "The plan is composed of operator nodes that represent rowset operators."
+        },
+        {
+          "id": "b",
+          "text": "Warehouse clusters",
+          "correct": false,
+          "explanation": "Nodes are operators, not clusters.",
+          "ref": "Multi-cluster warehouse"
+        },
+        {
+          "id": "c",
+          "text": "Micro-partitions",
+          "correct": false,
+          "explanation": "Micro-partitions are storage units, not plan nodes.",
+          "ref": "Micro-partitions"
+        },
+        {
+          "id": "d",
+          "text": "Users who ran the query",
+          "correct": false,
+          "explanation": "Nodes describe execution steps.",
+          "ref": "Query History"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-query-profile-pressure-02",
+      "concept": "sf-query-profile",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "Where else besides Snowsight can you read query insights?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/query-insights",
+      "evidence": "You can access these insights in Snowsight and by querying the QUERY_INSIGHTS view.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The QUERY_INSIGHTS view",
+          "correct": true,
+          "explanation": "Insights are available in Snowsight and by querying the QUERY_INSIGHTS view."
+        },
+        {
+          "id": "b",
+          "text": "The LOGIN_HISTORY view",
+          "correct": false,
+          "explanation": "That records sign-ins.",
+          "ref": "LOGIN_HISTORY"
+        },
+        {
+          "id": "c",
+          "text": "A directory table",
+          "correct": false,
+          "explanation": "Directory tables list stage files.",
+          "ref": "Directory table"
+        },
+        {
+          "id": "d",
+          "text": "Only Snowsight; there's no view",
+          "correct": false,
+          "explanation": "There's a QUERY_INSIGHTS view.",
+          "ref": "QUERY_INSIGHTS"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-query-profile-mock-01",
+      "concept": "sf-query-profile",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "A query spills heavily to remote storage. Which statement is true?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-memory",
+      "evidence": "If the query requires even more memory, it spills onto remote cloud-provider storage, which results in even worse performance.",
+      "verified_on": "2026-12-21",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Remote spilling performs even worse than local spilling",
+          "correct": true,
+          "explanation": "Spilling onto remote cloud-provider storage results in even worse performance."
+        },
+        {
+          "id": "b",
+          "text": "Remote spilling is faster because cloud storage is larger",
+          "correct": false,
+          "explanation": "Remote spilling is the slowest case.",
+          "ref": "Spilling"
+        },
+        {
+          "id": "c",
+          "text": "Spilling only affects result caching",
+          "correct": false,
+          "explanation": "Spilling slows query execution.",
+          "ref": "Result cache"
+        },
+        {
+          "id": "d",
+          "text": "Spilling means pruning worked",
+          "correct": false,
+          "explanation": "Spilling is about memory, not pruning.",
+          "ref": "Pruning"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-query-history-attribution-gap-01",
+      "concept": "sf-query-history-attribution",
+      "round_type": "architecture_gap",
+      "level": 3,
+      "domain": 4,
+      "stem": "One shared application runs queries for users from finance, sales and marketing on the same warehouse. Finance wants its share of the cost. What fills the gap?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/cost-attributing",
+      "evidence": "Use query tags to associate individual queries with departments or projects when the queries are made by the same application on behalf of users belonging to multiple departments.",
+      "verified_on": "2026-12-21",
+      "nodes": [
+        "Shared app",
+        "?",
+        "One warehouse",
+        "Cost by department"
+      ],
+      "gap_index": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Set a query tag on each query naming the user's department",
+          "correct": true,
+          "explanation": "Use query tags when one application runs queries for users in multiple departments."
+        },
+        {
+          "id": "b",
+          "text": "Tag the warehouse with finance's cost center",
+          "correct": false,
+          "explanation": "A warehouse tag attributes the whole warehouse to one department.",
+          "ref": "Object tags"
+        },
+        {
+          "id": "c",
+          "text": "Create a resource monitor per department",
+          "correct": false,
+          "explanation": "Resource monitors cap warehouse credits; they don't split one warehouse's cost.",
+          "ref": "Resource monitors"
+        },
+        {
+          "id": "d",
+          "text": "Read Query History in Snowsight",
+          "correct": false,
+          "explanation": "That shows queries, not cost by department.",
+          "ref": "Query History"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-query-history-attribution-strike-01",
+      "concept": "sf-query-history-attribution",
+      "round_type": "distractor_strike",
+      "level": 2,
+      "domain": 4,
+      "stem": "An auditor asks which queries a user ran four months ago. Where should the admin look?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-exploring",
+      "evidence": "ACCOUNT_USAGE View Description Latency QUERY_HISTORY Used to analyze the Snowflake query history by various dimensions (time range, execution time, session, user, warehouse, etc.) within the last 365 days (1 year).",
+      "verified_on": "2026-12-21",
+      "options": [
+        {
+          "id": "a",
+          "text": "SNOWFLAKE.ACCOUNT_USAGE.QUERY_HISTORY, which covers the last 365 days",
+          "correct": true,
+          "explanation": "The ACCOUNT_USAGE QUERY_HISTORY view covers the last 365 days."
+        },
+        {
+          "id": "b",
+          "text": "The Query History page in Snowsight",
+          "correct": false,
+          "explanation": "Snowsight's Query History only covers the last 14 days.",
+          "ref": "Query History",
+          "reason_tag": "misses-constraint"
+        },
+        {
+          "id": "c",
+          "text": "The Information Schema QUERY_HISTORY table function",
+          "correct": false,
+          "explanation": "It returns recent history only, not four months back.",
+          "ref": "Information Schema",
+          "reason_tag": "misses-constraint"
+        },
+        {
+          "id": "d",
+          "text": "The result cache",
+          "correct": false,
+          "explanation": "Results are purged after at most 31 days.",
+          "ref": "Result cache",
+          "reason_tag": "wrong-service"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-query-history-attribution-duel-01",
+      "concept": "sf-query-history-attribution",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 4,
+      "stem": "Sort each attribution case to the tool that fits.",
+      "source_url": "https://docs.snowflake.com/en/user-guide/cost-attributing",
+      "evidence": "To attribute costs to different groups like departments or projects, use the following recommended approach:",
+      "verified_on": "2026-12-21",
+      "duel": {
+        "left": "Object tags",
+        "right": "Query tags"
+      },
+      "cards": [
+        {
+          "text": "A department owns a whole warehouse",
+          "answer": "left",
+          "explanation": "Object tags on warehouses attribute their cost to a department.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/cost-attributing",
+          "evidence": "An example of this is using object tags to associate warehouses with a department."
+        },
+        {
+          "text": "One app runs queries for users across departments",
+          "answer": "right",
+          "explanation": "Query tags mark each query with the department it serves.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/cost-attributing",
+          "evidence": "Use query tags to associate individual queries with departments or projects when the queries are made by the same application on behalf of users belonging to multiple departments."
+        },
+        {
+          "text": "Each user belongs to one department and runs their own queries",
+          "answer": "left",
+          "explanation": "Tag users with their department and break down costs by user.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/cost-attributing",
+          "evidence": "In this case, you use object tags to associate each user with a department."
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-query-history-attribution-pressure-01",
+      "concept": "sf-query-history-attribution",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "How far back does the Query History page in Snowsight go?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity",
+      "evidence": "The Query History page lets you explore queries executed in your Snowflake account over the last 14 days.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The last 14 days",
+          "correct": true,
+          "explanation": "Query History covers queries from the last 14 days."
+        },
+        {
+          "id": "b",
+          "text": "The last 365 days",
+          "correct": false,
+          "explanation": "365 days is the ACCOUNT_USAGE view.",
+          "ref": "ACCOUNT_USAGE.QUERY_HISTORY"
+        },
+        {
+          "id": "c",
+          "text": "The last 24 hours",
+          "correct": false,
+          "explanation": "It covers 14 days.",
+          "ref": "Query History"
+        },
+        {
+          "id": "d",
+          "text": "Forever",
+          "correct": false,
+          "explanation": "Older queries aren't available there.",
+          "ref": "Query History"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-query-history-attribution-pressure-02",
+      "concept": "sf-query-history-attribution",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "Where is the QUERY_ATTRIBUTION_HISTORY view available?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/cost-attributing",
+      "evidence": "The QUERY_ATTRIBUTION_HISTORY view is only available in the ACCOUNT_USAGE schema for an account.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only in the ACCOUNT_USAGE schema",
+          "correct": true,
+          "explanation": "QUERY_ATTRIBUTION_HISTORY is only available in ACCOUNT_USAGE."
+        },
+        {
+          "id": "b",
+          "text": "In every database's Information Schema",
+          "correct": false,
+          "explanation": "It's only in ACCOUNT_USAGE.",
+          "ref": "Information Schema"
+        },
+        {
+          "id": "c",
+          "text": "In Snowsight Query History only",
+          "correct": false,
+          "explanation": "It's a view in ACCOUNT_USAGE.",
+          "ref": "Query History"
+        },
+        {
+          "id": "d",
+          "text": "In the ORGANIZATION_USAGE schema only",
+          "correct": false,
+          "explanation": "It's in ACCOUNT_USAGE.",
+          "ref": "ORGANIZATION_USAGE"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-query-history-attribution-mock-01",
+      "concept": "sf-query-history-attribution",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "A user without access to ACCOUNT_USAGE wants recent execution times for their own queries. What can they use?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-exploring",
+      "evidence": "Users without access to the ACCOUNT_USAGE schema (e.g. a user who ran a query or a warehouse administrator) can still return recent execution times and other query metadata using the QUERY_HISTORY table functions of the Information Schema.",
+      "verified_on": "2026-12-21",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Information Schema QUERY_HISTORY table functions",
+          "correct": true,
+          "explanation": "Users without ACCOUNT_USAGE access can use the Information Schema QUERY_HISTORY table functions."
+        },
+        {
+          "id": "b",
+          "text": "QUERY_ATTRIBUTION_HISTORY",
+          "correct": false,
+          "explanation": "That's only in ACCOUNT_USAGE.",
+          "ref": "QUERY_ATTRIBUTION_HISTORY"
+        },
+        {
+          "id": "c",
+          "text": "Resource monitors",
+          "correct": false,
+          "explanation": "Monitors track credits.",
+          "ref": "Resource monitors"
+        },
+        {
+          "id": "d",
+          "text": "A stream on the query log",
+          "correct": false,
+          "explanation": "Streams track table changes.",
+          "ref": "Stream"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-workload-management-gap-01",
+      "concept": "sf-workload-management",
+      "round_type": "architecture_gap",
+      "level": 2,
+      "domain": 4,
+      "stem": "Every morning at 9, dozens of dashboards hit one standard warehouse at once and queries queue. Each query is fast once it runs. What fixes the queuing on Enterprise Edition?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-queue",
+      "evidence": "Consider converting a warehouse to a multi-cluster warehouse so the warehouse can elastically provision additional compute resources when demand spikes.",
+      "verified_on": "2026-12-21",
+      "nodes": [
+        "9 AM dashboard spike",
+        "?",
+        "Queries run without waiting"
+      ],
+      "gap_index": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Convert it to a multi-cluster warehouse",
+          "correct": true,
+          "explanation": "A multi-cluster warehouse elastically provisions more compute when demand spikes."
+        },
+        {
+          "id": "b",
+          "text": "Increase the warehouse size",
+          "correct": false,
+          "explanation": "Size helps big queries; queues from many concurrent queries are a concurrency problem.",
+          "ref": "Warehouse size"
+        },
+        {
+          "id": "c",
+          "text": "Enable search optimization",
+          "correct": false,
+          "explanation": "Search optimization speeds lookups; it doesn't add concurrency.",
+          "ref": "Search optimization"
+        },
+        {
+          "id": "d",
+          "text": "Shorten auto-suspend",
+          "correct": false,
+          "explanation": "Auto-suspend saves credits when idle; it doesn't reduce queues.",
+          "ref": "Auto-suspend"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-workload-management-strike-01",
+      "concept": "sf-workload-management",
+      "round_type": "distractor_strike",
+      "level": 2,
+      "domain": 4,
+      "stem": "A single large transformation spills gigabytes to local and remote storage. What should the team try first?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-memory",
+      "evidence": "Using a larger warehouse (effectively increasing the available memory/local storage space for the operation) Processing data in smaller batches.",
+      "verified_on": "2026-12-21",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use a larger warehouse, or process the data in smaller batches",
+          "correct": true,
+          "explanation": "A larger warehouse adds memory and local storage; smaller batches need less."
+        },
+        {
+          "id": "b",
+          "text": "Convert to a multi-cluster warehouse",
+          "correct": false,
+          "explanation": "Extra clusters add concurrency, not memory for one query.",
+          "ref": "Multi-cluster warehouse",
+          "reason_tag": "wrong-service"
+        },
+        {
+          "id": "c",
+          "text": "Turn off the result cache",
+          "correct": false,
+          "explanation": "The result cache isn't related to spilling.",
+          "ref": "USE_CACHED_RESULT",
+          "reason_tag": "wrong-service"
+        },
+        {
+          "id": "d",
+          "text": "Add more warehouses and split users among them",
+          "correct": false,
+          "explanation": "That helps queues, not one query's memory.",
+          "ref": "Warehouse queues",
+          "reason_tag": "misses-constraint"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-workload-management-duel-01",
+      "concept": "sf-workload-management",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 4,
+      "stem": "Sort each fix to the problem it addresses.",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse",
+      "evidence": "Strategy Description Reduce queues Minimizing queuing can improve performance because the time between submitting a query and getting its results is longer when the query must wait in a queue before starting.",
+      "verified_on": "2026-12-21",
+      "duel": {
+        "left": "Queuing",
+        "right": "Memory spilling"
+      },
+      "cards": [
+        {
+          "text": "Raise the maximum number of clusters",
+          "answer": "left",
+          "explanation": "Raising max clusters on a multi-cluster warehouse reduces queues.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-queue",
+          "evidence": "If you are already using a multi-cluster warehouse, increase the maximum number of clusters."
+        },
+        {
+          "text": "Move to a larger warehouse",
+          "answer": "right",
+          "explanation": "A larger warehouse increases available memory and local storage.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-memory",
+          "evidence": "Using a larger warehouse (effectively increasing the available memory/local storage space for the operation) Processing data in smaller batches."
+        },
+        {
+          "text": "Create more warehouses and spread queries across them",
+          "answer": "left",
+          "explanation": "For a regular warehouse, distribute queries across additional warehouses.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-queue",
+          "evidence": "For a regular warehouse (i.e. not a multi-cluster warehouse), consider creating additional warehouses, and then distribute the queries among them."
+        },
+        {
+          "text": "Process the data in smaller batches",
+          "answer": "right",
+          "explanation": "Smaller batches need less memory.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-memory",
+          "evidence": "Using a larger warehouse (effectively increasing the available memory/local storage space for the operation) Processing data in smaller batches."
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-workload-management-pressure-01",
+      "concept": "sf-workload-management",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "Why do queries queue on a warehouse?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-queue",
+      "evidence": "If too many queries are sent to a warehouse at the same time, the warehouse’s compute resources become exhausted and subsequent queries are queued until resources become available.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Too many queries at once exhaust its compute, so later ones wait",
+          "correct": true,
+          "explanation": "When compute is exhausted, subsequent queries queue until resources free up."
+        },
+        {
+          "id": "b",
+          "text": "The result cache is full",
+          "correct": false,
+          "explanation": "Queuing is about compute.",
+          "ref": "Result cache"
+        },
+        {
+          "id": "c",
+          "text": "The tables aren't clustered",
+          "correct": false,
+          "explanation": "Clustering affects pruning, not queuing.",
+          "ref": "Clustering keys"
+        },
+        {
+          "id": "d",
+          "text": "Auto-suspend is too long",
+          "correct": false,
+          "explanation": "Auto-suspend doesn't cause queues.",
+          "ref": "Auto-suspend"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-workload-management-pressure-02",
+      "concept": "sf-workload-management",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "Which edition do multi-cluster warehouses require?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-queue",
+      "evidence": "Multi-cluster warehouses require the Enterprise Edition of Snowflake.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Enterprise Edition",
+          "correct": true,
+          "explanation": "Multi-cluster warehouses require Enterprise Edition."
+        },
+        {
+          "id": "b",
+          "text": "Standard Edition",
+          "correct": false,
+          "explanation": "Standard doesn't include them.",
+          "ref": "Standard Edition"
+        },
+        {
+          "id": "c",
+          "text": "Business Critical only",
+          "correct": false,
+          "explanation": "Enterprise is enough.",
+          "ref": "Business Critical Edition"
+        },
+        {
+          "id": "d",
+          "text": "Any edition",
+          "correct": false,
+          "explanation": "Enterprise is required.",
+          "ref": "Snowflake editions"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-workload-management-mock-01",
+      "concept": "sf-workload-management",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "Where in Snowsight can you see whether a warehouse had queued load?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-queue",
+      "evidence": "In the Warehouse Activity chart, use the color associated with Queued load to identify queues.",
+      "verified_on": "2026-12-21",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Warehouse Activity chart, under Queued load",
+          "correct": true,
+          "explanation": "The Warehouse Activity chart shows Queued load."
+        },
+        {
+          "id": "b",
+          "text": "The Query Profile Most Expensive Nodes pane",
+          "correct": false,
+          "explanation": "That shows costly operators in one query.",
+          "ref": "Query Profile"
+        },
+        {
+          "id": "c",
+          "text": "A directory table",
+          "correct": false,
+          "explanation": "Directory tables list stage files.",
+          "ref": "Directory table"
+        },
+        {
+          "id": "d",
+          "text": "The LOGIN_HISTORY view",
+          "correct": false,
+          "explanation": "That records sign-ins.",
+          "ref": "LOGIN_HISTORY"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-query-acceleration-gap-01",
+      "concept": "sf-query-acceleration",
+      "round_type": "architecture_gap",
+      "level": 2,
+      "domain": 4,
+      "stem": "A warehouse mostly runs small queries, but a few ad hoc queries scan huge tables with selective filters and slow everything down. Resizing the whole warehouse is too costly. What fills the gap?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service",
+      "evidence": "When it is enabled for a warehouse, it can improve overall warehouse performance by reducing the impact of outlier queries, which are queries that use more resources than the typical query.",
+      "verified_on": "2026-12-21",
+      "nodes": [
+        "Mostly small queries",
+        "Occasional huge scan",
+        "?",
+        "Steady performance"
+      ],
+      "gap_index": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Enable the Query Acceleration Service on the warehouse",
+          "correct": true,
+          "explanation": "QAS reduces the impact of outlier queries that use more resources than typical."
+        },
+        {
+          "id": "b",
+          "text": "Convert to a multi-cluster warehouse",
+          "correct": false,
+          "explanation": "Extra clusters help concurrency, not one huge scan.",
+          "ref": "Multi-cluster warehouse"
+        },
+        {
+          "id": "c",
+          "text": "Rely on the result cache",
+          "correct": false,
+          "explanation": "Ad hoc queries rarely repeat exactly.",
+          "ref": "Result cache"
+        },
+        {
+          "id": "d",
+          "text": "Add a stream",
+          "correct": false,
+          "explanation": "Streams track changes.",
+          "ref": "Stream"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-query-acceleration-strike-01",
+      "concept": "sf-query-acceleration",
+      "round_type": "distractor_strike",
+      "level": 2,
+      "domain": 4,
+      "stem": "Before enabling QAS, an admin wants to know which recent queries on warehouse MYWH would have benefited. What should they query?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service",
+      "evidence": "Identifying queries and warehouses that might benefit from query acceleration¶ To identify the queries or warehouses that might benefit from the query acceleration service, you can query the QUERY_ACCELERATION_ELIGIBLE view.",
+      "verified_on": "2026-12-21",
+      "options": [
+        {
+          "id": "a",
+          "text": "The QUERY_ACCELERATION_ELIGIBLE view",
+          "correct": true,
+          "explanation": "Query QUERY_ACCELERATION_ELIGIBLE to find queries and warehouses that might benefit."
+        },
+        {
+          "id": "b",
+          "text": "Enable QAS on every warehouse and compare bills",
+          "correct": false,
+          "explanation": "The eligibility view answers it without trial-and-error spend.",
+          "ref": "ENABLE_QUERY_ACCELERATION",
+          "reason_tag": "extra-overhead"
+        },
+        {
+          "id": "c",
+          "text": "The QUERY_INSIGHTS view",
+          "correct": false,
+          "explanation": "Insights flag query issues; eligibility for QAS is a separate view.",
+          "ref": "QUERY_INSIGHTS",
+          "reason_tag": "wrong-service"
+        },
+        {
+          "id": "d",
+          "text": "WAREHOUSE_METERING_HISTORY",
+          "correct": false,
+          "explanation": "That shows credits, not QAS eligibility.",
+          "ref": "WAREHOUSE_METERING_HISTORY",
+          "reason_tag": "wrong-service"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-query-acceleration-duel-01",
+      "concept": "sf-query-acceleration",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 4,
+      "stem": "Sort each statement as true or false about QAS.",
+      "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service",
+      "evidence": "The query acceleration service does this by offloading portions of the query processing work to shared compute resources that are provided by the service.",
+      "verified_on": "2026-12-21",
+      "duel": {
+        "left": "True",
+        "right": "False"
+      },
+      "cards": [
+        {
+          "text": "If no scale factor is set, the default is 8",
+          "answer": "left",
+          "explanation": "The default scale factor is 8.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service",
+          "evidence": "If the scale factor is not explicitly set, the default value is 8."
+        },
+        {
+          "text": "A scale factor of 0 blocks all acceleration",
+          "answer": "right",
+          "explanation": "Setting 0 removes the upper bound instead.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service",
+          "evidence": "Setting the scale factor to 0 eliminates the upper bound limit and allows queries to lease as many resources as necessary and as available to service the query."
+        },
+        {
+          "text": "It's on by default in Gen2 standard and multi-cluster warehouses",
+          "answer": "left",
+          "explanation": "QAS is enabled by default there.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service",
+          "evidence": "The Query Acceleration Service is also enabled by default in Snowflake Gen2 standard warehouses and multi-cluster warehouses."
+        },
+        {
+          "text": "It runs the whole query on a second warehouse",
+          "answer": "right",
+          "explanation": "It offloads portions of the work to shared compute.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service",
+          "evidence": "The query acceleration service does this by offloading portions of the query processing work to shared compute resources that are provided by the service."
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-query-acceleration-pressure-01",
+      "concept": "sf-query-acceleration",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "How do you enable QAS on a warehouse?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service",
+      "evidence": "Enabling query acceleration¶ To enable the query acceleration service, specify the clause ENABLE_QUERY_ACCELERATION = TRUE with the CREATE WAREHOUSE or ALTER WAREHOUSE command.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "ENABLE_QUERY_ACCELERATION = TRUE on CREATE or ALTER WAREHOUSE",
+          "correct": true,
+          "explanation": "Specify ENABLE_QUERY_ACCELERATION = TRUE with CREATE WAREHOUSE or ALTER WAREHOUSE."
+        },
+        {
+          "id": "b",
+          "text": "ALTER TABLE ... ADD SEARCH OPTIMIZATION",
+          "correct": false,
+          "explanation": "That enables search optimization.",
+          "ref": "Search optimization"
+        },
+        {
+          "id": "c",
+          "text": "Set USE_CACHED_RESULT = TRUE",
+          "correct": false,
+          "explanation": "That controls result reuse.",
+          "ref": "USE_CACHED_RESULT"
+        },
+        {
+          "id": "d",
+          "text": "Create a resource monitor",
+          "correct": false,
+          "explanation": "Monitors cap credits.",
+          "ref": "Resource monitors"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-query-acceleration-pressure-02",
+      "concept": "sf-query-acceleration",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "Which kind of query is a typical QAS candidate?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service",
+      "evidence": "Queries with large scans and selective filters.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Queries with large scans and selective filters",
+          "correct": true,
+          "explanation": "Queries with large scans and selective filters benefit from QAS."
+        },
+        {
+          "id": "b",
+          "text": "Point lookups that return one row",
+          "correct": false,
+          "explanation": "Those suit search optimization.",
+          "ref": "Search optimization"
+        },
+        {
+          "id": "c",
+          "text": "Repeated identical queries on unchanged data",
+          "correct": false,
+          "explanation": "The result cache handles those.",
+          "ref": "Result cache"
+        },
+        {
+          "id": "d",
+          "text": "Queries waiting in a queue",
+          "correct": false,
+          "explanation": "Queues need more clusters or warehouses.",
+          "ref": "Multi-cluster warehouse"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-query-acceleration-mock-01",
+      "concept": "sf-query-acceleration",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "What does the QAS max scale factor control?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service",
+      "evidence": "The maximum scale factor can help limit the consumption rate.",
+      "verified_on": "2026-12-21",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "An upper limit on how much QAS compute a query can lease, limiting the consumption rate",
+          "correct": true,
+          "explanation": "The maximum scale factor helps limit the consumption rate."
+        },
+        {
+          "id": "b",
+          "text": "The number of clusters in a multi-cluster warehouse",
+          "correct": false,
+          "explanation": "That's MAX_CLUSTER_COUNT.",
+          "ref": "Multi-cluster warehouse"
+        },
+        {
+          "id": "c",
+          "text": "How long results stay cached",
+          "correct": false,
+          "explanation": "That's the result cache's 24-hour period.",
+          "ref": "Result cache"
+        },
+        {
+          "id": "d",
+          "text": "The warehouse size",
+          "correct": false,
+          "explanation": "Scale factor is about QAS compute, not warehouse size.",
+          "ref": "Warehouse size"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-search-optimization-gap-01",
+      "concept": "sf-search-optimization",
+      "round_type": "architecture_gap",
+      "level": 2,
+      "domain": 4,
+      "stem": "A support app looks up one customer by email in a billion-row table, many times a minute. Each lookup scans too many micro-partitions. What fills the gap?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/search-optimization-service",
+      "evidence": "Selective point lookup queries on tables.",
+      "verified_on": "2026-12-21",
+      "nodes": [
+        "WHERE email = ?",
+        "?",
+        "Few micro-partitions scanned"
+      ],
+      "gap_index": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Search optimization on the table",
+          "correct": true,
+          "explanation": "Search optimization speeds selective point lookup queries."
+        },
+        {
+          "id": "b",
+          "text": "The Query Acceleration Service",
+          "correct": false,
+          "explanation": "QAS helps large scans; this is a selective lookup.",
+          "ref": "Query Acceleration Service"
+        },
+        {
+          "id": "c",
+          "text": "A multi-cluster warehouse",
+          "correct": false,
+          "explanation": "That adds concurrency, not lookup speed.",
+          "ref": "Multi-cluster warehouse"
+        },
+        {
+          "id": "d",
+          "text": "A larger warehouse",
+          "correct": false,
+          "explanation": "Scanning faster still scans too much.",
+          "ref": "Warehouse size"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-search-optimization-strike-01",
+      "concept": "sf-search-optimization",
+      "round_type": "distractor_strike",
+      "level": 3,
+      "domain": 4,
+      "stem": "Search optimization was just enabled, but lookups aren't faster yet. Why?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/search-optimization-service",
+      "evidence": "Queries are not accelerated until the search access path has been fully built.",
+      "verified_on": "2026-12-21",
+      "options": [
+        {
+          "id": "a",
+          "text": "Queries aren't accelerated until the search access path is fully built",
+          "correct": true,
+          "explanation": "Building the search access path can take significant time; queries speed up once it's built."
+        },
+        {
+          "id": "b",
+          "text": "The warehouse must be restarted",
+          "correct": false,
+          "explanation": "A maintenance service builds the path; warehouses don't need restarting.",
+          "ref": "Search access path",
+          "reason_tag": "wrong-service"
+        },
+        {
+          "id": "c",
+          "text": "The result cache must be cleared",
+          "correct": false,
+          "explanation": "The result cache isn't involved.",
+          "ref": "Result cache",
+          "reason_tag": "wrong-service"
+        },
+        {
+          "id": "d",
+          "text": "QAS must also be enabled",
+          "correct": false,
+          "explanation": "Search optimization works on its own.",
+          "ref": "Query Acceleration Service",
+          "reason_tag": "misses-constraint"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-search-optimization-duel-01",
+      "concept": "sf-search-optimization",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 4,
+      "stem": "Sort each query to the feature that best speeds it up.",
+      "source_url": "https://docs.snowflake.com/en/user-guide/search-optimization-service",
+      "evidence": "The search optimization service aims to significantly improve the performance of certain types of queries on tables, including:",
+      "verified_on": "2026-12-21",
+      "duel": {
+        "left": "Search optimization",
+        "right": "Query acceleration"
+      },
+      "cards": [
+        {
+          "text": "Find the one order with a given ID",
+          "answer": "left",
+          "explanation": "Selective point lookups suit search optimization.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/search-optimization-service",
+          "evidence": "Selective point lookup queries on tables."
+        },
+        {
+          "text": "Scan a huge table with an aggregation",
+          "answer": "right",
+          "explanation": "QAS helps large scans with an aggregation or selective filter.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service",
+          "evidence": "Large scans with an aggregation or selective filter."
+        },
+        {
+          "text": "Search product names with LIKE '%widget%'",
+          "answer": "left",
+          "explanation": "Substring and regex searches suit search optimization.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/search-optimization-service",
+          "evidence": "Substring and regular expression searches (for example, LIKE, ILIKE, RLIKE, and so on)."
+        },
+        {
+          "text": "An INSERT that copies many new rows from a large scan",
+          "answer": "right",
+          "explanation": "QAS helps large scans that insert or copy many rows.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service",
+          "evidence": "Large scans that insert or copy many new rows (for example, INSERT and COPY commands)."
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-search-optimization-pressure-01",
+      "concept": "sf-search-optimization",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "What structure does search optimization build?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/search-optimization-service",
+      "evidence": "How the search optimization service works¶ To improve performance of search queries, the search optimization service creates and maintains a persistent data structure called a search access path.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "A search access path",
+          "correct": true,
+          "explanation": "Search optimization creates and maintains a persistent search access path."
+        },
+        {
+          "id": "b",
+          "text": "A materialized view",
+          "correct": false,
+          "explanation": "That's a different feature.",
+          "ref": "Materialized view"
+        },
+        {
+          "id": "c",
+          "text": "A clustering key",
+          "correct": false,
+          "explanation": "Clustering keys organize data; they aren't built by this service.",
+          "ref": "Clustering keys"
+        },
+        {
+          "id": "d",
+          "text": "A result cache entry",
+          "correct": false,
+          "explanation": "That's the result cache.",
+          "ref": "Result cache"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-search-optimization-pressure-02",
+      "concept": "sf-search-optimization",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "New rows are loaded into a search-optimized table. What keeps the search access path current?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/search-optimization-service",
+      "evidence": "When data in the table is updated (for example, by loading new data sets or through DML operations), the maintenance service automatically updates the search access path to reflect the changes to the data.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "A maintenance service updates it automatically",
+          "correct": true,
+          "explanation": "The maintenance service automatically updates the search access path when data changes."
+        },
+        {
+          "id": "b",
+          "text": "You must re-run ADD SEARCH OPTIMIZATION",
+          "correct": false,
+          "explanation": "Maintenance is automatic.",
+          "ref": "Search optimization"
+        },
+        {
+          "id": "c",
+          "text": "A scheduled task you create",
+          "correct": false,
+          "explanation": "Snowflake's maintenance service handles it.",
+          "ref": "Tasks"
+        },
+        {
+          "id": "d",
+          "text": "It never updates; queries return stale results",
+          "correct": false,
+          "explanation": "Results stay correct.",
+          "ref": "Search access path"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-search-optimization-mock-01",
+      "concept": "sf-search-optimization",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "How do you enable search optimization on a table?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/search-optimization-service",
+      "evidence": "Copy code ALTER TABLE test_table ADD SEARCH OPTIMIZATION; The following queries can use the search optimization service:",
+      "verified_on": "2026-12-21",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "ALTER TABLE ... ADD SEARCH OPTIMIZATION",
+          "correct": true,
+          "explanation": "Add the SEARCH OPTIMIZATION property with ALTER TABLE."
+        },
+        {
+          "id": "b",
+          "text": "ALTER WAREHOUSE ... SET ENABLE_QUERY_ACCELERATION = TRUE",
+          "correct": false,
+          "explanation": "That enables QAS.",
+          "ref": "Query Acceleration Service"
+        },
+        {
+          "id": "c",
+          "text": "CREATE INDEX",
+          "correct": false,
+          "explanation": "Search optimization is enabled with ALTER TABLE.",
+          "ref": "Search optimization"
+        },
+        {
+          "id": "d",
+          "text": "ALTER TABLE ... CLUSTER BY",
+          "correct": false,
+          "explanation": "That defines a clustering key.",
+          "ref": "Clustering keys"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-result-cache-gap-01",
+      "concept": "sf-result-cache",
+      "round_type": "architecture_gap",
+      "level": 1,
+      "domain": 4,
+      "stem": "A dashboard reruns the same query every few minutes, and the underlying tables only change once a day. What returns results without recomputing?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results",
+      "evidence": "Instead of running the query again, Snowflake simply returns the same result that it returned previously.",
+      "verified_on": "2026-12-21",
+      "nodes": [
+        "Same dashboard query",
+        "?",
+        "Instant result"
+      ],
+      "gap_index": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The query result cache",
+          "correct": true,
+          "explanation": "If the query repeats and data hasn't changed, Snowflake returns the same result it returned before."
+        },
+        {
+          "id": "b",
+          "text": "The warehouse cache",
+          "correct": false,
+          "explanation": "The warehouse cache holds table data for a running warehouse; the result cache skips execution entirely.",
+          "ref": "Warehouse cache"
+        },
+        {
+          "id": "c",
+          "text": "Search optimization",
+          "correct": false,
+          "explanation": "That speeds lookups but still executes the query.",
+          "ref": "Search optimization"
+        },
+        {
+          "id": "d",
+          "text": "A stream",
+          "correct": false,
+          "explanation": "Streams track changes.",
+          "ref": "Stream"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-result-cache-strike-01",
+      "concept": "sf-result-cache",
+      "round_type": "distractor_strike",
+      "level": 2,
+      "domain": 4,
+      "stem": "During a benchmark, a team needs every query to actually execute, not come back from earlier results. What should they change?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results",
+      "evidence": "By default, result reuse is enabled, but can be overridden at the account, user, and session level using the USE_CACHED_RESULT session parameter.",
+      "verified_on": "2026-12-21",
+      "options": [
+        {
+          "id": "a",
+          "text": "Set USE_CACHED_RESULT = FALSE for the session",
+          "correct": true,
+          "explanation": "Result reuse can be overridden with the USE_CACHED_RESULT parameter."
+        },
+        {
+          "id": "b",
+          "text": "Suspend the warehouse between queries",
+          "correct": false,
+          "explanation": "That clears the warehouse cache, not persisted results.",
+          "ref": "Warehouse cache",
+          "reason_tag": "wrong-service"
+        },
+        {
+          "id": "c",
+          "text": "Recreate the tables before each run",
+          "correct": false,
+          "explanation": "Heavy-handed; the parameter turns off reuse directly.",
+          "ref": "Result cache",
+          "reason_tag": "extra-overhead"
+        },
+        {
+          "id": "d",
+          "text": "Use a different role with no privileges",
+          "correct": false,
+          "explanation": "The role must still be able to run the queries.",
+          "ref": "Role privileges",
+          "reason_tag": "misses-constraint"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-result-cache-duel-01",
+      "concept": "sf-result-cache",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 4,
+      "stem": "Sort each statement as true or false about the result cache.",
+      "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results",
+      "evidence": "Snowflake uses persisted query results to avoid re-generating results when nothing has changed (i.e. “retrieval optimization”).",
+      "verified_on": "2026-12-21",
+      "duel": {
+        "left": "True",
+        "right": "False"
+      },
+      "cards": [
+        {
+          "text": "Results expire after 24 hours",
+          "answer": "left",
+          "explanation": "The cache expires after 24 hours.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results",
+          "evidence": "For persisted query results of all sizes, the cache expires after 24 hours."
+        },
+        {
+          "text": "A result can be reused forever if queried daily",
+          "answer": "right",
+          "explanation": "Reuse resets the 24 hours, but only up to 31 days from the first run.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results",
+          "evidence": "Note Each time the persisted result for a query is reused, Snowflake resets the 24-hour retention period for the result, up to a maximum of 31 days from the date and time that the query was first executed."
+        },
+        {
+          "text": "The role reusing it must have the required privileges",
+          "answer": "left",
+          "explanation": "The role accessing cached results needs the privileges.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results",
+          "evidence": "The role accessing the cached results has the required privileges."
+        },
+        {
+          "text": "A SHOW result can be reused by any role",
+          "answer": "right",
+          "explanation": "For SHOW queries, the role must match the one that generated the result.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results",
+          "evidence": "If the query was a SHOW query, the role executing the query must match the role that generated the cached results."
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-result-cache-pressure-01",
+      "concept": "sf-result-cache",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "How long do persisted query results stay in the cache if they're never reused?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results",
+      "evidence": "For persisted query results of all sizes, the cache expires after 24 hours.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "24 hours",
+          "correct": true,
+          "explanation": "The cache expires after 24 hours."
+        },
+        {
+          "id": "b",
+          "text": "31 days",
+          "correct": false,
+          "explanation": "31 days is the maximum with repeated reuse.",
+          "ref": "Result cache"
+        },
+        {
+          "id": "c",
+          "text": "Until the warehouse suspends",
+          "correct": false,
+          "explanation": "That's the warehouse cache.",
+          "ref": "Warehouse cache"
+        },
+        {
+          "id": "d",
+          "text": "7 days",
+          "correct": false,
+          "explanation": "It's 24 hours.",
+          "ref": "Result cache"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-result-cache-pressure-02",
+      "concept": "sf-result-cache",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "A result is reused every day. What is the longest it can keep being reused before Snowflake purges it?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results",
+      "evidence": "After 31 days, the result is purged and the next time the query is submitted, a new result is generated and persisted.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "31 days from when the query first ran",
+          "correct": true,
+          "explanation": "After 31 days, the result is purged."
+        },
+        {
+          "id": "b",
+          "text": "24 hours",
+          "correct": false,
+          "explanation": "Each reuse resets the 24 hours.",
+          "ref": "Result cache"
+        },
+        {
+          "id": "c",
+          "text": "1 year",
+          "correct": false,
+          "explanation": "The limit is 31 days.",
+          "ref": "Result cache"
+        },
+        {
+          "id": "d",
+          "text": "There's no limit",
+          "correct": false,
+          "explanation": "It's purged after 31 days.",
+          "ref": "Result cache"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-result-cache-mock-01",
+      "concept": "sf-result-cache",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "Which condition must hold for Snowflake to reuse a persisted query result?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results",
+      "evidence": "Retrieval Optimization¶ If a user repeats a query that has already been run, and the data in the table(s) hasn’t changed since the last time that the query was run, then the result of the query is the same.",
+      "verified_on": "2026-12-21",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The data in the queried tables hasn't changed since the query last ran",
+          "correct": true,
+          "explanation": "Results are reused when the query repeats and the table data hasn't changed."
+        },
+        {
+          "id": "b",
+          "text": "The same warehouse must still be running",
+          "correct": false,
+          "explanation": "Persisted results don't depend on the warehouse running.",
+          "ref": "Warehouse cache"
+        },
+        {
+          "id": "c",
+          "text": "The query must run within 5 minutes",
+          "correct": false,
+          "explanation": "Results last 24 hours.",
+          "ref": "Result cache"
+        },
+        {
+          "id": "d",
+          "text": "Search optimization must be enabled",
+          "correct": false,
+          "explanation": "It's unrelated.",
+          "ref": "Search optimization"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-warehouse-metadata-cache-gap-01",
+      "concept": "sf-warehouse-metadata-cache",
+      "round_type": "architecture_gap",
+      "level": 2,
+      "domain": 4,
+      "stem": "BI users run similar queries all day on one warehouse, but auto-suspend is set to 1 minute and queries keep starting cold. What setting fills the gap?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-cache",
+      "evidence": "For query warehouses, for example BI and SELECT use cases, Snowflake recommends setting auto-suspend to at least 10 minutes to maintain the cache for users.",
+      "verified_on": "2026-12-21",
+      "nodes": [
+        "Frequent similar BI queries",
+        "?",
+        "Warehouse cache stays warm"
+      ],
+      "gap_index": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Auto-suspend of at least 10 minutes",
+          "correct": true,
+          "explanation": "For BI and SELECT warehouses, Snowflake recommends auto-suspend of at least 10 minutes to keep the cache."
+        },
+        {
+          "id": "b",
+          "text": "Auto-suspend of 0 seconds",
+          "correct": false,
+          "explanation": "Suspending sooner drops the cache sooner.",
+          "ref": "Auto-suspend"
+        },
+        {
+          "id": "c",
+          "text": "Disable the result cache",
+          "correct": false,
+          "explanation": "That removes a different cache.",
+          "ref": "USE_CACHED_RESULT"
+        },
+        {
+          "id": "d",
+          "text": "A smaller warehouse",
+          "correct": false,
+          "explanation": "Size doesn't keep the cache warm.",
+          "ref": "Warehouse size"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-warehouse-metadata-cache-strike-01",
+      "concept": "sf-warehouse-metadata-cache",
+      "round_type": "distractor_strike",
+      "level": 2,
+      "domain": 4,
+      "stem": "A data science warehouse runs ad hoc, one-off queries. What auto-suspend does Snowflake suggest?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-cache",
+      "evidence": "For DevOps, DataOps, and Data Science use cases, Snowflake recommends setting auto-suspension to approximately 5 minutes because the cache is not as important for ad-hoc and unique queries.",
+      "verified_on": "2026-12-21",
+      "options": [
+        {
+          "id": "a",
+          "text": "About 5 minutes, since the cache matters less for ad hoc queries",
+          "correct": true,
+          "explanation": "For data science, Snowflake recommends around 5 minutes because the cache is less important."
+        },
+        {
+          "id": "b",
+          "text": "At least 10 minutes",
+          "correct": false,
+          "explanation": "That's the BI guidance, where the cache matters more.",
+          "ref": "Auto-suspend",
+          "reason_tag": "misses-constraint"
+        },
+        {
+          "id": "c",
+          "text": "Never suspend",
+          "correct": false,
+          "explanation": "Running idle burns credits for little cache benefit.",
+          "ref": "Auto-suspend",
+          "reason_tag": "extra-overhead"
+        },
+        {
+          "id": "d",
+          "text": "Suspend after every query",
+          "correct": false,
+          "explanation": "Each resume bills a 1-minute minimum.",
+          "ref": "Per-second billing",
+          "reason_tag": "extra-overhead"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-warehouse-metadata-cache-duel-01",
+      "concept": "sf-warehouse-metadata-cache",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 4,
+      "stem": "Sort each statement to the cache it describes.",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-cache",
+      "evidence": "A running warehouse maintains a cache of table data that can be accessed by queries running on the same warehouse.",
+      "verified_on": "2026-12-21",
+      "duel": {
+        "left": "Warehouse cache",
+        "right": "Result cache"
+      },
+      "cards": [
+        {
+          "text": "Holds table data for queries on the same running warehouse",
+          "answer": "left",
+          "explanation": "A running warehouse caches table data.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-cache",
+          "evidence": "A running warehouse maintains a cache of table data that can be accessed by queries running on the same warehouse."
+        },
+        {
+          "text": "Returns a previous result without running the query",
+          "answer": "right",
+          "explanation": "The result cache returns the earlier result.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results",
+          "evidence": "Instead of running the query again, Snowflake simply returns the same result that it returned previously."
+        },
+        {
+          "text": "Can be dropped when the warehouse suspends",
+          "answer": "left",
+          "explanation": "Suspending may drop the cache before the next query.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-cache",
+          "evidence": "If a warehouse is running frequent and similar queries, it might not make sense to suspend the warehouse in between queries because the cache might be dropped before the next query is executed."
+        },
+        {
+          "text": "Expires 24 hours after it was last used",
+          "answer": "right",
+          "explanation": "Persisted results expire after 24 hours.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results",
+          "evidence": "For persisted query results of all sizes, the cache expires after 24 hours."
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-warehouse-metadata-cache-pressure-01",
+      "concept": "sf-warehouse-metadata-cache",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "Which queries can read from a warehouse's cache?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-cache",
+      "evidence": "A running warehouse maintains a cache of table data that can be accessed by queries running on the same warehouse.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Queries running on the same warehouse",
+          "correct": true,
+          "explanation": "The cache is accessed by queries on the same warehouse."
+        },
+        {
+          "id": "b",
+          "text": "Any query in the account",
+          "correct": false,
+          "explanation": "It's per warehouse.",
+          "ref": "Warehouse cache"
+        },
+        {
+          "id": "c",
+          "text": "Only the query that filled it",
+          "correct": false,
+          "explanation": "Later queries on the warehouse can use it.",
+          "ref": "Warehouse cache"
+        },
+        {
+          "id": "d",
+          "text": "Queries from other accounts through a share",
+          "correct": false,
+          "explanation": "It's local to one warehouse.",
+          "ref": "Secure data sharing"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-warehouse-metadata-cache-pressure-02",
+      "concept": "sf-warehouse-metadata-cache",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "Why can deleting all rows from a table be very fast in Snowflake?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions",
+      "evidence": "For example, some operations, such as deleting all rows from a table, are metadata-only operations.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "It's a metadata-only operation",
+          "correct": true,
+          "explanation": "Deleting all rows from a table is a metadata-only operation."
+        },
+        {
+          "id": "b",
+          "text": "The result cache handles it",
+          "correct": false,
+          "explanation": "The result cache stores query results.",
+          "ref": "Result cache"
+        },
+        {
+          "id": "c",
+          "text": "Search optimization skips the rows",
+          "correct": false,
+          "explanation": "Search optimization is for lookups.",
+          "ref": "Search optimization"
+        },
+        {
+          "id": "d",
+          "text": "Fail-safe stores the rows instead",
+          "correct": false,
+          "explanation": "Fail-safe is for recovery.",
+          "ref": "Fail-safe"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-warehouse-metadata-cache-mock-01",
+      "concept": "sf-warehouse-metadata-cache",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "A warehouse runs one query every 30 minutes. Is a 10-minute auto-suspend a good way to keep its cache warm?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-cache",
+      "evidence": "For example, if a warehouse executes a query every 30 minutes, it does not make sense to set the auto-suspend setting to 10 minutes.",
+      "verified_on": "2026-12-21",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No; auto-suspend should match the workload, and 10 minutes doesn't fit a 30-minute cadence",
+          "correct": true,
+          "explanation": "If a warehouse runs a query every 30 minutes, a 10-minute auto-suspend doesn't make sense."
+        },
+        {
+          "id": "b",
+          "text": "Yes; 10 minutes always keeps the cache",
+          "correct": false,
+          "explanation": "It suspends before the next query anyway.",
+          "ref": "Auto-suspend"
+        },
+        {
+          "id": "c",
+          "text": "Yes, because the result cache covers it",
+          "correct": false,
+          "explanation": "The result cache is separate.",
+          "ref": "Result cache"
+        },
+        {
+          "id": "d",
+          "text": "No; caches only work with multi-cluster warehouses",
+          "correct": false,
+          "explanation": "Any running warehouse has a cache.",
+          "ref": "Warehouse cache"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-semi-structured-gap-01",
+      "concept": "sf-semi-structured",
+      "round_type": "architecture_gap",
+      "level": 1,
+      "domain": 4,
+      "stem": "JSON events with fields that change over time must load without defining a schema first. Which column type fills the gap?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/semistructured-intro",
+      "evidence": "A VARIANT can hold a value of any other data type, including an ARRAY or an OBJECT.",
+      "verified_on": "2026-12-21",
+      "nodes": [
+        "Evolving JSON events",
+        "?",
+        "Query with path notation"
+      ],
+      "gap_index": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "VARIANT",
+          "correct": true,
+          "explanation": "A VARIANT can hold any data type, including ARRAY and OBJECT, with no fixed schema."
+        },
+        {
+          "id": "b",
+          "text": "VARCHAR with fixed columns per field",
+          "correct": false,
+          "explanation": "That needs a fixed schema up front.",
+          "ref": "Structured data"
+        },
+        {
+          "id": "c",
+          "text": "NUMBER",
+          "correct": false,
+          "explanation": "NUMBER holds numbers only.",
+          "ref": "Data types"
+        },
+        {
+          "id": "d",
+          "text": "GEOGRAPHY",
+          "correct": false,
+          "explanation": "GEOGRAPHY holds spatial data.",
+          "ref": "Data types"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-semi-structured-strike-01",
+      "concept": "sf-semi-structured",
+      "round_type": "distractor_strike",
+      "level": 2,
+      "domain": 4,
+      "stem": "A query on src:Salesperson.Name returns NULL, but src:salesperson.name returns values. Why?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/querying-semistructured",
+      "evidence": "Important Regardless of which notation you use, the column name is case-insensitive but element names are case-sensitive.",
+      "verified_on": "2026-12-21",
+      "options": [
+        {
+          "id": "a",
+          "text": "Element names are case-sensitive, even though the column name isn't",
+          "correct": true,
+          "explanation": "Column names are case-insensitive but element names are case-sensitive."
+        },
+        {
+          "id": "b",
+          "text": "Dot notation doesn't work on nested objects",
+          "correct": false,
+          "explanation": "Dot notation traverses nested JSON paths.",
+          "ref": "Dot notation",
+          "reason_tag": "wrong-service"
+        },
+        {
+          "id": "c",
+          "text": "The VARIANT column must be cast to VARCHAR first",
+          "correct": false,
+          "explanation": "Casting changes output format, not path matching.",
+          "ref": "Casting",
+          "reason_tag": "misses-constraint"
+        },
+        {
+          "id": "d",
+          "text": "The column name must be uppercase",
+          "correct": false,
+          "explanation": "The column name is case-insensitive.",
+          "ref": "Identifiers",
+          "reason_tag": "misses-constraint"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-semi-structured-duel-01",
+      "concept": "sf-semi-structured",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 4,
+      "stem": "Sort each statement to the kind of data it describes.",
+      "source_url": "https://docs.snowflake.com/en/user-guide/semistructured-intro",
+      "evidence": "Two of the key attributes that distinguish semi-structured data from structured data are nested data structures and the lack of a fixed schema:",
+      "verified_on": "2026-12-21",
+      "duel": {
+        "left": "Semi-structured",
+        "right": "Structured"
+      },
+      "cards": [
+        {
+          "text": "New attributes can be added at any time",
+          "answer": "left",
+          "explanation": "Semi-structured data has no prior schema and can evolve.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/semistructured-intro",
+          "evidence": "Semi-structured data does not require a prior definition of a schema and can constantly evolve (i.e. new attributes can be added at any time)."
+        },
+        {
+          "text": "Needs a fixed schema before loading",
+          "answer": "right",
+          "explanation": "Structured data requires a fixed schema defined first.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/semistructured-intro",
+          "evidence": "Structured data requires a fixed schema that is defined before the data can be loaded and queried in a relational database system."
+        },
+        {
+          "text": "Objects can contain arrays that contain more objects",
+          "answer": "left",
+          "explanation": "Nesting is a key trait of semi-structured data.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/semistructured-intro",
+          "evidence": "Complex data structures can be built by nesting simpler data types, such as arrays and objects. (Note: a Snowflake OBJECT corresponds to a “dictionary” or a “map”."
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-semi-structured-pressure-01",
+      "concept": "sf-semi-structured",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "Which syntax uses dot notation to read a nested JSON element?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/querying-semistructured",
+      "evidence": "For example, in the following list, the first two paths are equivalent, but the third is not: src:salesperson.name SRC:salesperson.name SRC:Salesperson.Name Dot Notation¶ Use dot notation to traverse a path in a JSON object: <column>:<level1_element>.<level2_element>.<level3_element>.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "src:salesperson.name",
+          "correct": true,
+          "explanation": "Dot notation is <column>:<level1>.<level2>."
+        },
+        {
+          "id": "b",
+          "text": "src.salesperson.name",
+          "correct": false,
+          "explanation": "The first level after the column uses a colon.",
+          "ref": "Dot notation"
+        },
+        {
+          "id": "c",
+          "text": "src->salesperson->name",
+          "correct": false,
+          "explanation": "Arrows aren't Snowflake path syntax.",
+          "ref": "Dot notation"
+        },
+        {
+          "id": "d",
+          "text": "src[salesperson][name]",
+          "correct": false,
+          "explanation": "Bracket notation quotes element names: src['salesperson']['name'].",
+          "ref": "Bracket notation"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-semi-structured-pressure-02",
+      "concept": "sf-semi-structured",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "A query returns \"Frank Beasley\" with double quotes from a VARIANT. How do you get plain text?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/querying-semistructured",
+      "evidence": "You can eliminate the double quotes by explicitly casting the values.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cast the value explicitly, for example ::STRING",
+          "correct": true,
+          "explanation": "Explicitly casting the values removes the double quotes."
+        },
+        {
+          "id": "b",
+          "text": "Use bracket notation instead",
+          "correct": false,
+          "explanation": "Both notations return VARIANT.",
+          "ref": "Bracket notation"
+        },
+        {
+          "id": "c",
+          "text": "Use uppercase element names",
+          "correct": false,
+          "explanation": "Element names are case-sensitive; that would return NULL.",
+          "ref": "Case sensitivity"
+        },
+        {
+          "id": "d",
+          "text": "Load the JSON as CSV",
+          "correct": false,
+          "explanation": "Casting solves it at query time.",
+          "ref": "File formats"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-semi-structured-mock-01",
+      "concept": "sf-semi-structured",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "What type do the : . and [] operators return when traversing a VARIANT?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/querying-semistructured",
+      "evidence": "Note In the following examples, the query output is enclosed in double quotes because the query output is VARIANT, not VARCHAR. (The VARIANT values are not strings; the VARIANT values contain strings.) Operators : and subsequent . and [] always return VARIANT values containing strings.",
+      "verified_on": "2026-12-21",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "VARIANT",
+          "correct": true,
+          "explanation": "These operators always return VARIANT values."
+        },
+        {
+          "id": "b",
+          "text": "VARCHAR",
+          "correct": false,
+          "explanation": "They return VARIANT, which is why values show in double quotes.",
+          "ref": "VARCHAR"
+        },
+        {
+          "id": "c",
+          "text": "OBJECT",
+          "correct": false,
+          "explanation": "They return VARIANT.",
+          "ref": "OBJECT"
+        },
+        {
+          "id": "d",
+          "text": "The original JSON type",
+          "correct": false,
+          "explanation": "Values come back as VARIANT until you cast them.",
+          "ref": "Casting"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-flatten-gap-01",
+      "concept": "sf-flatten",
+      "round_type": "architecture_gap",
+      "level": 2,
+      "domain": 4,
+      "stem": "Each order row holds a JSON array of line items. Reporting needs one row per line item. What fills the gap?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/functions/flatten",
+      "evidence": "FLATTEN can be used to convert semi-structured data to a relational representation.",
+      "verified_on": "2026-12-21",
+      "nodes": [
+        "orders.items (ARRAY)",
+        "?",
+        "One row per line item"
+      ],
+      "gap_index": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "LATERAL FLATTEN on the items array",
+          "correct": true,
+          "explanation": "FLATTEN converts semi-structured data to a relational representation, one row per element."
+        },
+        {
+          "id": "b",
+          "text": "PARSE_JSON on the column",
+          "correct": false,
+          "explanation": "PARSE_JSON turns text into VARIANT; it doesn't explode arrays into rows.",
+          "ref": "PARSE_JSON"
+        },
+        {
+          "id": "c",
+          "text": "A window function",
+          "correct": false,
+          "explanation": "Window functions compute over partitions; they don't explode arrays.",
+          "ref": "Window functions"
+        },
+        {
+          "id": "d",
+          "text": "GROUP BY order_id",
+          "correct": false,
+          "explanation": "That collapses rows instead of expanding them.",
+          "ref": "Aggregate functions"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-flatten-strike-01",
+      "concept": "sf-flatten",
+      "round_type": "distractor_strike",
+      "level": 3,
+      "domain": 4,
+      "stem": "Some orders have an empty items array, and they vanish from the flattened output. The report must still list them. What fixes it?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/functions/flatten",
+      "evidence": "Zero-length string (empty path) OUTER => TRUE | FALSE If FALSE, any input rows that can’t be expanded, either because they can’t be accessed in the path or because they have zero fields or entries, are completely omitted from the output.",
+      "verified_on": "2026-12-21",
+      "options": [
+        {
+          "id": "a",
+          "text": "Set OUTER => TRUE in FLATTEN",
+          "correct": true,
+          "explanation": "With OUTER => FALSE (the default), rows that can't be expanded are omitted; TRUE keeps them."
+        },
+        {
+          "id": "b",
+          "text": "Set RECURSIVE => TRUE",
+          "correct": false,
+          "explanation": "RECURSIVE expands sub-elements; it doesn't keep empty rows.",
+          "ref": "RECURSIVE",
+          "reason_tag": "wrong-service"
+        },
+        {
+          "id": "c",
+          "text": "Change the PATH to an empty string",
+          "correct": false,
+          "explanation": "PATH chooses what to expand; it doesn't keep rows with nothing to expand.",
+          "ref": "PATH",
+          "reason_tag": "misses-constraint"
+        },
+        {
+          "id": "d",
+          "text": "UNION the missing orders back in a second query",
+          "correct": false,
+          "explanation": "OUTER => TRUE does it in one pass.",
+          "ref": "UNION",
+          "reason_tag": "extra-overhead"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-flatten-duel-01",
+      "concept": "sf-flatten",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 4,
+      "stem": "Sort each FLATTEN argument to what it does.",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/functions/flatten",
+      "evidence": "Syntax¶ Copy code FLATTEN( INPUT => <expr> [ , PATH => <constant_expr> ] [ , OUTER => TRUE | FALSE ] [ , RECURSIVE => TRUE | FALSE ] [ , MODE => 'OBJECT' | 'ARRAY' | 'BOTH' ] ) Arguments¶ Required:",
+      "verified_on": "2026-12-21",
+      "duel": {
+        "left": "PATH",
+        "right": "RECURSIVE"
+      },
+      "cards": [
+        {
+          "text": "Names the element inside the VARIANT to flatten",
+          "answer": "left",
+          "explanation": "PATH is the path to the element that needs to be flattened.",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/functions/flatten",
+          "evidence": "PATH => constant_expr The path to the element within a VARIANT data structure that needs to be flattened."
+        },
+        {
+          "text": "When TRUE, expands all sub-elements too",
+          "answer": "right",
+          "explanation": "RECURSIVE => TRUE expands all sub-elements recursively.",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/functions/flatten",
+          "evidence": "If TRUE, the expansion is performed for all sub-elements recursively."
+        },
+        {
+          "text": "Can be empty to flatten the outermost element",
+          "answer": "left",
+          "explanation": "An empty path flattens the outermost element.",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/functions/flatten",
+          "evidence": "Can be a zero-length string (that is, an empty path) if the outermost element is to be flattened."
+        },
+        {
+          "text": "When FALSE, expands only the referenced element",
+          "answer": "right",
+          "explanation": "RECURSIVE => FALSE expands only the element referenced by PATH.",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/functions/flatten",
+          "evidence": "RECURSIVE => TRUE | FALSE If FALSE, only the element referenced by PATH is expanded."
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-flatten-pressure-01",
+      "concept": "sf-flatten",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "What kind of function is FLATTEN?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/functions/flatten",
+      "evidence": "FLATTEN is a table function that takes a VARIANT, OBJECT, or ARRAY column and produces a lateral view — an inline view that contains correlations to other tables that precede it in the FROM clause.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "A table function that produces a lateral view",
+          "correct": true,
+          "explanation": "FLATTEN is a table function that produces a lateral view."
+        },
+        {
+          "id": "b",
+          "text": "An aggregate function",
+          "correct": false,
+          "explanation": "Aggregates collapse rows; FLATTEN expands them.",
+          "ref": "Aggregate functions"
+        },
+        {
+          "id": "c",
+          "text": "A window function",
+          "correct": false,
+          "explanation": "FLATTEN doesn't use OVER.",
+          "ref": "Window functions"
+        },
+        {
+          "id": "d",
+          "text": "A scalar cast function",
+          "correct": false,
+          "explanation": "It returns rows, not one value.",
+          "ref": "Casting"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-flatten-pressure-02",
+      "concept": "sf-flatten",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "Which input types can FLATTEN take?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/functions/flatten",
+      "evidence": "FLATTEN is a table function that takes a VARIANT, OBJECT, or ARRAY column and produces a lateral view — an inline view that contains correlations to other tables that precede it in the FROM clause.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "VARIANT, OBJECT or ARRAY",
+          "correct": true,
+          "explanation": "FLATTEN takes a VARIANT, OBJECT or ARRAY column."
+        },
+        {
+          "id": "b",
+          "text": "Only ARRAY",
+          "correct": false,
+          "explanation": "VARIANT and OBJECT also work.",
+          "ref": "FLATTEN"
+        },
+        {
+          "id": "c",
+          "text": "Only VARCHAR containing JSON",
+          "correct": false,
+          "explanation": "It takes semi-structured types.",
+          "ref": "PARSE_JSON"
+        },
+        {
+          "id": "d",
+          "text": "Any numeric column",
+          "correct": false,
+          "explanation": "It's for semi-structured data.",
+          "ref": "FLATTEN"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-flatten-mock-01",
+      "concept": "sf-flatten",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "What does FLATTEN do?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/functions/flatten",
+      "evidence": "Table functions , Semi-structured and structured data functions (Extraction) FLATTEN¶ Flattens (explodes) compound values into multiple rows.",
+      "verified_on": "2026-12-21",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Explodes compound values into multiple rows",
+          "correct": true,
+          "explanation": "FLATTEN flattens (explodes) compound values into multiple rows."
+        },
+        {
+          "id": "b",
+          "text": "Combines many rows into one JSON array",
+          "correct": false,
+          "explanation": "That's ARRAY_AGG.",
+          "ref": "ARRAY_AGG"
+        },
+        {
+          "id": "c",
+          "text": "Removes nested objects from a VARIANT",
+          "correct": false,
+          "explanation": "It expands them into rows.",
+          "ref": "FLATTEN"
+        },
+        {
+          "id": "d",
+          "text": "Compresses a table's micro-partitions",
+          "correct": false,
+          "explanation": "It's a query function.",
+          "ref": "Micro-partitions"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-unstructured-files-gap-01",
+      "concept": "sf-unstructured-files",
+      "round_type": "architecture_gap",
+      "level": 3,
+      "domain": 4,
+      "stem": "A file admin must give one role temporary, audited access to scanned invoices on a stage, without making them open to anyone with a link. What fills the gap?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro",
+      "evidence": "Scoped URL File URL Pre-signed URL Use cases Recommended for file administrators to give scoped access to data files to specific roles in the same account.",
+      "verified_on": "2026-12-21",
+      "nodes": [
+        "Invoices on a stage",
+        "View returning ?",
+        "Role in the same account"
+      ],
+      "gap_index": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Scoped URLs",
+          "correct": true,
+          "explanation": "Scoped URLs are recommended for giving scoped access to specific roles, and their use is recorded."
+        },
+        {
+          "id": "b",
+          "text": "Pre-signed URLs",
+          "correct": false,
+          "explanation": "Anyone with a pre-signed URL can open the file until the token expires.",
+          "ref": "Pre-signed URL"
+        },
+        {
+          "id": "c",
+          "text": "A public external bucket",
+          "correct": false,
+          "explanation": "That removes access control entirely.",
+          "ref": "External stage"
+        },
+        {
+          "id": "d",
+          "text": "COPY INTO a table",
+          "correct": false,
+          "explanation": "Unstructured files aren't loaded as rows.",
+          "ref": "COPY INTO"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-unstructured-files-strike-01",
+      "concept": "sf-unstructured-files",
+      "round_type": "distractor_strike",
+      "level": 2,
+      "domain": 4,
+      "stem": "A partner app with no Snowflake login must download a product image for the next hour. Which URL fits?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro",
+      "evidence": "Pre-signed URLs are open; any user or application can directly access or download the files.",
+      "verified_on": "2026-12-21",
+      "options": [
+        {
+          "id": "a",
+          "text": "A pre-signed URL with a one-hour expiration",
+          "correct": true,
+          "explanation": "Pre-signed URLs are open to any user or application, with a configurable expiration."
+        },
+        {
+          "id": "b",
+          "text": "A scoped URL",
+          "correct": false,
+          "explanation": "Only the user who generates a scoped URL can use it.",
+          "ref": "Scoped URL",
+          "reason_tag": "misses-constraint"
+        },
+        {
+          "id": "c",
+          "text": "A file URL",
+          "correct": false,
+          "explanation": "File URLs need an authorization token, which the partner doesn't have.",
+          "ref": "File URL",
+          "reason_tag": "misses-constraint"
+        },
+        {
+          "id": "d",
+          "text": "Make the stage's bucket public forever",
+          "correct": false,
+          "explanation": "That over-exposes every file.",
+          "ref": "External stage",
+          "reason_tag": "insecure"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-unstructured-files-duel-01",
+      "concept": "sf-unstructured-files",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 4,
+      "stem": "Sort each property to the URL type.",
+      "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro",
+      "evidence": "Snowflake records information in the query history about who uses a scoped URL to access a file, and when.",
+      "verified_on": "2026-12-21",
+      "duel": {
+        "left": "Scoped URL",
+        "right": "Pre-signed URL"
+      },
+      "cards": [
+        {
+          "text": "Only the user who generated it can use it",
+          "answer": "left",
+          "explanation": "Only the generating user can use a scoped URL.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro",
+          "evidence": "Authorization Only the user who generates a scoped URL can use the URL to access the referenced file."
+        },
+        {
+          "text": "Anyone holding it can access the file until the token expires",
+          "answer": "right",
+          "explanation": "Pre-signed URLs work for anyone who has them.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro",
+          "evidence": "Any person who has the pre-signed URL can access the referenced file for the life of the token."
+        },
+        {
+          "text": "Use is recorded in query history",
+          "answer": "left",
+          "explanation": "Snowflake records who used a scoped URL and when.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro",
+          "evidence": "Snowflake records information in the query history about who uses a scoped URL to access a file, and when."
+        },
+        {
+          "text": "Its expiration time is configurable",
+          "answer": "right",
+          "explanation": "The pre-signed access token's expiration is configurable.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro",
+          "evidence": "The expiration time for the access token is configurable."
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-unstructured-files-pressure-01",
+      "concept": "sf-unstructured-files",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "When does a scoped URL expire?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro",
+      "evidence": "The URL expires when the persisted query result period ends (that is, when the results cache expires), which is currently 24 hours.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "When the results cache expires, currently 24 hours",
+          "correct": true,
+          "explanation": "A scoped URL expires when the persisted query result period ends, currently 24 hours."
+        },
+        {
+          "id": "b",
+          "text": "Never",
+          "correct": false,
+          "explanation": "That describes a file URL.",
+          "ref": "File URL"
+        },
+        {
+          "id": "c",
+          "text": "After 7 days",
+          "correct": false,
+          "explanation": "It's tied to the 24-hour result cache.",
+          "ref": "Scoped URL"
+        },
+        {
+          "id": "d",
+          "text": "When the warehouse suspends",
+          "correct": false,
+          "explanation": "It's tied to the result cache, not the warehouse.",
+          "ref": "Warehouse cache"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-unstructured-files-pressure-02",
+      "concept": "sf-unstructured-files",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "Which URL type is a permanent URL to a file on a stage?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro",
+      "evidence": "Permanent URL to a file on a stage.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "File URL",
+          "correct": true,
+          "explanation": "A file URL is a permanent URL to a staged file."
+        },
+        {
+          "id": "b",
+          "text": "Scoped URL",
+          "correct": false,
+          "explanation": "Scoped URLs expire with the result cache.",
+          "ref": "Scoped URL"
+        },
+        {
+          "id": "c",
+          "text": "Pre-signed URL",
+          "correct": false,
+          "explanation": "Pre-signed URLs expire with their token.",
+          "ref": "Pre-signed URL"
+        },
+        {
+          "id": "d",
+          "text": "Directory table URL",
+          "correct": false,
+          "explanation": "Directory tables return URLs; the permanent one is the file URL.",
+          "ref": "Directory table"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-unstructured-files-mock-01",
+      "concept": "sf-unstructured-files",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "Which stages support unstructured data files?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro",
+      "evidence": "Cloud Storage service support¶ Both external (external cloud storage) and internal (Snowflake) stages support unstructured data.",
+      "verified_on": "2026-12-21",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both internal and external stages",
+          "correct": true,
+          "explanation": "Both external and internal stages support unstructured data."
+        },
+        {
+          "id": "b",
+          "text": "Only external stages",
+          "correct": false,
+          "explanation": "Internal stages support it too.",
+          "ref": "Internal stage"
+        },
+        {
+          "id": "c",
+          "text": "Only internal stages",
+          "correct": false,
+          "explanation": "External stages support it too.",
+          "ref": "External stage"
+        },
+        {
+          "id": "d",
+          "text": "Neither; files must be loaded into tables",
+          "correct": false,
+          "explanation": "Unstructured files stay on stages.",
+          "ref": "Unstructured data"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-window-aggregate-gap-01",
+      "concept": "sf-window-aggregate",
+      "round_type": "architecture_gap",
+      "level": 2,
+      "domain": 4,
+      "stem": "A report must list every sale with a running total for its region beside it, without collapsing the rows. What fills the gap?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/functions-window-using",
+      "evidence": "For a window function, the input is each row within a partition, and the output is one row per input row.",
+      "verified_on": "2026-12-21",
+      "nodes": [
+        "Sales rows",
+        "?",
+        "Each sale + regional running total"
+      ],
+      "gap_index": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "SUM(...) OVER (PARTITION BY region ORDER BY sale_date)",
+          "correct": true,
+          "explanation": "A window function returns one row per input row, computed over the partition."
+        },
+        {
+          "id": "b",
+          "text": "SUM(...) with GROUP BY region",
+          "correct": false,
+          "explanation": "An aggregate returns one row per group, collapsing the sales.",
+          "ref": "Aggregate functions"
+        },
+        {
+          "id": "c",
+          "text": "LATERAL FLATTEN",
+          "correct": false,
+          "explanation": "FLATTEN expands arrays.",
+          "ref": "FLATTEN"
+        },
+        {
+          "id": "d",
+          "text": "A stream on the sales table",
+          "correct": false,
+          "explanation": "Streams track changes.",
+          "ref": "Stream"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-window-aggregate-strike-01",
+      "concept": "sf-window-aggregate",
+      "round_type": "distractor_strike",
+      "level": 2,
+      "domain": 4,
+      "stem": "An analyst writes AVG(price) and wants one average per menu category. What should the query include?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/functions-window-using",
+      "evidence": "Copy code SELECT menu_category, AVG(menu_cogs_usd) avg_cogs FROM menu_items GROUP BY 1 ORDER BY menu_category; +---------------+------------+ | MENU_CATEGORY | AVG_COGS | |---------------+------------| | Beverage | 0.60000000 | | Dessert | 1.79166667 | | Main | 6.11046512 | | Snack | 3.10000000 | +---------------+------------+ Note that the function returns one grouped result for avg_cogs.",
+      "verified_on": "2026-12-21",
+      "options": [
+        {
+          "id": "a",
+          "text": "GROUP BY menu_category, so AVG returns one row per category",
+          "correct": true,
+          "explanation": "With GROUP BY, the aggregate returns one grouped result per category."
+        },
+        {
+          "id": "b",
+          "text": "AVG(price) OVER (PARTITION BY menu_category)",
+          "correct": false,
+          "explanation": "That repeats the average on every row instead of one row per category.",
+          "ref": "Window functions",
+          "reason_tag": "misses-constraint"
+        },
+        {
+          "id": "c",
+          "text": "FLATTEN the category column",
+          "correct": false,
+          "explanation": "FLATTEN is for semi-structured data.",
+          "ref": "FLATTEN",
+          "reason_tag": "wrong-service"
+        },
+        {
+          "id": "d",
+          "text": "A separate query for each category",
+          "correct": false,
+          "explanation": "GROUP BY does it in one query.",
+          "ref": "GROUP BY",
+          "reason_tag": "extra-overhead"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-window-aggregate-duel-01",
+      "concept": "sf-window-aggregate",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 4,
+      "stem": "Sort each statement to the function type.",
+      "source_url": "https://docs.snowflake.com/en/user-guide/functions-window-using",
+      "evidence": "Several standard aggregate functions, such as SUM, COUNT, and AVG, have corresponding window functions with the same name.",
+      "verified_on": "2026-12-21",
+      "duel": {
+        "left": "Aggregate function",
+        "right": "Window function"
+      },
+      "cards": [
+        {
+          "text": "Input is a group of rows; output is one row",
+          "answer": "left",
+          "explanation": "Aggregates return one row for a group.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/functions-window-using",
+          "evidence": "For an aggregate function, the input is a group of rows, and the output is one row."
+        },
+        {
+          "text": "Defined by an OVER clause",
+          "answer": "right",
+          "explanation": "The OVER clause defines window behavior.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/functions-window-using",
+          "evidence": "The syntax that defines this behavior is the OVER clause for the function."
+        },
+        {
+          "text": "Returns exactly one row even with zero input rows",
+          "answer": "left",
+          "explanation": "An aggregate always returns exactly one row.",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/functions-aggregation",
+          "evidence": "An aggregate function always returns exactly one row, even when the input contains zero rows."
+        },
+        {
+          "text": "Powers a moving average over an explicit frame",
+          "answer": "right",
+          "explanation": "A moving average is a rolling window calculation.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/functions-window-using",
+          "evidence": "This query is a simple example of a “moving average,” a rolling calculation that depends on an explicit window frame."
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-window-aggregate-pressure-01",
+      "concept": "sf-window-aggregate",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "What does a window function operate on?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/functions-window-using",
+      "evidence": "Introduction¶ A window function is an analytic SQL function that operates on a group of related rows known as a partition.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "A group of related rows known as a partition",
+          "correct": true,
+          "explanation": "A window function operates on a partition of related rows."
+        },
+        {
+          "id": "b",
+          "text": "A micro-partition on disk",
+          "correct": false,
+          "explanation": "A window partition is a logical group of rows, not storage.",
+          "ref": "Micro-partitions"
+        },
+        {
+          "id": "c",
+          "text": "A single row only",
+          "correct": false,
+          "explanation": "It looks at related rows in the partition.",
+          "ref": "Scalar functions"
+        },
+        {
+          "id": "d",
+          "text": "A whole database",
+          "correct": false,
+          "explanation": "It works within a query's partitions.",
+          "ref": "Window functions"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-window-aggregate-pressure-02",
+      "concept": "sf-window-aggregate",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "What does an aggregate function typically return when given zero rows?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/functions-aggregation",
+      "evidence": "Typically, if the input contains zero rows, the output is NULL.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "One row, typically NULL",
+          "correct": true,
+          "explanation": "An aggregate always returns one row; with zero input rows the output is typically NULL."
+        },
+        {
+          "id": "b",
+          "text": "No rows",
+          "correct": false,
+          "explanation": "It always returns exactly one row.",
+          "ref": "Aggregate functions"
+        },
+        {
+          "id": "c",
+          "text": "An error",
+          "correct": false,
+          "explanation": "Zero rows aren't an error.",
+          "ref": "Aggregate functions"
+        },
+        {
+          "id": "d",
+          "text": "One row per partition",
+          "correct": false,
+          "explanation": "That's window function behavior.",
+          "ref": "Window functions"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-window-aggregate-mock-01",
+      "concept": "sf-window-aggregate",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "How does SUM as a window function differ from SUM as an aggregate?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/functions-window-using",
+      "evidence": "For example, the SUM aggregate function returns a single total value for all of the input rows, whereas a window function returns multiple totals: one for each row (the current row) relative to all the other rows in the partition.",
+      "verified_on": "2026-12-21",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The window version returns a total for each row; the aggregate returns one total",
+          "correct": true,
+          "explanation": "The aggregate returns a single total; the window function returns one per row."
+        },
+        {
+          "id": "b",
+          "text": "The window version is faster but less accurate",
+          "correct": false,
+          "explanation": "The difference is output shape.",
+          "ref": "Window functions"
+        },
+        {
+          "id": "c",
+          "text": "They're identical",
+          "correct": false,
+          "explanation": "Their outputs differ in row count.",
+          "ref": "Window functions"
+        },
+        {
+          "id": "d",
+          "text": "The aggregate version needs OVER",
+          "correct": false,
+          "explanation": "OVER marks the window version.",
+          "ref": "OVER clause"
+        }
+      ]
+    }
+  ]
+}

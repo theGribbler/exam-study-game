@@ -1,0 +1,184 @@
+{
+  "company": {
+    "name": "Kestrel Ridge Outfitters",
+    "premise": "Kestrel Ridge Outfitters is a fictional mid-sized outdoor-gear retailer with stores in North America and Europe, a web shop, a mobile trail app, and a support line that takes thousands of calls a week. Leadership wants \"Ridgeline\", a generative AI assistant that answers product and trail questions, helps support agents, and drafts gear recommendations, built on Amazon Bedrock.",
+    "role": "You are the GenAI engineer who owns Ridgeline from its first API to its cost reports. Each stage adds one layer to the system, and each beat is a request that lands on your desk."
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "title": "API front door",
+      "intro": "Ridgeline needs a front door: one API that the web shop, the mobile app and partner systems can all call safely.",
+      "beats": [
+        {
+          "id": "s1-b1",
+          "concepts": ["apigw-openapi-api-first", "apigw-request-validation"],
+          "text": "The web and mobile teams want to start building against Ridgeline today, before any model is wired up. You publish the API contract first, and you make sure malformed questions never cost a model call."
+        },
+        {
+          "id": "s1-b2",
+          "concepts": ["lambda-webhook-handlers", "lambda-timeout-guards"],
+          "text": "The order system will push a webhook to Ridgeline whenever a shipment changes, sometimes twice for the same event. Meanwhile a slow model call has been running until the function times out, and the caller gets nothing useful back."
+        },
+        {
+          "id": "s1-b3",
+          "concepts": ["fm-token-limit-management", "apigw-response-streaming"],
+          "text": "Customers paste whole trip itineraries into the chat box, and some requests are too large for the model. The ones that do fit take ten seconds before the first word appears, and testers say the assistant feels frozen."
+        },
+        {
+          "id": "s1-b4",
+          "concepts": ["amplify-ai-kit", "wavelength-edge-deployment"],
+          "text": "Marketing wants a chat widget on the web shop by next month without a dedicated front-end team. The mobile trail app team wants near-instant responses for hikers on 5G networks near the parks."
+        },
+        {
+          "id": "s1-b5",
+          "concepts": ["well-architected-custom-lenses", "well-architected-genai-lens"],
+          "text": "Before Ridgeline goes to more teams, the architecture board asks for a repeatable review that every Kestrel Ridge GenAI project must pass, using AWS guidance plus a few house rules."
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "title": "Model interaction and routing",
+      "intro": "With the front door in place, Ridgeline has to talk to models well: the right model for each request, well-formed conversations and prompts the whole company can govern.",
+      "beats": [
+        {
+          "id": "s2-b1",
+          "concepts": ["bedrock-runtime-apis", "converse-conversation-formatting"],
+          "text": "The first prototype hard-coded one model's request body. Now Ridgeline needs multi-turn chat that can call the inventory lookup tool, and the team wants to swap models without rewriting the payloads."
+        },
+        {
+          "id": "s2-b2",
+          "concepts": ["inference-parameters", "structured-prompt-components"],
+          "text": "Product descriptions come out creative when they should be accurate, and return-policy answers vary from one call to the next. You restructure the prompt and tune how the model samples."
+        },
+        {
+          "id": "s2-b3",
+          "concepts": ["prompt-template-repository-s3", "static-model-routing"],
+          "text": "Three teams have their own copies of the prompts and nobody knows which is current. Finance also asks why simple order-status questions go to the most expensive model."
+        },
+        {
+          "id": "s2-b4",
+          "concepts": ["stepfunctions-content-routing", "stepfunctions-agent-patterns"],
+          "text": "Support tickets arrive as a mix of warranty claims, sizing questions and complaints, and each needs a different specialist. Some tickets also attach a dozen photos that all need the same analysis."
+        },
+        {
+          "id": "s2-b5",
+          "concepts": ["model-ensemble-aggregation", "bedrock-agents-action-groups"],
+          "text": "Gear recommendations from a single model have been uneven, so you try asking several and combining the answers. Then the store team wants Ridgeline to place holds on items itself, with a human-confirmed step for anything that charges a card."
+        },
+        {
+          "id": "s2-b6",
+          "concepts": ["bedrock-multi-agent-collaboration", "model-selection-evaluation"],
+          "text": "Ridgeline now has separate agents for orders, trails and returns, and customers do not know which one to ask. Before adding more, you need evidence on which model actually performs best for each job."
+        },
+        {
+          "id": "s2-b7",
+          "concepts": ["model-customization-methods", "custom-model-deployment"],
+          "text": "The base models keep getting Kestrel Ridge's product line and tone wrong. You have years of labeled support transcripts and a large catalog of product text, and you need a plan to customize a model and serve it."
+        },
+        {
+          "id": "s2-b8",
+          "concepts": ["model-lifecycle-retirement"],
+          "text": "An email from AWS says the model behind the recommendation feature is moving to legacy status. You need a replacement plan before its end-of-life date."
+        }
+      ]
+    },
+    {
+      "stage": 3,
+      "title": "RAG and data",
+      "intro": "Ridgeline's answers are only as good as what it knows. This stage brings in Kestrel Ridge's manuals, trail guides and support calls as grounded, retrievable knowledge.",
+      "beats": [
+        {
+          "id": "s3-b1",
+          "concepts": ["data-validation-lambda", "transcribe-audio-processing"],
+          "text": "Teams drop training and reference files into S3 in every format imaginable, and some are broken. The support line also wants call recordings turned into text Ridgeline can learn from, but the transcripts mangle product names."
+        },
+        {
+          "id": "s3-b2",
+          "concepts": ["kb-chunking-strategies", "embedding-batch-sqs-lambda"],
+          "text": "Answers drawn from long tent manuals keep losing the setup step they need. Re-embedding twenty thousand trail guides also keeps failing halfway, and the retries redo work that already succeeded."
+        },
+        {
+          "id": "s3-b3",
+          "concepts": ["kb-vector-stores", "dynamodb-vector-metadata"],
+          "text": "You need somewhere to keep the embeddings, and product data such as price, stock and Region already lives in DynamoDB. The catalog changes every hour, and search results must not show discontinued gear."
+        },
+        {
+          "id": "s3-b4",
+          "concepts": ["kb-retrieval-apis", "kb-retrieval-latency"],
+          "text": "One team wants Ridgeline to answer directly with citations, while another only wants the matching passages to feed its own prompt. Users in Europe report that answers grounded in the knowledge base have become slow."
+        }
+      ]
+    },
+    {
+      "stage": 4,
+      "title": "Safety and privacy",
+      "intro": "Ridgeline is about to open to the public. Legal and security need it to refuse harmful requests, protect customer data and prove it treats customers fairly.",
+      "beats": [
+        {
+          "id": "s4-b1",
+          "concepts": ["guardrails-policies", "guardrails-grounding-applyguardrail"],
+          "text": "Testers got Ridgeline to give medical advice for altitude sickness and to repeat a customer's phone number back. It also invented a warranty term that is not in any document."
+        },
+        {
+          "id": "s4-b2",
+          "concepts": ["custom-moderation-workflows", "apigw-response-filtering"],
+          "text": "Customers can now upload trip photos with their reviews, and some uploads are inappropriate. The security team also wants a last check at the API layer so internal fields never leak in responses."
+        },
+        {
+          "id": "s4-b3",
+          "concepts": ["pii-detection-macie-comprehend", "bedrock-native-data-privacy"],
+          "text": "An audit asks where customer PII lives across the S3 data lake and whether it can flow into prompts. The privacy officer also wants to know what Bedrock itself does with Kestrel Ridge's prompts and fine-tuning data."
+        },
+        {
+          "id": "s4-b4",
+          "concepts": ["s3-retention-lifecycle", "data-access-monitoring"],
+          "text": "European rules say invocation logs must be kept for a set period and then deleted. Security also wants an alert whenever someone reads the bucket of support transcripts."
+        },
+        {
+          "id": "s4-b5",
+          "concepts": ["log-data-masking", "prompt-ab-testing-fairness"],
+          "text": "Application logs are full of customers' email addresses. Separately, a complaint claims Ridgeline recommends cheaper gear to some customers, and you need a controlled comparison of prompt variants to check."
+        }
+      ]
+    },
+    {
+      "stage": 5,
+      "title": "Monitoring and cost",
+      "intro": "Ridgeline is live and popular. Now it has to stay fast, observable, reliable through updates and affordable as usage grows.",
+      "beats": [
+        {
+          "id": "s5-b1",
+          "concepts": ["bedrock-pricing-poc", "token-response-size-controls"],
+          "text": "The CFO wants a cost forecast before the holiday season, starting from what the pilot actually spent. Some answers run to several pages when a paragraph would do."
+        },
+        {
+          "id": "s5-b2",
+          "concepts": ["bedrock-batch-inference", "bedrock-prompt-caching"],
+          "text": "Each night Ridgeline rewrites forty thousand product descriptions, and nobody needs them in real time. Every chat request also repeats the same long system prompt and catalog preamble."
+        },
+        {
+          "id": "s5-b3",
+          "concepts": ["cross-region-inference", "inference-profile-cost-tracking"],
+          "text": "On Black Friday, requests hit throttling limits in the home Region. Finance also wants Bedrock spend split by team: web shop, support and mobile."
+        },
+        {
+          "id": "s5-b4",
+          "concepts": ["converse-metrics-profiling", "user-interaction-tracking"],
+          "text": "Some prompt patterns are much slower than others, and you need to find out which. Product wants to know where in the chat widget users give up."
+        },
+        {
+          "id": "s5-b5",
+          "concepts": ["confidence-metrics-cloudwatch", "context-window-overflow"],
+          "text": "Leadership wants a dashboard showing how often Ridgeline is unsure of its answers. Long support conversations have also started failing or returning half-finished replies."
+        },
+        {
+          "id": "s5-b6",
+          "concepts": ["deployment-rollback-guardrails", "synthetic-workflow-validation"],
+          "text": "A new version of the self-hosted sizing model broke checkout for an hour last month. Next time, a bad release must roll back on its own, and no release should ship until scripted shopper journeys pass."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3111 @@
+{
+  "items": [
+    {
+      "id": "s3-sf-file-formats-gap-01",
+      "concept": "sf-file-formats",
+      "round_type": "architecture_gap",
+      "level": 1,
+      "domain": 3,
+      "stem": "Many teams load the same pipe-delimited files with a header row. Instead of repeating the format options in every COPY statement, what should sit between the stage and the COPY commands?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-file-format",
+      "evidence": "Creates a named file format if it doesn’t exist or alters an existing file format.",
+      "verified_on": "2026-12-21",
+      "nodes": [
+        "Staged pipe-delimited files",
+        "?",
+        "COPY INTO in many pipelines"
+      ],
+      "gap_index": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A named file format object with the delimiter and header settings",
+          "correct": true,
+          "explanation": "CREATE FILE FORMAT creates a named file format that COPY statements and stages can reuse."
+        },
+        {
+          "id": "b",
+          "text": "A storage integration",
+          "correct": false,
+          "explanation": "A storage integration handles authentication to cloud storage, not how files are parsed.",
+          "ref": "Storage integration"
+        },
+        {
+          "id": "c",
+          "text": "A directory table",
+          "correct": false,
+          "explanation": "A directory table lists file metadata on a stage; it doesn't describe file contents.",
+          "ref": "Directory table"
+        },
+        {
+          "id": "d",
+          "text": "A stream on the target table",
+          "correct": false,
+          "explanation": "Streams track changes to a table after loading.",
+          "ref": "Stream"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-file-formats-strike-01",
+      "concept": "sf-file-formats",
+      "round_type": "distractor_strike",
+      "level": 2,
+      "domain": 3,
+      "stem": "A team must export a table so a partner can read it. The partner accepts Avro, ORC or Parquet. Which format should the team unload to?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-file-format",
+      "evidence": "PARQUET (for loading or unloading) Binary file in PARQUET format.",
+      "verified_on": "2026-12-21",
+      "options": [
+        {
+          "id": "a",
+          "text": "Parquet, which Snowflake supports for loading and unloading",
+          "correct": true,
+          "explanation": "Parquet can be loaded or unloaded."
+        },
+        {
+          "id": "b",
+          "text": "Avro",
+          "correct": false,
+          "explanation": "Avro is for loading only; you can't unload data to Avro.",
+          "ref": "AVRO file format",
+          "reason_tag": "misses-constraint"
+        },
+        {
+          "id": "c",
+          "text": "ORC",
+          "correct": false,
+          "explanation": "ORC is for loading only; you can't unload data to ORC.",
+          "ref": "ORC file format",
+          "reason_tag": "misses-constraint"
+        },
+        {
+          "id": "d",
+          "text": "Unload to CSV and convert it outside Snowflake",
+          "correct": false,
+          "explanation": "Parquet unloads directly; converting afterwards adds a step.",
+          "ref": "CSV file format",
+          "reason_tag": "extra-overhead"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-file-formats-duel-01",
+      "concept": "sf-file-formats",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 3,
+      "stem": "Sort each file format by what Snowflake can do with it.",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-file-format",
+      "evidence": "TYPE = CSV | JSON | AVRO | ORC | PARQUET | XML [ ... ] Specifies the format of the input files (for data loading) or output files (for data unloading).",
+      "verified_on": "2026-12-21",
+      "duel": {
+        "left": "Load and unload",
+        "right": "Load only"
+      },
+      "cards": [
+        {
+          "text": "Parquet",
+          "answer": "left",
+          "explanation": "Parquet is supported for loading or unloading.",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-file-format",
+          "evidence": "PARQUET (for loading or unloading) Binary file in PARQUET format."
+        },
+        {
+          "text": "Avro",
+          "answer": "right",
+          "explanation": "You can't unload data to Avro.",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-file-format",
+          "evidence": "AVRO (for loading only; you can’t unload data to AVRO format) Binary file in AVRO format."
+        },
+        {
+          "text": "JSON",
+          "answer": "left",
+          "explanation": "JSON is supported for loading or unloading.",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-file-format",
+          "evidence": "JSON (for loading or unloading) Any plain text file containing one or more JSON documents (such as objects or arrays)."
+        },
+        {
+          "text": "ORC",
+          "answer": "right",
+          "explanation": "You can't unload data to ORC.",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-file-format",
+          "evidence": "ORC (for loading only; you can’t unload data to ORC format) Binary file in ORC format."
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-file-formats-pressure-01",
+      "concept": "sf-file-formats",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "What compressed file size does Snowflake recommend aiming for to get the most parallel load operations?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-considerations-prepare",
+      "evidence": "To optimize the number of parallel operations for a load, we recommend aiming to produce data files roughly 100-250 MB (or larger) in size compressed.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Roughly 100-250 MB (or larger) compressed",
+          "correct": true,
+          "explanation": "Snowflake recommends data files of roughly 100-250 MB or larger, compressed."
+        },
+        {
+          "id": "b",
+          "text": "Under 1 MB each",
+          "correct": false,
+          "explanation": "Many tiny files add overhead; the guidance is 100-250 MB.",
+          "ref": "File sizing"
+        },
+        {
+          "id": "c",
+          "text": "Exactly 16 MB",
+          "correct": false,
+          "explanation": "16 MB is the default unload file size, not the load sizing guidance.",
+          "ref": "MAX_FILE_SIZE"
+        },
+        {
+          "id": "d",
+          "text": "One single file per load",
+          "correct": false,
+          "explanation": "Parallel operations can't exceed the number of files, so one file limits parallelism.",
+          "ref": "File sizing"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-file-formats-pressure-02",
+      "concept": "sf-file-formats",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 3,
+      "stem": "Why does loading a single very large file use a warehouse less efficiently than loading several medium files?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-considerations-prepare",
+      "evidence": "General file sizing recommendations¶ The number of load operations that run in parallel can’t exceed the number of data files to be loaded.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Parallel load operations can't exceed the number of files being loaded",
+          "correct": true,
+          "explanation": "The number of load operations that run in parallel can't exceed the number of data files."
+        },
+        {
+          "id": "b",
+          "text": "Large files can't be compressed",
+          "correct": false,
+          "explanation": "Large files can be compressed; the limit is parallelism.",
+          "ref": "Compression"
+        },
+        {
+          "id": "c",
+          "text": "Warehouses reject files over 100 MB",
+          "correct": false,
+          "explanation": "There's no such rejection; 100-250 MB is the recommended size.",
+          "ref": "File sizing"
+        },
+        {
+          "id": "d",
+          "text": "Large files skip load metadata",
+          "correct": false,
+          "explanation": "Load metadata tracks every file regardless of size.",
+          "ref": "Load metadata"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-file-formats-mock-01",
+      "concept": "sf-file-formats",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "Which of these file formats can Snowflake load but NOT unload?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-file-format",
+      "evidence": "ORC (for loading only; you can’t unload data to ORC format) Binary file in ORC format.",
+      "verified_on": "2026-12-21",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "ORC",
+          "correct": true,
+          "explanation": "ORC is for loading only."
+        },
+        {
+          "id": "b",
+          "text": "Parquet",
+          "correct": false,
+          "explanation": "Parquet supports loading and unloading.",
+          "ref": "PARQUET file format"
+        },
+        {
+          "id": "c",
+          "text": "CSV",
+          "correct": false,
+          "explanation": "CSV supports loading and unloading.",
+          "ref": "CSV file format"
+        },
+        {
+          "id": "d",
+          "text": "JSON",
+          "correct": false,
+          "explanation": "JSON supports loading and unloading.",
+          "ref": "JSON file format"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-stages-gap-01",
+      "concept": "sf-stages",
+      "round_type": "architecture_gap",
+      "level": 2,
+      "domain": 3,
+      "stem": "Several teams upload files that load into different tables, and access must be controlled with privileges. Which stage type fills the gap?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-overview",
+      "evidence": "Because named stages are database objects, the ability to create, modify, use, or drop them can be controlled using security access control privileges.",
+      "verified_on": "2026-12-21",
+      "nodes": [
+        "Files from several teams",
+        "?",
+        "COPY INTO various tables"
+      ],
+      "gap_index": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A named internal stage",
+          "correct": true,
+          "explanation": "Named stages are database objects, so privileges control who can create, use or drop them, and they can load into any table."
+        },
+        {
+          "id": "b",
+          "text": "A user stage",
+          "correct": false,
+          "explanation": "A user stage belongs to one user, and user stages can't be altered or dropped.",
+          "ref": "User stage"
+        },
+        {
+          "id": "c",
+          "text": "A table stage",
+          "correct": false,
+          "explanation": "A table stage only loads into its single table.",
+          "ref": "Table stage"
+        },
+        {
+          "id": "d",
+          "text": "A directory table",
+          "correct": false,
+          "explanation": "A directory table catalogs files on a stage; it isn't a stage.",
+          "ref": "Directory table"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-stages-strike-01",
+      "concept": "sf-stages",
+      "round_type": "distractor_strike",
+      "level": 2,
+      "domain": 3,
+      "stem": "A security team requires Tri-Secret Secure for everything, including files on internal stages. Which encryption type should new internal stages use?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-stage",
+      "evidence": "Important If you require Tri-Secret Secure for security compliance, use the SNOWFLAKE_FULL encryption type for internal stages.",
+      "verified_on": "2026-12-21",
+      "options": [
+        {
+          "id": "a",
+          "text": "SNOWFLAKE_FULL",
+          "correct": true,
+          "explanation": "If you require Tri-Secret Secure, use SNOWFLAKE_FULL for internal stages."
+        },
+        {
+          "id": "b",
+          "text": "SNOWFLAKE_SSE",
+          "correct": false,
+          "explanation": "SNOWFLAKE_SSE does not support Tri-Secret Secure.",
+          "ref": "SNOWFLAKE_SSE",
+          "reason_tag": "misses-constraint"
+        },
+        {
+          "id": "c",
+          "text": "Create the stage first and change the encryption later",
+          "correct": false,
+          "explanation": "You can't change the encryption type after the stage is created.",
+          "ref": "Stage encryption",
+          "reason_tag": "misses-constraint"
+        },
+        {
+          "id": "d",
+          "text": "Use an external stage with no encryption",
+          "correct": false,
+          "explanation": "Leaving files unencrypted fails the requirement.",
+          "ref": "External stage",
+          "reason_tag": "insecure"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-stages-duel-01",
+      "concept": "sf-stages",
+      "round_type": "service_duel",
+      "level": 1,
+      "domain": 3,
+      "stem": "Sort each description to the internal stage type.",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-local-file-system-create-stage",
+      "evidence": "User Table Named By default, each user and table in Snowflake is automatically allocated an internal stage for staging data files to be loaded.",
+      "verified_on": "2026-12-21",
+      "duel": {
+        "left": "User stage",
+        "right": "Table stage"
+      },
+      "cards": [
+        {
+          "text": "Referenced as @~",
+          "answer": "left",
+          "explanation": "User stages are referenced using @~.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-local-file-system-create-stage",
+          "evidence": "User stages are referenced using @~; e.g. use LIST @~ to list the files in a user stage."
+        },
+        {
+          "text": "Referenced as @%mytable",
+          "answer": "right",
+          "explanation": "A table named mytable has a stage referenced as @%mytable.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-local-file-system-create-stage",
+          "evidence": "For example, a table named mytable has a stage referenced as @%mytable."
+        },
+        {
+          "text": "Files managed by one user, loadable into many tables",
+          "answer": "left",
+          "explanation": "User stages hold one user's files but can load into multiple tables.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-overview",
+          "evidence": "This stage type is designed to store files that are staged and managed by a single user but can be loaded into multiple tables."
+        },
+        {
+          "text": "Files from several users, loaded into only one table",
+          "answer": "right",
+          "explanation": "Table stages load only into their single table.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-overview",
+          "evidence": "This stage type is designed to store files that are staged and managed by one or more users but only loaded into a single table."
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-stages-pressure-01",
+      "concept": "sf-stages",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "Can you set file format options on a user stage?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-local-file-system-create-stage",
+      "evidence": "User stages do not support setting file format options.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No; user stages don't support file format options",
+          "correct": true,
+          "explanation": "User stages do not support setting file format options."
+        },
+        {
+          "id": "b",
+          "text": "Yes, with ALTER STAGE @~",
+          "correct": false,
+          "explanation": "User stages can't be altered.",
+          "ref": "User stage"
+        },
+        {
+          "id": "c",
+          "text": "Only for CSV files",
+          "correct": false,
+          "explanation": "No file format options can be set on a user stage.",
+          "ref": "User stage"
+        },
+        {
+          "id": "d",
+          "text": "Only by ACCOUNTADMIN",
+          "correct": false,
+          "explanation": "It isn't a privilege question; the feature doesn't exist for user stages.",
+          "ref": "User stage"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-stages-pressure-02",
+      "concept": "sf-stages",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 3,
+      "stem": "A team plans to share pre-signed URLs for files on an internal stage. Which encryption should the stage use?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-stage",
+      "evidence": "Specify server-side encryption if you plan to query pre-signed URLs for your staged files.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Server-side encryption (SNOWFLAKE_SSE)",
+          "correct": true,
+          "explanation": "Specify server-side encryption if you plan to query pre-signed URLs for staged files."
+        },
+        {
+          "id": "b",
+          "text": "Client-side and server-side (SNOWFLAKE_FULL)",
+          "correct": false,
+          "explanation": "Pre-signed URLs call for server-side encryption.",
+          "ref": "SNOWFLAKE_FULL"
+        },
+        {
+          "id": "c",
+          "text": "No encryption",
+          "correct": false,
+          "explanation": "Internal stage files are always encrypted.",
+          "ref": "Stage encryption"
+        },
+        {
+          "id": "d",
+          "text": "Tri-Secret Secure",
+          "correct": false,
+          "explanation": "Tri-Secret Secure needs SNOWFLAKE_FULL, which doesn't fit pre-signed URLs.",
+          "ref": "Tri-Secret Secure"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-stages-mock-01",
+      "concept": "sf-stages",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "What kind of object is a named external stage?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-overview",
+      "evidence": "A named external stage is a database object created in a schema.",
+      "verified_on": "2026-12-21",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "A database object created in a schema",
+          "correct": true,
+          "explanation": "A named external stage is a database object created in a schema."
+        },
+        {
+          "id": "b",
+          "text": "An account-level object",
+          "correct": false,
+          "explanation": "Named stages live in a schema.",
+          "ref": "Account-level objects"
+        },
+        {
+          "id": "c",
+          "text": "A property of a table",
+          "correct": false,
+          "explanation": "That describes a table stage, not a named stage.",
+          "ref": "Table stage"
+        },
+        {
+          "id": "d",
+          "text": "A user setting",
+          "correct": false,
+          "explanation": "That's closer to a user stage, which isn't named.",
+          "ref": "User stage"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-directory-tables-gap-01",
+      "concept": "sf-directory-tables",
+      "round_type": "architecture_gap",
+      "level": 2,
+      "domain": 3,
+      "stem": "PDF contracts land on an external stage. Analysts want a queryable list of the files, joined to a table holding each contract's customer. What fills the gap?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables",
+      "evidence": "You can join a directory table with a Snowflake table that contains additional data and metadata about unstructured files to see unstructured files and their related data in a single view.",
+      "verified_on": "2026-12-21",
+      "nodes": [
+        "External stage of PDFs",
+        "?",
+        "JOIN customer table",
+        "One view of files and data"
+      ],
+      "gap_index": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A directory table on the stage",
+          "correct": true,
+          "explanation": "A directory table stores file-level metadata and can be joined with a table about those files."
+        },
+        {
+          "id": "b",
+          "text": "A stream on the stage",
+          "correct": false,
+          "explanation": "Streams track table changes; a directory table is what lists stage files.",
+          "ref": "Stream"
+        },
+        {
+          "id": "c",
+          "text": "COPY INTO the PDFs as rows",
+          "correct": false,
+          "explanation": "PDFs are unstructured; COPY isn't how you catalog them.",
+          "ref": "COPY INTO"
+        },
+        {
+          "id": "d",
+          "text": "A file format of type PDF",
+          "correct": false,
+          "explanation": "There's no PDF file format type for loading.",
+          "ref": "File format"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-directory-tables-strike-01",
+      "concept": "sf-directory-tables",
+      "round_type": "distractor_strike",
+      "level": 2,
+      "domain": 3,
+      "stem": "Files were added to a stage, but the directory table doesn't show them yet. What should the team do?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables",
+      "evidence": "To register changes to files on a stage, you can refresh the directory table metadata.",
+      "verified_on": "2026-12-21",
+      "options": [
+        {
+          "id": "a",
+          "text": "Refresh the directory table metadata",
+          "correct": true,
+          "explanation": "To register changes to files on a stage, refresh the directory table metadata."
+        },
+        {
+          "id": "b",
+          "text": "Drop and recreate the stage",
+          "correct": false,
+          "explanation": "Recreating the stage is unnecessary; a refresh registers new files.",
+          "ref": "CREATE STAGE",
+          "reason_tag": "extra-overhead"
+        },
+        {
+          "id": "c",
+          "text": "Grant SELECT on the directory table to PUBLIC",
+          "correct": false,
+          "explanation": "A directory table has no grantable privileges of its own, and grants don't add files.",
+          "ref": "Directory table privileges",
+          "reason_tag": "wrong-service"
+        },
+        {
+          "id": "d",
+          "text": "Run COPY INTO with FORCE = TRUE",
+          "correct": false,
+          "explanation": "FORCE reloads data into a table; it doesn't update a directory table.",
+          "ref": "FORCE",
+          "reason_tag": "wrong-service"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-directory-tables-duel-01",
+      "concept": "sf-directory-tables",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 3,
+      "stem": "Sort each statement as true or false about directory tables.",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables",
+      "evidence": "About directory tables¶ A directory table is an implicit object layered on a stage (not a separate database object) and is conceptually similar to an external table because it stores file-level metadata about the data files in the stage.",
+      "verified_on": "2026-12-21",
+      "duel": {
+        "left": "True",
+        "right": "False"
+      },
+      "cards": [
+        {
+          "text": "Internal and external stages both support them",
+          "answer": "left",
+          "explanation": "Both external and internal stages support directory tables.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables",
+          "evidence": "Both external (external cloud storage) and internal (Snowflake) stages support directory tables."
+        },
+        {
+          "text": "They are separate database objects with their own grants",
+          "answer": "right",
+          "explanation": "A directory table is an implicit object on a stage with no grantable privileges of its own.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables",
+          "evidence": "A directory table has no grantable privileges of its own."
+        },
+        {
+          "text": "You can add one to an existing stage with ALTER STAGE",
+          "answer": "left",
+          "explanation": "Directory tables can be added at CREATE STAGE or later with ALTER STAGE.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables",
+          "evidence": "You can add a directory table to a stage when you create a stage (using CREATE STAGE) or later (using ALTER STAGE)."
+        },
+        {
+          "text": "Automatic refresh is free",
+          "answer": "right",
+          "explanation": "The event notification overhead for automatic refresh is billed, appearing as Snowpipe charges.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables",
+          "evidence": "This overhead charge appears as Snowpipe charges in your billing statement because Snowpipe is used for event notifications for the automatic directory table refreshes."
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-directory-tables-pressure-01",
+      "concept": "sf-directory-tables",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "What does a directory table store?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables",
+      "evidence": "About directory tables¶ A directory table is an implicit object layered on a stage (not a separate database object) and is conceptually similar to an external table because it stores file-level metadata about the data files in the stage.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "File-level metadata about the files in a stage",
+          "correct": true,
+          "explanation": "A directory table stores file-level metadata about the data files in the stage."
+        },
+        {
+          "id": "b",
+          "text": "The parsed rows of every file",
+          "correct": false,
+          "explanation": "It stores metadata, not file contents.",
+          "ref": "COPY INTO"
+        },
+        {
+          "id": "c",
+          "text": "A history of DML changes to a table",
+          "correct": false,
+          "explanation": "That's a stream.",
+          "ref": "Stream"
+        },
+        {
+          "id": "d",
+          "text": "Cached query results",
+          "correct": false,
+          "explanation": "That's the result cache.",
+          "ref": "Result cache"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-directory-tables-pressure-02",
+      "concept": "sf-directory-tables",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 3,
+      "stem": "Directory table auto-refresh charges show up under which line on the bill?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables",
+      "evidence": "This overhead charge appears as Snowpipe charges in your billing statement because Snowpipe is used for event notifications for the automatic directory table refreshes.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Snowpipe",
+          "correct": true,
+          "explanation": "Snowpipe handles the event notifications, so the overhead appears as Snowpipe charges."
+        },
+        {
+          "id": "b",
+          "text": "Warehouse compute",
+          "correct": false,
+          "explanation": "The overhead is billed as Snowpipe.",
+          "ref": "Warehouse credits"
+        },
+        {
+          "id": "c",
+          "text": "Storage only",
+          "correct": false,
+          "explanation": "It's an event notification overhead billed as Snowpipe.",
+          "ref": "Storage cost"
+        },
+        {
+          "id": "d",
+          "text": "Nothing; it's free",
+          "correct": false,
+          "explanation": "There is an overhead charge.",
+          "ref": "Directory table billing"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-directory-tables-mock-01",
+      "concept": "sf-directory-tables",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 3,
+      "stem": "Which statement about directory tables is correct?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables",
+      "evidence": "You can query a directory table to retrieve a list of all the files on a stage.",
+      "verified_on": "2026-12-21",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "You can query one to list all the files on a stage",
+          "correct": true,
+          "explanation": "Querying a directory table retrieves a list of all the files on a stage."
+        },
+        {
+          "id": "b",
+          "text": "They exist only on external stages",
+          "correct": false,
+          "explanation": "Internal stages support them too.",
+          "ref": "Directory table"
+        },
+        {
+          "id": "c",
+          "text": "They must be created with CREATE DIRECTORY TABLE",
+          "correct": false,
+          "explanation": "They're added with CREATE STAGE or ALTER STAGE.",
+          "ref": "ALTER STAGE"
+        },
+        {
+          "id": "d",
+          "text": "They replace the need for COPY INTO",
+          "correct": false,
+          "explanation": "They catalog files; they don't load rows.",
+          "ref": "COPY INTO"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-copy-into-loading-gap-01",
+      "concept": "sf-copy-into-loading",
+      "round_type": "architecture_gap",
+      "level": 2,
+      "domain": 3,
+      "stem": "A nightly job reruns COPY INTO over the same stage folder. Some files were loaded last night and are still there. What prevents them from loading twice?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+      "evidence": "Because the COPY command skips files that it has already loaded into the table (see Load metadata), each subsequent statement loads files that the previous statements didn’t load.",
+      "verified_on": "2026-12-21",
+      "nodes": [
+        "Stage: old and new files",
+        "COPY INTO table",
+        "?",
+        "Only new files loaded"
+      ],
+      "gap_index": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "Load metadata, which makes COPY skip files it already loaded",
+          "correct": true,
+          "explanation": "COPY skips files it has already loaded into the table, based on load metadata."
+        },
+        {
+          "id": "b",
+          "text": "FORCE = TRUE",
+          "correct": false,
+          "explanation": "FORCE does the opposite: it reloads files and can duplicate data.",
+          "ref": "FORCE"
+        },
+        {
+          "id": "c",
+          "text": "A stream on the stage",
+          "correct": false,
+          "explanation": "Streams track table changes, not which files were loaded.",
+          "ref": "Stream"
+        },
+        {
+          "id": "d",
+          "text": "VALIDATION_MODE",
+          "correct": false,
+          "explanation": "VALIDATION_MODE tests files without loading them.",
+          "ref": "VALIDATION_MODE"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-copy-into-loading-strike-01",
+      "concept": "sf-copy-into-loading",
+      "round_type": "distractor_strike",
+      "level": 2,
+      "domain": 3,
+      "stem": "Yesterday's load had a bug in the target table. The team truncated the table and must reload the same unchanged files from the stage. What do they need?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+      "evidence": "To reload the data, you must either specify FORCE = TRUE or modify the file and stage it again, which generates a new checksum.",
+      "verified_on": "2026-12-21",
+      "options": [
+        {
+          "id": "a",
+          "text": "Run COPY with FORCE = TRUE",
+          "correct": true,
+          "explanation": "To reload unchanged files, specify FORCE = TRUE (or modify and re-stage them)."
+        },
+        {
+          "id": "b",
+          "text": "Run the same COPY again",
+          "correct": false,
+          "explanation": "Load metadata makes COPY skip files it already loaded.",
+          "ref": "Load metadata",
+          "reason_tag": "misses-constraint"
+        },
+        {
+          "id": "c",
+          "text": "Set LOAD_UNCERTAIN_FILES = TRUE",
+          "correct": false,
+          "explanation": "That loads files whose load status is unknown; these files are known to be loaded.",
+          "ref": "LOAD_UNCERTAIN_FILES",
+          "reason_tag": "wrong-service"
+        },
+        {
+          "id": "d",
+          "text": "Set PURGE = TRUE",
+          "correct": false,
+          "explanation": "PURGE removes files after a successful load; it doesn't reload them.",
+          "ref": "PURGE",
+          "reason_tag": "wrong-service"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-copy-into-loading-duel-01",
+      "concept": "sf-copy-into-loading",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 3,
+      "stem": "Sort each COPY option to what it does.",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+      "evidence": "Boolean that specifies to load all files, regardless of whether they were loaded previously and haven’t changed after they were loaded.",
+      "verified_on": "2026-12-21",
+      "duel": {
+        "left": "FORCE = TRUE",
+        "right": "PURGE = TRUE"
+      },
+      "cards": [
+        {
+          "text": "Loads files even if they were loaded before",
+          "answer": "left",
+          "explanation": "FORCE loads all files regardless of previous loads.",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+          "evidence": "Boolean that specifies to load all files, regardless of whether they were loaded previously and haven’t changed after they were loaded."
+        },
+        {
+          "text": "Removes files from the stage after they load successfully",
+          "answer": "right",
+          "explanation": "PURGE removes successfully loaded files.",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+          "evidence": "Set PURGE=TRUE for the table to specify that all files successfully loaded into the table are purged after loading:"
+        },
+        {
+          "text": "May duplicate data in the table",
+          "answer": "left",
+          "explanation": "FORCE reloads files, potentially duplicating data.",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+          "evidence": "This option reloads files, potentially duplicating data in a table."
+        },
+        {
+          "text": "Fails silently if the cleanup fails",
+          "answer": "right",
+          "explanation": "If the purge operation fails, no error is returned.",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+          "evidence": "If the purge operation fails for any reason, no error is returned currently."
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-copy-into-loading-pressure-01",
+      "concept": "sf-copy-into-loading",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "Which way of choosing files in a COPY statement is generally the fastest?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-considerations-load",
+      "evidence": "Tip Of the three options for identifying/specifying data files to load from a stage, providing a discrete list of files is generally the fastest; however, the FILES parameter supports a maximum of 1,000 files, meaning a COPY command executed with the FILES parameter can only load up to 1,000 files.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "A discrete list of files with FILES (up to 1,000)",
+          "correct": true,
+          "explanation": "Listing files is generally fastest; FILES supports up to 1,000 files."
+        },
+        {
+          "id": "b",
+          "text": "A PATTERN regular expression",
+          "correct": false,
+          "explanation": "Pattern matching works, but a discrete list is generally fastest.",
+          "ref": "PATTERN"
+        },
+        {
+          "id": "c",
+          "text": "Loading the entire stage path",
+          "correct": false,
+          "explanation": "A discrete list is generally faster.",
+          "ref": "COPY INTO"
+        },
+        {
+          "id": "d",
+          "text": "FORCE = TRUE",
+          "correct": false,
+          "explanation": "FORCE controls reloading, not file selection speed.",
+          "ref": "FORCE"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-copy-into-loading-pressure-02",
+      "concept": "sf-copy-into-loading",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 3,
+      "stem": "Bulk loading with COPY INTO uses what compute?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
+      "evidence": "Use bulk loading with COPY INTO and a warehouse.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "A virtual warehouse you choose",
+          "correct": true,
+          "explanation": "Bulk loading uses COPY INTO and a warehouse."
+        },
+        {
+          "id": "b",
+          "text": "Snowflake-managed serverless compute",
+          "correct": false,
+          "explanation": "That's Snowpipe; bulk loading uses a warehouse.",
+          "ref": "Snowpipe"
+        },
+        {
+          "id": "c",
+          "text": "The cloud services layer only",
+          "correct": false,
+          "explanation": "Loading runs on a warehouse.",
+          "ref": "Cloud services layer"
+        },
+        {
+          "id": "d",
+          "text": "The client machine",
+          "correct": false,
+          "explanation": "The client stages files; Snowflake compute loads them.",
+          "ref": "PUT command"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-copy-into-loading-mock-01",
+      "concept": "sf-copy-into-loading",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 3,
+      "stem": "After how many days can a file's load status become uncertain, so that COPY may not know whether it was already loaded?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+      "evidence": "The file’s LAST_MODIFIED date (that is, the date when the file was staged) is older than 64 days.",
+      "verified_on": "2026-12-21",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "64 days",
+          "correct": true,
+          "explanation": "Load status becomes unknown when, among other conditions, the file was staged more than 64 days ago."
+        },
+        {
+          "id": "b",
+          "text": "14 days",
+          "correct": false,
+          "explanation": "The COPY load-status threshold is 64 days, not 14.",
+          "ref": "Load metadata"
+        },
+        {
+          "id": "c",
+          "text": "7 days",
+          "correct": false,
+          "explanation": "The threshold is 64 days.",
+          "ref": "Load metadata"
+        },
+        {
+          "id": "d",
+          "text": "Never; COPY always knows",
+          "correct": false,
+          "explanation": "Load status can become unknown after 64 days.",
+          "ref": "LOAD_UNCERTAIN_FILES"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-copy-error-handling-gap-01",
+      "concept": "sf-copy-error-handling",
+      "round_type": "architecture_gap",
+      "level": 2,
+      "domain": 3,
+      "stem": "Before loading a new vendor's files, an engineer wants a list of every error in them, without loading a single row. What goes in the gap?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+      "evidence": "VALIDATION_MODE = RETURN_n_ROWS | RETURN_ERRORS | RETURN_ALL_ERRORS String (constant) that instructs the COPY command to validate the data files instead of loading them into the specified table; i.e. the COPY command tests the files for errors but does not load them.",
+      "verified_on": "2026-12-21",
+      "nodes": [
+        "New vendor files",
+        "?",
+        "List of errors, nothing loaded"
+      ],
+      "gap_index": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "COPY INTO with VALIDATION_MODE = RETURN_ERRORS",
+          "correct": true,
+          "explanation": "VALIDATION_MODE makes COPY test files for errors without loading them."
+        },
+        {
+          "id": "b",
+          "text": "COPY INTO with ON_ERROR = CONTINUE",
+          "correct": false,
+          "explanation": "CONTINUE loads the good rows; the requirement is to load nothing.",
+          "ref": "ON_ERROR = CONTINUE"
+        },
+        {
+          "id": "c",
+          "text": "COPY INTO with FORCE = TRUE",
+          "correct": false,
+          "explanation": "FORCE reloads files; it doesn't validate.",
+          "ref": "FORCE"
+        },
+        {
+          "id": "d",
+          "text": "A Snowpipe with auto-ingest",
+          "correct": false,
+          "explanation": "Snowpipe loads files as they arrive.",
+          "ref": "Snowpipe"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-copy-error-handling-strike-01",
+      "concept": "sf-copy-error-handling",
+      "round_type": "distractor_strike",
+      "level": 2,
+      "domain": 3,
+      "stem": "A load of 500 files should skip any file where more than 5% of rows are bad, but load the rest. Which ON_ERROR setting fits?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+      "evidence": "SKIP_FILE_num (for example, SKIP_FILE_10) Skip a file when the number of error rows found in the file is equal to or exceeds the specified number. 'SKIP_FILE_num%' (for example, 'SKIP_FILE_10%') Skip a file when the percentage of error rows found in the file exceeds the specified percentage.",
+      "verified_on": "2026-12-21",
+      "options": [
+        {
+          "id": "a",
+          "text": "ON_ERROR = 'SKIP_FILE_5%'",
+          "correct": true,
+          "explanation": "'SKIP_FILE_num%' skips a file when the percentage of error rows exceeds the number."
+        },
+        {
+          "id": "b",
+          "text": "ON_ERROR = ABORT_STATEMENT",
+          "correct": false,
+          "explanation": "That stops the whole load on any error.",
+          "ref": "ABORT_STATEMENT",
+          "reason_tag": "misses-constraint"
+        },
+        {
+          "id": "c",
+          "text": "ON_ERROR = CONTINUE",
+          "correct": false,
+          "explanation": "CONTINUE loads files with errors instead of skipping them.",
+          "ref": "ON_ERROR = CONTINUE",
+          "reason_tag": "misses-constraint"
+        },
+        {
+          "id": "d",
+          "text": "ON_ERROR = SKIP_FILE_5",
+          "correct": false,
+          "explanation": "SKIP_FILE_5 uses a count of 5 error rows, not a percentage.",
+          "ref": "SKIP_FILE_num",
+          "reason_tag": "misses-constraint"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-copy-error-handling-duel-01",
+      "concept": "sf-copy-error-handling",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 3,
+      "stem": "Sort each ON_ERROR value to its behavior.",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+      "evidence": "ON_ERROR = CONTINUE | SKIP_FILE | SKIP_FILE_num | 'SKIP_FILE_num%' | ABORT_STATEMENT Use:",
+      "verified_on": "2026-12-21",
+      "duel": {
+        "left": "Keeps loading the file",
+        "right": "Stops or skips"
+      },
+      "cards": [
+        {
+          "text": "CONTINUE",
+          "answer": "left",
+          "explanation": "CONTINUE keeps loading the file when errors are found.",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+          "evidence": "CONTINUE Continue to load the file if errors are found."
+        },
+        {
+          "text": "SKIP_FILE",
+          "answer": "right",
+          "explanation": "SKIP_FILE skips a file when an error is found.",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+          "evidence": "SKIP_FILE Skip a file when an error is found."
+        },
+        {
+          "text": "ABORT_STATEMENT",
+          "answer": "right",
+          "explanation": "ABORT_STATEMENT stops the load if any error is found.",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+          "evidence": "ABORT_STATEMENT Stop the load operation if any error is found in a data file."
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-copy-error-handling-pressure-01",
+      "concept": "sf-copy-error-handling",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "What is the default ON_ERROR behavior for bulk loading with COPY INTO?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+      "evidence": "For bulk loading, the default value is ABORT_STATEMENT, so a COPY INTO statement that doesn’t set ON_ERROR records no errors.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "ABORT_STATEMENT",
+          "correct": true,
+          "explanation": "For bulk loading, the default is ABORT_STATEMENT."
+        },
+        {
+          "id": "b",
+          "text": "SKIP_FILE",
+          "correct": false,
+          "explanation": "SKIP_FILE is the default for Snowpipe, not bulk loading.",
+          "ref": "Snowpipe ON_ERROR"
+        },
+        {
+          "id": "c",
+          "text": "CONTINUE",
+          "correct": false,
+          "explanation": "CONTINUE must be set explicitly.",
+          "ref": "ON_ERROR = CONTINUE"
+        },
+        {
+          "id": "d",
+          "text": "SKIP_FILE_10%",
+          "correct": false,
+          "explanation": "There's no percentage default.",
+          "ref": "SKIP_FILE_num%"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-copy-error-handling-pressure-02",
+      "concept": "sf-copy-error-handling",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 3,
+      "stem": "What is Snowpipe's default ON_ERROR behavior?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+      "evidence": "With ON_ERROR = SKIP_FILE (the default for Snowpipe), one error is recorded for each skipped file.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "SKIP_FILE",
+          "correct": true,
+          "explanation": "SKIP_FILE is the default for Snowpipe."
+        },
+        {
+          "id": "b",
+          "text": "ABORT_STATEMENT",
+          "correct": false,
+          "explanation": "ABORT_STATEMENT is the bulk loading default.",
+          "ref": "ABORT_STATEMENT"
+        },
+        {
+          "id": "c",
+          "text": "CONTINUE",
+          "correct": false,
+          "explanation": "CONTINUE isn't Snowpipe's default.",
+          "ref": "ON_ERROR = CONTINUE"
+        },
+        {
+          "id": "d",
+          "text": "Snowpipe ignores errors entirely",
+          "correct": false,
+          "explanation": "It skips files with errors and records one error per skipped file.",
+          "ref": "Snowpipe"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-copy-error-handling-mock-01",
+      "concept": "sf-copy-error-handling",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 3,
+      "stem": "Can VALIDATION_MODE be used with a COPY statement that transforms data during the load?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+      "evidence": "Expand Show lessSee more VALIDATION_MODE does not support COPY statements that transform data during a load.",
+      "verified_on": "2026-12-21",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No; VALIDATION_MODE doesn't support transforming COPY statements",
+          "correct": true,
+          "explanation": "VALIDATION_MODE does not support COPY statements that transform data during a load."
+        },
+        {
+          "id": "b",
+          "text": "Yes, for any transformation",
+          "correct": false,
+          "explanation": "Transforming COPY statements aren't supported.",
+          "ref": "VALIDATION_MODE"
+        },
+        {
+          "id": "c",
+          "text": "Only for JSON files",
+          "correct": false,
+          "explanation": "File type doesn't change this.",
+          "ref": "VALIDATION_MODE"
+        },
+        {
+          "id": "d",
+          "text": "Only with ON_ERROR = CONTINUE",
+          "correct": false,
+          "explanation": "ON_ERROR doesn't enable it.",
+          "ref": "ON_ERROR"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-unloading-gap-01",
+      "concept": "sf-unloading",
+      "round_type": "architecture_gap",
+      "level": 1,
+      "domain": 3,
+      "stem": "An analyst wants a CSV export of a table on their laptop. The data is first unloaded to a Snowflake internal stage. What fills the gap?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-unload-overview",
+      "evidence": "From a Snowflake stage, use the GET command to download the data file(s).",
+      "verified_on": "2026-12-21",
+      "nodes": [
+        "Table",
+        "COPY INTO @stage",
+        "?",
+        "Files on laptop"
+      ],
+      "gap_index": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "GET, to download the files from the Snowflake stage",
+          "correct": true,
+          "explanation": "From a Snowflake stage, use GET to download the data files."
+        },
+        {
+          "id": "b",
+          "text": "PUT",
+          "correct": false,
+          "explanation": "PUT uploads local files to a stage; it's the opposite direction.",
+          "ref": "PUT command"
+        },
+        {
+          "id": "c",
+          "text": "COPY INTO <table>",
+          "correct": false,
+          "explanation": "That loads files into a table.",
+          "ref": "COPY INTO <table>"
+        },
+        {
+          "id": "d",
+          "text": "A directory table",
+          "correct": false,
+          "explanation": "It lists stage files; it doesn't download them.",
+          "ref": "Directory table"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-unloading-strike-01",
+      "concept": "sf-unloading",
+      "round_type": "distractor_strike",
+      "level": 2,
+      "domain": 3,
+      "stem": "A team unloads a large sales table to Parquet and wants output split into folders by sale date. What should they use?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-location",
+      "evidence": "Optional parameters¶ PARTITION BY expr Specifies an expression used to partition the unloaded table rows into separate files.",
+      "verified_on": "2026-12-21",
+      "options": [
+        {
+          "id": "a",
+          "text": "PARTITION BY on the sale date in COPY INTO <location>",
+          "correct": true,
+          "explanation": "PARTITION BY partitions unloaded rows into separate files by an expression."
+        },
+        {
+          "id": "b",
+          "text": "SINGLE = TRUE",
+          "correct": false,
+          "explanation": "SINGLE produces one file, the opposite of splitting.",
+          "ref": "SINGLE",
+          "reason_tag": "misses-constraint"
+        },
+        {
+          "id": "c",
+          "text": "Run one COPY per day by hand",
+          "correct": false,
+          "explanation": "PARTITION BY does it in one statement.",
+          "ref": "COPY INTO <location>",
+          "reason_tag": "extra-overhead"
+        },
+        {
+          "id": "d",
+          "text": "Use clustering keys",
+          "correct": false,
+          "explanation": "Clustering organizes table storage, not unloaded file paths.",
+          "ref": "Clustering keys",
+          "reason_tag": "wrong-service"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-unloading-duel-01",
+      "concept": "sf-unloading",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 3,
+      "stem": "Sort each statement to the command it describes.",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-unload-overview",
+      "evidence": "Use the COPY INTO <location> command to copy the data from the Snowflake database table into one or more files in a Snowflake or external stage.",
+      "verified_on": "2026-12-21",
+      "duel": {
+        "left": "COPY INTO <location>",
+        "right": "GET"
+      },
+      "cards": [
+        {
+          "text": "Writes table data into files in a stage",
+          "answer": "left",
+          "explanation": "COPY INTO <location> copies table data into files in a Snowflake or external stage.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-unload-overview",
+          "evidence": "Use the COPY INTO <location> command to copy the data from the Snowflake database table into one or more files in a Snowflake or external stage."
+        },
+        {
+          "text": "Downloads files from a Snowflake stage",
+          "answer": "right",
+          "explanation": "GET downloads data files from a Snowflake stage.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-unload-overview",
+          "evidence": "From a Snowflake stage, use the GET command to download the data file(s)."
+        },
+        {
+          "text": "Can take a SELECT statement instead of a table",
+          "answer": "left",
+          "explanation": "Unloading supports a SELECT statement in place of a table.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-unload-overview",
+          "evidence": "Bulk unloading using queries¶ Snowflake supports specifying a SELECT statement instead of a table in the COPY INTO <location> command."
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-unloading-pressure-01",
+      "concept": "sf-unloading",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "What is the default MAX_FILE_SIZE when unloading?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-location",
+      "evidence": "The default value for this copy option is 16 MB.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "16 MB",
+          "correct": true,
+          "explanation": "The default MAX_FILE_SIZE is 16 MB."
+        },
+        {
+          "id": "b",
+          "text": "100 MB",
+          "correct": false,
+          "explanation": "The default is 16 MB.",
+          "ref": "MAX_FILE_SIZE"
+        },
+        {
+          "id": "c",
+          "text": "5 GB",
+          "correct": false,
+          "explanation": "5 GB is the maximum, not the default.",
+          "ref": "MAX_FILE_SIZE"
+        },
+        {
+          "id": "d",
+          "text": "No limit",
+          "correct": false,
+          "explanation": "There's a 16 MB default.",
+          "ref": "MAX_FILE_SIZE"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-unloading-pressure-02",
+      "concept": "sf-unloading",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 3,
+      "stem": "Which copy option makes COPY INTO <location> write one file instead of many?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-location",
+      "evidence": "Boolean that specifies whether to generate a single file or multiple files.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "SINGLE = TRUE",
+          "correct": true,
+          "explanation": "SINGLE specifies whether to generate a single file or multiple files."
+        },
+        {
+          "id": "b",
+          "text": "OVERWRITE = TRUE",
+          "correct": false,
+          "explanation": "OVERWRITE replaces existing files; it doesn't control the file count.",
+          "ref": "OVERWRITE"
+        },
+        {
+          "id": "c",
+          "text": "PARTITION BY",
+          "correct": false,
+          "explanation": "PARTITION BY splits output into more files.",
+          "ref": "PARTITION BY"
+        },
+        {
+          "id": "d",
+          "text": "MAX_FILE_SIZE = 0",
+          "correct": false,
+          "explanation": "SINGLE is the option for one file.",
+          "ref": "MAX_FILE_SIZE"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-unloading-mock-01",
+      "concept": "sf-unloading",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 3,
+      "stem": "Which file formats can COPY INTO <location> unload to?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-location",
+      "evidence": "COPY INTO <table> Syntax¶ Copy code COPY INTO { internalStage | externalStage | externalLocation } FROM { [<namespace>.]<table_name> | ( <query> ) } [ PARTITION BY <expr> ] [ FILE_FORMAT = ( { FORMAT_NAME = '[<namespace>.]<file_format_name>' | TYPE = { CSV | JSON | PARQUET } [ formatTypeOptions ] } ) ] [ copyOptions ] [ VALIDATION_MODE = RETURN_ROWS ] [ HEADER ] Where:",
+      "verified_on": "2026-12-21",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "CSV, JSON and Parquet",
+          "correct": true,
+          "explanation": "The unload syntax accepts TYPE = CSV, JSON or PARQUET."
+        },
+        {
+          "id": "b",
+          "text": "CSV, Avro and ORC",
+          "correct": false,
+          "explanation": "Avro and ORC are load-only.",
+          "ref": "AVRO file format"
+        },
+        {
+          "id": "c",
+          "text": "Any format COPY INTO <table> can load",
+          "correct": false,
+          "explanation": "Some load formats, such as Avro and ORC, can't be unloaded.",
+          "ref": "ORC file format"
+        },
+        {
+          "id": "d",
+          "text": "CSV only",
+          "correct": false,
+          "explanation": "JSON and Parquet are supported too.",
+          "ref": "Unloading"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-snowpipe-gap-01",
+      "concept": "sf-snowpipe",
+      "round_type": "architecture_gap",
+      "level": 2,
+      "domain": 3,
+      "stem": "Files land in an S3 bucket at unpredictable times and should load within minutes, without anyone running COPY. The pipe is defined. What tells Snowpipe that a file arrived?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
+      "evidence": "For automated loading, you also configure event notifications for your storage location so that Snowpipe learns about new files.",
+      "verified_on": "2026-12-21",
+      "nodes": [
+        "File lands in S3",
+        "?",
+        "Pipe (AUTO_INGEST = TRUE)",
+        "Table"
+      ],
+      "gap_index": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Cloud event notifications from the storage location",
+          "correct": true,
+          "explanation": "For automated loading, you configure event notifications so Snowpipe learns about new files."
+        },
+        {
+          "id": "b",
+          "text": "A scheduled task running COPY every minute",
+          "correct": false,
+          "explanation": "That's polling with a warehouse, not Snowpipe auto-ingest.",
+          "ref": "Tasks"
+        },
+        {
+          "id": "c",
+          "text": "A stream on the S3 bucket",
+          "correct": false,
+          "explanation": "Streams track table changes; they don't watch buckets.",
+          "ref": "Stream"
+        },
+        {
+          "id": "d",
+          "text": "A directory table refresh",
+          "correct": false,
+          "explanation": "Directory tables catalog files; Snowpipe learns from event notifications.",
+          "ref": "Directory table"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-snowpipe-strike-01",
+      "concept": "sf-snowpipe",
+      "round_type": "distractor_strike",
+      "level": 2,
+      "domain": 3,
+      "stem": "An application, not a storage event, knows when its files are ready and wants to tell Snowflake to load them. How should the pipe be set up?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
+      "evidence": "To load files from your own application instead, create the pipe without AUTO_INGEST = TRUE (the default is FALSE), and then call the Snowpipe REST API with the names of the files to load.",
+      "verified_on": "2026-12-21",
+      "options": [
+        {
+          "id": "a",
+          "text": "Create the pipe without AUTO_INGEST and call the Snowpipe REST API with the file names",
+          "correct": true,
+          "explanation": "To load from your own application, leave AUTO_INGEST off and call the REST API with file names."
+        },
+        {
+          "id": "b",
+          "text": "Set AUTO_INGEST = TRUE and skip event notifications",
+          "correct": false,
+          "explanation": "Auto-ingest relies on event notifications; the app should call the REST API.",
+          "ref": "AUTO_INGEST",
+          "reason_tag": "misses-constraint"
+        },
+        {
+          "id": "c",
+          "text": "Use Snowpipe Streaming for the files",
+          "correct": false,
+          "explanation": "Snowpipe Streaming takes rows, not staged files.",
+          "ref": "Snowpipe Streaming",
+          "reason_tag": "wrong-service"
+        },
+        {
+          "id": "d",
+          "text": "Run COPY INTO from the app on a dedicated warehouse",
+          "correct": false,
+          "explanation": "That works but brings back warehouse management the team wanted to avoid.",
+          "ref": "COPY INTO",
+          "reason_tag": "extra-overhead"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-snowpipe-duel-01",
+      "concept": "sf-snowpipe",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 3,
+      "stem": "Sort each statement to the loading method it describes.",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
+      "evidence": "You define the load once in a pipe, a schema object that holds a COPY INTO statement, and Snowpipe runs that statement for every new file on serverless compute that Snowflake manages.",
+      "verified_on": "2026-12-21",
+      "duel": {
+        "left": "Snowpipe",
+        "right": "Bulk loading"
+      },
+      "cards": [
+        {
+          "text": "Runs on serverless compute that Snowflake manages",
+          "answer": "left",
+          "explanation": "Snowpipe runs the pipe's COPY on Snowflake-managed serverless compute.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
+          "evidence": "You define the load once in a pipe, a schema object that holds a COPY INTO statement, and Snowpipe runs that statement for every new file on serverless compute that Snowflake manages."
+        },
+        {
+          "text": "Uses COPY INTO on a warehouse you choose",
+          "answer": "right",
+          "explanation": "Bulk loading uses COPY INTO and a warehouse.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
+          "evidence": "Use bulk loading with COPY INTO and a warehouse."
+        },
+        {
+          "text": "Can reload files with FORCE and check them with VALIDATION_MODE",
+          "answer": "right",
+          "explanation": "Bulk loading lets you reload with FORCE and validate first.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
+          "evidence": "Bulk loading also lets you reload files with FORCE and, for standard tables, use VALIDATION_MODE to check files for errors before you load them."
+        },
+        {
+          "text": "Fits files that arrive continuously at unpredictable times",
+          "answer": "left",
+          "explanation": "Snowpipe suits files that arrive continuously or unpredictably.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
+          "evidence": "Files arrive continuously or at unpredictable times, and you want them loaded as they arrive rather than in scheduled batches."
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-snowpipe-pressure-01",
+      "concept": "sf-snowpipe",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "How is Snowpipe billed?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
+      "evidence": "New data is typically available for queries within minutes, and you pay a fixed number of credits for each GB of data that Snowpipe loads.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "A fixed number of credits per GB loaded",
+          "correct": true,
+          "explanation": "You pay a fixed number of credits for each GB Snowpipe loads."
+        },
+        {
+          "id": "b",
+          "text": "Per-second warehouse credits",
+          "correct": false,
+          "explanation": "Snowpipe uses serverless compute, not your warehouse.",
+          "ref": "Warehouse credits"
+        },
+        {
+          "id": "c",
+          "text": "Per file, regardless of size",
+          "correct": false,
+          "explanation": "Billing is per GB loaded.",
+          "ref": "Snowpipe billing"
+        },
+        {
+          "id": "d",
+          "text": "It's free",
+          "correct": false,
+          "explanation": "Snowpipe is billed per GB.",
+          "ref": "Snowpipe billing"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-snowpipe-pressure-02",
+      "concept": "sf-snowpipe",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 3,
+      "stem": "A file Snowpipe already processed is staged again under the same name. What happens?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
+      "evidence": "Snowpipe records the file in the pipe’s load metadata, whether the file loaded or failed, so that Snowpipe ignores the file if it’s staged again.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Snowpipe ignores it, because the file is in the pipe's load metadata",
+          "correct": true,
+          "explanation": "Snowpipe records each file in the pipe's load metadata and ignores it if staged again."
+        },
+        {
+          "id": "b",
+          "text": "Snowpipe loads it again, duplicating data",
+          "correct": false,
+          "explanation": "Load metadata prevents that.",
+          "ref": "Load metadata"
+        },
+        {
+          "id": "c",
+          "text": "The pipe fails with an error",
+          "correct": false,
+          "explanation": "The file is simply ignored.",
+          "ref": "Snowpipe"
+        },
+        {
+          "id": "d",
+          "text": "Snowpipe loads only the changed rows",
+          "correct": false,
+          "explanation": "Snowpipe works at the file level.",
+          "ref": "Snowpipe"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-snowpipe-mock-01",
+      "concept": "sf-snowpipe",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 3,
+      "stem": "Can Snowpipe filter, join or aggregate rows while loading?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
+      "evidence": "Neither Snowpipe nor bulk loading can join, aggregate, or filter rows during a load.",
+      "verified_on": "2026-12-21",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No; neither Snowpipe nor bulk loading can",
+          "correct": true,
+          "explanation": "Neither Snowpipe nor bulk loading can join, aggregate or filter rows during a load."
+        },
+        {
+          "id": "b",
+          "text": "Yes, with any SQL in the pipe",
+          "correct": false,
+          "explanation": "These operations aren't supported during a load.",
+          "ref": "Pipe definition"
+        },
+        {
+          "id": "c",
+          "text": "Only joins, not aggregates",
+          "correct": false,
+          "explanation": "None of the three are supported.",
+          "ref": "Snowpipe"
+        },
+        {
+          "id": "d",
+          "text": "Only when AUTO_INGEST = TRUE",
+          "correct": false,
+          "explanation": "Auto-ingest doesn't change this.",
+          "ref": "AUTO_INGEST"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-snowpipe-streaming-gap-01",
+      "concept": "sf-snowpipe-streaming",
+      "round_type": "architecture_gap",
+      "level": 2,
+      "domain": 3,
+      "stem": "IoT devices emit rows continuously and dashboards need them with low latency. The team wants no intermediate files or object storage. What fills the gap?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/snowpipe-streaming/data-load-snowpipe-streaming-overview",
+      "evidence": "Use Snowpipe Streaming when data arrives as rows from applications, devices, or services and you need low-latency data availability.",
+      "verified_on": "2026-12-21",
+      "nodes": [
+        "IoT devices (rows)",
+        "?",
+        "Snowflake table",
+        "Dashboard"
+      ],
+      "gap_index": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Snowpipe Streaming",
+          "correct": true,
+          "explanation": "Snowpipe Streaming suits rows from devices and services that need low-latency availability."
+        },
+        {
+          "id": "b",
+          "text": "Snowpipe with auto-ingest",
+          "correct": false,
+          "explanation": "Snowpipe loads staged files, which the team wants to avoid.",
+          "ref": "Snowpipe"
+        },
+        {
+          "id": "c",
+          "text": "Hourly COPY INTO from S3",
+          "correct": false,
+          "explanation": "Batch files add latency and intermediate storage.",
+          "ref": "COPY INTO"
+        },
+        {
+          "id": "d",
+          "text": "A directory table",
+          "correct": false,
+          "explanation": "Directory tables catalog files.",
+          "ref": "Directory table"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-snowpipe-streaming-strike-01",
+      "concept": "sf-snowpipe-streaming",
+      "round_type": "distractor_strike",
+      "level": 3,
+      "domain": 3,
+      "stem": "A change-data-capture feed must land in order, with each row exactly once. Which Snowpipe Streaming setup fits?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/snowpipe-streaming/data-load-snowpipe-streaming-overview",
+      "evidence": "Use Named Channels when reading from a source that requires strict ordering semantics, such as Kafka partitions or Change Data Capture (CDC).",
+      "verified_on": "2026-12-21",
+      "options": [
+        {
+          "id": "a",
+          "text": "Named Channels, which give ordered, exactly-once ingestion per channel",
+          "correct": true,
+          "explanation": "Named Channels suit sources needing strict ordering, such as CDC."
+        },
+        {
+          "id": "b",
+          "text": "Elastic Channels",
+          "correct": false,
+          "explanation": "Elastic Channels give at-least-once delivery without an ordering guarantee.",
+          "ref": "Elastic Channels",
+          "reason_tag": "misses-constraint"
+        },
+        {
+          "id": "c",
+          "text": "Snowpipe with auto-ingest",
+          "correct": false,
+          "explanation": "Snowpipe loads files, not ordered row streams.",
+          "ref": "Snowpipe",
+          "reason_tag": "wrong-service"
+        },
+        {
+          "id": "d",
+          "text": "Bulk COPY every minute",
+          "correct": false,
+          "explanation": "Batch loads add latency and staging the team doesn't need.",
+          "ref": "COPY INTO",
+          "reason_tag": "extra-overhead"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-snowpipe-streaming-duel-01",
+      "concept": "sf-snowpipe-streaming",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 3,
+      "stem": "Sort each property to the channel type.",
+      "source_url": "https://docs.snowflake.com/en/user-guide/snowpipe-streaming/data-load-snowpipe-streaming-overview",
+      "evidence": "In both modes, a channel is a logical path that carries rows through a pipe to a target table:",
+      "verified_on": "2026-12-21",
+      "duel": {
+        "left": "Elastic Channels",
+        "right": "Named Channels"
+      },
+      "cards": [
+        {
+          "text": "At-least-once delivery, no ordering guarantee",
+          "answer": "left",
+          "explanation": "Elastic Channels provide at-least-once delivery without ordering.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/snowpipe-streaming/data-load-snowpipe-streaming-overview",
+          "evidence": "Elastic Channels provide at-least-once delivery without an ordering guarantee."
+        },
+        {
+          "text": "Ordered, exactly-once within each channel, using offset tokens",
+          "answer": "right",
+          "explanation": "Named Channels give ordered, exactly-once ingestion per channel.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/snowpipe-streaming/data-load-snowpipe-streaming-overview",
+          "evidence": "Named Channels provide ordered, exactly-once ingestion within each channel by using offset tokens."
+        },
+        {
+          "text": "The recommended starting point for most new applications",
+          "answer": "left",
+          "explanation": "Elastic Channels are recommended for most new applications.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/snowpipe-streaming/data-load-snowpipe-streaming-overview",
+          "evidence": "Elastic Channels are the recommended starting point for most new applications."
+        },
+        {
+          "text": "Fits Kafka partitions or CDC sources",
+          "answer": "right",
+          "explanation": "Use Named Channels when strict ordering is required.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/snowpipe-streaming/data-load-snowpipe-streaming-overview",
+          "evidence": "Use Named Channels when reading from a source that requires strict ordering semantics, such as Kafka partitions or Change Data Capture (CDC)."
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-snowpipe-streaming-pressure-01",
+      "concept": "sf-snowpipe-streaming",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "The Snowflake Connector for Kafka is built on which ingestion method?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
+      "evidence": "To ingest Apache Kafka topics, use the Snowflake Connector for Kafka, which is built on Snowpipe Streaming.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Snowpipe Streaming",
+          "correct": true,
+          "explanation": "The Snowflake Connector for Kafka is built on Snowpipe Streaming."
+        },
+        {
+          "id": "b",
+          "text": "Bulk COPY INTO",
+          "correct": false,
+          "explanation": "The Kafka connector uses Snowpipe Streaming.",
+          "ref": "COPY INTO"
+        },
+        {
+          "id": "c",
+          "text": "External tables",
+          "correct": false,
+          "explanation": "External tables query files in place.",
+          "ref": "External tables"
+        },
+        {
+          "id": "d",
+          "text": "Directory tables",
+          "correct": false,
+          "explanation": "Directory tables catalog files.",
+          "ref": "Directory table"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-snowpipe-streaming-pressure-02",
+      "concept": "sf-snowpipe-streaming",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 3,
+      "stem": "Snowflake recommends the Snowpipe Streaming SDK over its REST API where possible. Why?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/snowpipe-streaming/data-load-snowpipe-streaming-overview",
+      "evidence": "Note Where possible, use the Snowpipe Streaming SDK instead of the REST API to benefit from automatic batching and simpler integration.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "For automatic batching and simpler integration",
+          "correct": true,
+          "explanation": "The SDK offers automatic batching and simpler integration."
+        },
+        {
+          "id": "b",
+          "text": "The REST API can't write to tables",
+          "correct": false,
+          "explanation": "Both write; the SDK adds batching and simplicity.",
+          "ref": "Snowpipe Streaming REST API"
+        },
+        {
+          "id": "c",
+          "text": "The SDK runs on your warehouse",
+          "correct": false,
+          "explanation": "That isn't the stated reason.",
+          "ref": "Snowpipe Streaming"
+        },
+        {
+          "id": "d",
+          "text": "The REST API needs staged files",
+          "correct": false,
+          "explanation": "Neither needs staged files.",
+          "ref": "Snowpipe Streaming"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-snowpipe-streaming-mock-01",
+      "concept": "sf-snowpipe-streaming",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 3,
+      "stem": "Which statement about Snowpipe Streaming is correct?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/snowpipe-streaming/data-load-snowpipe-streaming-overview",
+      "evidence": "This direct path can remove staging files, intermediate object storage, message buses, and connector services that the workload doesn’t otherwise need.",
+      "verified_on": "2026-12-21",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "It can remove the need for staging files and intermediate object storage",
+          "correct": true,
+          "explanation": "Its direct path can remove staging files and intermediate object storage."
+        },
+        {
+          "id": "b",
+          "text": "It loads files from an external stage",
+          "correct": false,
+          "explanation": "That's Snowpipe; Streaming takes rows directly.",
+          "ref": "Snowpipe"
+        },
+        {
+          "id": "c",
+          "text": "It needs a running user warehouse",
+          "correct": false,
+          "explanation": "It streams rows through pipes without you running COPY on a warehouse.",
+          "ref": "Virtual warehouse"
+        },
+        {
+          "id": "d",
+          "text": "It only works with Kafka",
+          "correct": false,
+          "explanation": "Rows can come from devices, applications and services.",
+          "ref": "Kafka connector"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-streams-gap-01",
+      "concept": "sf-streams",
+      "round_type": "architecture_gap",
+      "level": 2,
+      "domain": 3,
+      "stem": "A pipeline must transform only rows that changed in a staging table since the last run, then pick up again next time. What fills the gap?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+      "evidence": "A table stream (also referred to as simply a “stream”) makes a “change table” available of what changed, at the row level, between two transactional points of time in a table.",
+      "verified_on": "2026-12-21",
+      "nodes": [
+        "Staging table",
+        "?",
+        "Task transforms changes",
+        "Target table"
+      ],
+      "gap_index": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A stream on the staging table",
+          "correct": true,
+          "explanation": "A stream makes a change table of row-level changes between two points in time."
+        },
+        {
+          "id": "b",
+          "text": "A directory table",
+          "correct": false,
+          "explanation": "Directory tables list files on stages.",
+          "ref": "Directory table"
+        },
+        {
+          "id": "c",
+          "text": "A clone of the table each run",
+          "correct": false,
+          "explanation": "Clones copy the table; they don't show what changed.",
+          "ref": "Zero-copy cloning"
+        },
+        {
+          "id": "d",
+          "text": "The result cache",
+          "correct": false,
+          "explanation": "The result cache reuses query results, not changes.",
+          "ref": "Result cache"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-streams-strike-01",
+      "concept": "sf-streams",
+      "round_type": "distractor_strike",
+      "level": 3,
+      "domain": 3,
+      "stem": "An engineer queries a stream with SELECT in a worksheet several times. Each time, the same changes appear. Why?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+      "evidence": "This behavior is controlled with the AUTOCOMMIT parameter.) Querying a stream alone does not advance its offset, even within an explicit transaction; the stream contents must be consumed in a DML statement.",
+      "verified_on": "2026-12-21",
+      "options": [
+        {
+          "id": "a",
+          "text": "Querying alone doesn't advance the offset; the stream must be consumed in a DML statement",
+          "correct": true,
+          "explanation": "A stream advances only when consumed in a DML statement."
+        },
+        {
+          "id": "b",
+          "text": "The stream is stale",
+          "correct": false,
+          "explanation": "A stale stream can't return changes at all.",
+          "ref": "Stream staleness",
+          "reason_tag": "wrong-service"
+        },
+        {
+          "id": "c",
+          "text": "The result cache is returning old results",
+          "correct": false,
+          "explanation": "The offset hasn't moved, so the same changes are correct.",
+          "ref": "Result cache",
+          "reason_tag": "wrong-service"
+        },
+        {
+          "id": "d",
+          "text": "Streams only advance once per day",
+          "correct": false,
+          "explanation": "There's no daily schedule; DML consumption advances them.",
+          "ref": "Stream offset",
+          "reason_tag": "misses-constraint"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-streams-duel-01",
+      "concept": "sf-streams",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 3,
+      "stem": "Sort each statement to the stream type.",
+      "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+      "evidence": "A standard (i.e. delta) stream tracks all DML changes to the source object, including inserts, updates, and deletes (including table truncates).",
+      "verified_on": "2026-12-21",
+      "duel": {
+        "left": "Standard stream",
+        "right": "Append-only stream"
+      },
+      "cards": [
+        {
+          "text": "Tracks inserts, updates, deletes and truncates",
+          "answer": "left",
+          "explanation": "A standard stream tracks all DML changes.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+          "evidence": "A standard (i.e. delta) stream tracks all DML changes to the source object, including inserts, updates, and deletes (including table truncates)."
+        },
+        {
+          "text": "Tracks only inserted rows",
+          "answer": "right",
+          "explanation": "An append-only stream exclusively tracks inserts.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+          "evidence": "An append-only stream exclusively tracks row inserts."
+        },
+        {
+          "text": "Recommended for objects with geospatial data",
+          "answer": "right",
+          "explanation": "Standard streams can't retrieve geospatial change data, so append-only is recommended.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+          "evidence": "We recommend creating append-only streams on objects that contain geospatial data."
+        },
+        {
+          "text": "Also called a delta stream",
+          "answer": "left",
+          "explanation": "Standard streams are also called delta streams.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+          "evidence": "A standard (i.e. delta) stream tracks all DML changes to the source object, including inserts, updates, and deletes (including table truncates)."
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-streams-pressure-01",
+      "concept": "sf-streams",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "What does a stream actually store?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+      "evidence": "A stream only stores an offset for the source object and returns CDC records by leveraging the versioning history for the source object.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only an offset; it reads changes from the source's versioning history",
+          "correct": true,
+          "explanation": "A stream stores only an offset and uses the source's versioning history."
+        },
+        {
+          "id": "b",
+          "text": "A full copy of every changed row",
+          "correct": false,
+          "explanation": "It stores just an offset.",
+          "ref": "Stream offset"
+        },
+        {
+          "id": "c",
+          "text": "A copy of the whole table",
+          "correct": false,
+          "explanation": "That would be a clone.",
+          "ref": "Zero-copy cloning"
+        },
+        {
+          "id": "d",
+          "text": "Files on a stage",
+          "correct": false,
+          "explanation": "Streams don't use stages.",
+          "ref": "Stage"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-streams-pressure-02",
+      "concept": "sf-streams",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 3,
+      "stem": "When does a stream become stale?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+      "evidence": "Data retention period and staleness¶ A stream becomes stale when its offset falls outside of the data retention period for its source table (or underlying tables for a source view).",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "When its offset falls outside the source table's data retention period",
+          "correct": true,
+          "explanation": "A stream goes stale when its offset falls outside the source's retention period."
+        },
+        {
+          "id": "b",
+          "text": "After 24 hours without a query",
+          "correct": false,
+          "explanation": "Staleness depends on retention, not a fixed day.",
+          "ref": "Stream staleness"
+        },
+        {
+          "id": "c",
+          "text": "When the source table gets new rows",
+          "correct": false,
+          "explanation": "New rows are what streams track.",
+          "ref": "Stream"
+        },
+        {
+          "id": "d",
+          "text": "When a task using it is suspended",
+          "correct": false,
+          "explanation": "Task state doesn't directly make a stream stale.",
+          "ref": "Tasks"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-streams-mock-01",
+      "concept": "sf-streams",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 3,
+      "stem": "What advances a stream's offset?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+      "evidence": "A stream advances the offset only when it is used in a DML transaction.",
+      "verified_on": "2026-12-21",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Using the stream in a DML transaction",
+          "correct": true,
+          "explanation": "A stream advances its offset only when used in a DML transaction."
+        },
+        {
+          "id": "b",
+          "text": "Any SELECT on the stream",
+          "correct": false,
+          "explanation": "Querying alone doesn't advance it.",
+          "ref": "Stream offset"
+        },
+        {
+          "id": "c",
+          "text": "A scheduled refresh every minute",
+          "correct": false,
+          "explanation": "Streams aren't refreshed on a schedule.",
+          "ref": "Stream"
+        },
+        {
+          "id": "d",
+          "text": "Resizing the warehouse",
+          "correct": false,
+          "explanation": "Warehouses don't affect stream offsets.",
+          "ref": "Virtual warehouse"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-tasks-gap-01",
+      "concept": "sf-tasks",
+      "round_type": "architecture_gap",
+      "level": 2,
+      "domain": 3,
+      "stem": "A stream captures new orders. A transformation should run only when the stream has data, not on a fixed clock. What goes in the gap?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro",
+      "evidence": "Run a task whenever a stream has new data¶ To run tasks whenever a defined stream has new data, use Triggered tasks.",
+      "verified_on": "2026-12-21",
+      "nodes": [
+        "Orders table",
+        "Stream",
+        "?",
+        "Promotions table"
+      ],
+      "gap_index": 2,
+      "options": [
+        {
+          "id": "a",
+          "text": "A triggered task with WHEN SYSTEM$STREAM_HAS_DATA",
+          "correct": true,
+          "explanation": "Triggered tasks run whenever a defined stream has new data."
+        },
+        {
+          "id": "b",
+          "text": "A task scheduled every minute with no condition",
+          "correct": false,
+          "explanation": "That runs even when nothing changed.",
+          "ref": "Scheduled task"
+        },
+        {
+          "id": "c",
+          "text": "Snowpipe",
+          "correct": false,
+          "explanation": "Snowpipe loads files into tables; it doesn't run transformations from a stream.",
+          "ref": "Snowpipe"
+        },
+        {
+          "id": "d",
+          "text": "A materialized view",
+          "correct": false,
+          "explanation": "Materialized views don't consume streams.",
+          "ref": "Materialized view"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-tasks-strike-01",
+      "concept": "sf-tasks",
+      "round_type": "distractor_strike",
+      "level": 2,
+      "domain": 3,
+      "stem": "A team created a task with a schedule, but it never runs. What did they most likely miss?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro",
+      "evidence": "Run a task on a fixed schedule Run a task whenever a stream has new data When a task is created, it starts as suspended.",
+      "verified_on": "2026-12-21",
+      "options": [
+        {
+          "id": "a",
+          "text": "Resuming it with ALTER TASK ... RESUME, since new tasks start suspended",
+          "correct": true,
+          "explanation": "A task starts suspended; ALTER TASK ... RESUME lets it run."
+        },
+        {
+          "id": "b",
+          "text": "Granting it to PUBLIC",
+          "correct": false,
+          "explanation": "Task runs depend on its state and owner privileges, not a PUBLIC grant.",
+          "ref": "PUBLIC role",
+          "reason_tag": "insecure"
+        },
+        {
+          "id": "c",
+          "text": "Adding a stream",
+          "correct": false,
+          "explanation": "A scheduled task doesn't need a stream.",
+          "ref": "Stream",
+          "reason_tag": "misses-constraint"
+        },
+        {
+          "id": "d",
+          "text": "Converting it to Snowpipe",
+          "correct": false,
+          "explanation": "Snowpipe is for loading files.",
+          "ref": "Snowpipe",
+          "reason_tag": "wrong-service"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-tasks-duel-01",
+      "concept": "sf-tasks",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 3,
+      "stem": "Sort each statement to the task compute model.",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro",
+      "evidence": "Serverless tasks¶ With this model, you set when you want the task to run, and Snowflake predicts and assigns compute resources needed to complete the task in that time.",
+      "verified_on": "2026-12-21",
+      "duel": {
+        "left": "Serverless task",
+        "right": "User-managed task"
+      },
+      "cards": [
+        {
+          "text": "Snowflake predicts and assigns the compute it needs",
+          "answer": "left",
+          "explanation": "Serverless tasks get compute assigned by Snowflake.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro",
+          "evidence": "Serverless tasks¶ With this model, you set when you want the task to run, and Snowflake predicts and assigns compute resources needed to complete the task in that time."
+        },
+        {
+          "text": "Created with the WAREHOUSE parameter",
+          "answer": "right",
+          "explanation": "User-managed tasks name a warehouse.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro",
+          "evidence": "Create a task using the user-managed compute model¶ Use CREATE TASK, and include the WAREHOUSE parameter."
+        },
+        {
+          "text": "Capped at the equivalent of an XXLARGE warehouse",
+          "answer": "left",
+          "explanation": "Serverless task compute is limited to XXLARGE equivalent.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro",
+          "evidence": "Limitations¶ The maximum compute size for a serverless task is equivalent to an XXLARGE virtual warehouse."
+        },
+        {
+          "text": "Best for workloads that must not fail, on a dedicated warehouse",
+          "answer": "right",
+          "explanation": "For must-not-fail workloads, use user-managed tasks with a dedicated warehouse.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro",
+          "evidence": "For workloads that must not fail, use user-managed tasks with a dedicated warehouse."
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-tasks-pressure-01",
+      "concept": "sf-tasks",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "What do you call a sequence of tasks that can run in parallel or in series?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro",
+      "evidence": "For complex workflows, you can create sequences of tasks called task graphs.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "A task graph",
+          "correct": true,
+          "explanation": "Sequences of tasks are called task graphs."
+        },
+        {
+          "id": "b",
+          "text": "A pipe",
+          "correct": false,
+          "explanation": "A pipe holds a COPY statement for Snowpipe.",
+          "ref": "Pipe"
+        },
+        {
+          "id": "c",
+          "text": "A stream",
+          "correct": false,
+          "explanation": "Streams capture changes.",
+          "ref": "Stream"
+        },
+        {
+          "id": "d",
+          "text": "A dynamic table",
+          "correct": false,
+          "explanation": "Dynamic tables refresh from a query.",
+          "ref": "Dynamic table"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-tasks-pressure-02",
+      "concept": "sf-tasks",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 3,
+      "stem": "A heavy task needs more compute than an XXLARGE warehouse. What should the team do?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro",
+      "evidence": "If a task workload requires a larger warehouse, create a user-managed task with a warehouse of the required size.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Create a user-managed task with a warehouse of the required size",
+          "correct": true,
+          "explanation": "If a task needs a larger warehouse, use a user-managed task with that size."
+        },
+        {
+          "id": "b",
+          "text": "Raise the serverless maximum above XXLARGE",
+          "correct": false,
+          "explanation": "Serverless tasks max out at XXLARGE equivalent.",
+          "ref": "Serverless tasks"
+        },
+        {
+          "id": "c",
+          "text": "Split it into a stream",
+          "correct": false,
+          "explanation": "A stream doesn't add compute.",
+          "ref": "Stream"
+        },
+        {
+          "id": "d",
+          "text": "Use Snowpipe",
+          "correct": false,
+          "explanation": "Snowpipe is for loading files.",
+          "ref": "Snowpipe"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-tasks-mock-01",
+      "concept": "sf-tasks",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "What state is a task in right after CREATE TASK?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro",
+      "evidence": "Run a task on a fixed schedule Run a task whenever a stream has new data When a task is created, it starts as suspended.",
+      "verified_on": "2026-12-21",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Suspended",
+          "correct": true,
+          "explanation": "When a task is created, it starts as suspended."
+        },
+        {
+          "id": "b",
+          "text": "Started",
+          "correct": false,
+          "explanation": "It must be resumed first.",
+          "ref": "ALTER TASK RESUME"
+        },
+        {
+          "id": "c",
+          "text": "Failed",
+          "correct": false,
+          "explanation": "It hasn't run yet.",
+          "ref": "Task history"
+        },
+        {
+          "id": "d",
+          "text": "Scheduled and running",
+          "correct": false,
+          "explanation": "New tasks start suspended.",
+          "ref": "ALTER TASK RESUME"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-drivers-connectors-gap-01",
+      "concept": "sf-drivers-connectors",
+      "round_type": "architecture_gap",
+      "level": 1,
+      "domain": 3,
+      "stem": "A Java reporting tool supports JDBC and must query Snowflake. What fills the gap?",
+      "source_url": "https://docs.snowflake.com/en/developer-guide/drivers",
+      "evidence": "JDBC Driver Connect to Snowflake from most client tools/applications that support JDBC. .NET Driver Connect to Snowflake with an interface to the Microsoft .NET open source software framework for developing applications.",
+      "verified_on": "2026-12-21",
+      "nodes": [
+        "Java reporting tool",
+        "?",
+        "Snowflake"
+      ],
+      "gap_index": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The Snowflake JDBC Driver",
+          "correct": true,
+          "explanation": "The JDBC driver connects most tools and applications that support JDBC."
+        },
+        {
+          "id": "b",
+          "text": "The Snowflake Connector for Spark",
+          "correct": false,
+          "explanation": "That connects Apache Spark, not a JDBC tool.",
+          "ref": "Spark connector"
+        },
+        {
+          "id": "c",
+          "text": "The Snowflake Connector for Kafka",
+          "correct": false,
+          "explanation": "That loads Kafka topics.",
+          "ref": "Kafka connector"
+        },
+        {
+          "id": "d",
+          "text": "A storage integration",
+          "correct": false,
+          "explanation": "That handles cloud storage authentication.",
+          "ref": "Storage integration"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-drivers-connectors-strike-01",
+      "concept": "sf-drivers-connectors",
+      "round_type": "distractor_strike",
+      "level": 2,
+      "domain": 3,
+      "stem": "A data engineering team runs Apache Spark jobs that must read from and write to Snowflake. What fits best?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/connectors",
+      "evidence": "Snowflake Connector for Spark Bring Snowflake into the Apache Spark ecosystem, enabling Spark to read data from, and write data to, Snowflake.",
+      "verified_on": "2026-12-21",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Snowflake Connector for Spark",
+          "correct": true,
+          "explanation": "It lets Spark read data from and write data to Snowflake."
+        },
+        {
+          "id": "b",
+          "text": "The Snowflake Connector for Kafka",
+          "correct": false,
+          "explanation": "Kafka's connector loads topics into tables; it isn't for Spark jobs.",
+          "ref": "Kafka connector",
+          "reason_tag": "wrong-service"
+        },
+        {
+          "id": "c",
+          "text": "Export CSVs from Spark and bulk load them",
+          "correct": false,
+          "explanation": "The connector reads and writes directly without file hops.",
+          "ref": "COPY INTO",
+          "reason_tag": "extra-overhead"
+        },
+        {
+          "id": "d",
+          "text": "The ODBC driver from inside each Spark task",
+          "correct": false,
+          "explanation": "The Spark connector is built for this ecosystem.",
+          "ref": "ODBC driver",
+          "reason_tag": "wrong-service"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-drivers-connectors-duel-01",
+      "concept": "sf-drivers-connectors",
+      "round_type": "service_duel",
+      "level": 1,
+      "domain": 3,
+      "stem": "Sort each description to the right client.",
+      "source_url": "https://docs.snowflake.com/en/developer-guide/drivers",
+      "evidence": "Use the drivers described in this section to access Snowflake from applications written in the driver’s supported language.",
+      "verified_on": "2026-12-21",
+      "duel": {
+        "left": "Driver",
+        "right": "Connector for Kafka"
+      },
+      "cards": [
+        {
+          "text": "Reads Apache Kafka topics into a Snowflake table",
+          "answer": "right",
+          "explanation": "The Kafka connector reads topics and loads them into a table.",
+          "source_url": "https://docs.snowflake.com/en/user-guide/connectors",
+          "evidence": "Snowflake Connector for Kafka Read data from one or more Apache Kafka topics and load the data into a Snowflake table."
+        },
+        {
+          "text": "A native asynchronous Node.js interface",
+          "answer": "left",
+          "explanation": "The Node.js driver is a native asynchronous interface.",
+          "source_url": "https://docs.snowflake.com/en/developer-guide/drivers",
+          "evidence": "Node.js Driver Connect to Snowflake with a native asynchronous Node.js interface."
+        },
+        {
+          "text": "Lets ODBC-based client applications connect",
+          "answer": "left",
+          "explanation": "The ODBC driver connects ODBC-based applications.",
+          "source_url": "https://docs.snowflake.com/en/developer-guide/drivers",
+          "evidence": "ODBC Driver Connect to Snowflake using ODBC-based client applications."
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-drivers-connectors-pressure-01",
+      "concept": "sf-drivers-connectors",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "A Python application needs to connect to Snowflake and run standard operations. What should it use?",
+      "source_url": "https://docs.snowflake.com/en/developer-guide/drivers",
+      "evidence": "Snowflake Connector for Python Develop Python applications that can connect to Snowflake and perform all standard operations.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Snowflake Connector for Python",
+          "correct": true,
+          "explanation": "It lets Python applications connect and perform all standard operations."
+        },
+        {
+          "id": "b",
+          "text": "The Go Snowflake Driver",
+          "correct": false,
+          "explanation": "That's for Go applications.",
+          "ref": "Go driver"
+        },
+        {
+          "id": "c",
+          "text": "The Kafka connector",
+          "correct": false,
+          "explanation": "That loads Kafka topics.",
+          "ref": "Kafka connector"
+        },
+        {
+          "id": "d",
+          "text": "A Git repository clone",
+          "correct": false,
+          "explanation": "That syncs repository files.",
+          "ref": "Git repository"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-drivers-connectors-pressure-02",
+      "concept": "sf-drivers-connectors",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 3,
+      "stem": "Which driver connects applications built on the Microsoft .NET framework?",
+      "source_url": "https://docs.snowflake.com/en/developer-guide/drivers",
+      "evidence": "JDBC Driver Connect to Snowflake from most client tools/applications that support JDBC. .NET Driver Connect to Snowflake with an interface to the Microsoft .NET open source software framework for developing applications.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The .NET Driver",
+          "correct": true,
+          "explanation": "The .NET Driver provides an interface for .NET applications."
+        },
+        {
+          "id": "b",
+          "text": "The PHP PDO Driver",
+          "correct": false,
+          "explanation": "That's for PHP.",
+          "ref": "PHP PDO driver"
+        },
+        {
+          "id": "c",
+          "text": "The JDBC Driver",
+          "correct": false,
+          "explanation": "That's for JDBC tools.",
+          "ref": "JDBC driver"
+        },
+        {
+          "id": "d",
+          "text": "The Spark connector",
+          "correct": false,
+          "explanation": "That's for Apache Spark.",
+          "ref": "Spark connector"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-drivers-connectors-mock-01",
+      "concept": "sf-drivers-connectors",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "What does the Snowflake Connector for Kafka do?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/connectors",
+      "evidence": "Snowflake Connector for Kafka Read data from one or more Apache Kafka topics and load the data into a Snowflake table.",
+      "verified_on": "2026-12-21",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reads Kafka topics and loads the data into a Snowflake table",
+          "correct": true,
+          "explanation": "It reads one or more Kafka topics and loads the data into a table."
+        },
+        {
+          "id": "b",
+          "text": "Publishes Snowflake query results to Kafka",
+          "correct": false,
+          "explanation": "It loads from Kafka into Snowflake.",
+          "ref": "Kafka connector"
+        },
+        {
+          "id": "c",
+          "text": "Lets Spark read Snowflake data",
+          "correct": false,
+          "explanation": "That's the Spark connector.",
+          "ref": "Spark connector"
+        },
+        {
+          "id": "d",
+          "text": "Syncs Git repositories",
+          "correct": false,
+          "explanation": "That's a Git repository clone.",
+          "ref": "Git repository"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-integrations-gap-01",
+      "concept": "sf-integrations",
+      "round_type": "architecture_gap",
+      "level": 2,
+      "domain": 3,
+      "stem": "Engineers create external stages on S3 but must never handle AWS keys. What fills the gap?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-storage-integration",
+      "evidence": "This option allows users to avoid supplying credentials when creating stages or when loading or unloading data.",
+      "verified_on": "2026-12-21",
+      "nodes": [
+        "S3 bucket and IAM role",
+        "?",
+        "External stages",
+        "COPY INTO"
+      ],
+      "gap_index": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A storage integration",
+          "correct": true,
+          "explanation": "A storage integration lets users avoid supplying credentials when creating stages or loading and unloading data."
+        },
+        {
+          "id": "b",
+          "text": "An API integration",
+          "correct": false,
+          "explanation": "API integrations cover HTTPS APIs, not stage storage access.",
+          "ref": "API integration"
+        },
+        {
+          "id": "c",
+          "text": "A network policy",
+          "correct": false,
+          "explanation": "Network policies control inbound connections.",
+          "ref": "Network policies"
+        },
+        {
+          "id": "d",
+          "text": "CREDENTIALS in every CREATE STAGE",
+          "correct": false,
+          "explanation": "That's exactly what puts keys in engineers' hands.",
+          "ref": "CREATE STAGE credentials"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-integrations-strike-01",
+      "concept": "sf-integrations",
+      "round_type": "distractor_strike",
+      "level": 2,
+      "domain": 3,
+      "stem": "A team wants stored procedures in Snowflake to use handler code from their GitHub repository. What do they need?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-api-integration",
+      "evidence": "API_PROVIDER = git_https_api Specifies that this integration is used with CREATE GIT REPOSITORY to create an integration with a remote Git repository.",
+      "verified_on": "2026-12-21",
+      "options": [
+        {
+          "id": "a",
+          "text": "An API integration with API_PROVIDER = git_https_api, then CREATE GIT REPOSITORY",
+          "correct": true,
+          "explanation": "An API integration with git_https_api is used with CREATE GIT REPOSITORY."
+        },
+        {
+          "id": "b",
+          "text": "A storage integration pointing at GitHub",
+          "correct": false,
+          "explanation": "Storage integrations are for cloud storage, not Git.",
+          "ref": "Storage integration",
+          "reason_tag": "wrong-service"
+        },
+        {
+          "id": "c",
+          "text": "Copy the files into a stage by hand after every commit",
+          "correct": false,
+          "explanation": "A Git repository clone syncs them for you.",
+          "ref": "Git repository",
+          "reason_tag": "extra-overhead"
+        },
+        {
+          "id": "d",
+          "text": "Store a GitHub password in a table",
+          "correct": false,
+          "explanation": "Credentials belong in a secret listed on the integration.",
+          "ref": "Secrets",
+          "reason_tag": "insecure"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-integrations-duel-01",
+      "concept": "sf-integrations",
+      "round_type": "service_duel",
+      "level": 2,
+      "domain": 3,
+      "stem": "Sort each statement to the integration type.",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-storage-integration",
+      "evidence": "A storage integration is a Snowflake object that stores a generated identity and access management (IAM) entity for your external cloud storage, along with an optional set of allowed or blocked storage locations (Amazon S3, Google Cloud Storage, or Microsoft Azure).",
+      "verified_on": "2026-12-21",
+      "duel": {
+        "left": "Storage integration",
+        "right": "API integration"
+      },
+      "cards": [
+        {
+          "text": "Stores an IAM entity for external cloud storage",
+          "answer": "left",
+          "explanation": "A storage integration stores a generated IAM entity for cloud storage.",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-storage-integration",
+          "evidence": "A storage integration is a Snowflake object that stores a generated identity and access management (IAM) entity for your external cloud storage, along with an optional set of allowed or blocked storage locations (Amazon S3, Google Cloud Storage, or Microsoft Azure)."
+        },
+        {
+          "text": "Stores information about a service reached via HTTPS API",
+          "answer": "right",
+          "explanation": "An API integration stores details of an HTTPS service.",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-api-integration",
+          "evidence": "An API integration object stores information about a service reached via HTTPS API, including information about some of the following:"
+        },
+        {
+          "text": "One can support many external stages",
+          "answer": "left",
+          "explanation": "A single storage integration can support multiple external stages.",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-storage-integration",
+          "evidence": "A single storage integration can support multiple external stages."
+        },
+        {
+          "text": "If disabled, external functions relying on it stop working",
+          "answer": "right",
+          "explanation": "Disabling an API integration breaks external functions that rely on it.",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-api-integration",
+          "evidence": "If the API integration is disabled, any external function that relies on it will not work."
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-integrations-pressure-01",
+      "concept": "sf-integrations",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "By default, which role can create integrations?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-storage-integration",
+      "evidence": "Privilege Object Notes CREATE INTEGRATION Account Only the ACCOUNTADMIN role has this privilege by default.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "ACCOUNTADMIN",
+          "correct": true,
+          "explanation": "Only ACCOUNTADMIN has CREATE INTEGRATION by default."
+        },
+        {
+          "id": "b",
+          "text": "SYSADMIN",
+          "correct": false,
+          "explanation": "SYSADMIN doesn't have it by default.",
+          "ref": "SYSADMIN"
+        },
+        {
+          "id": "c",
+          "text": "USERADMIN",
+          "correct": false,
+          "explanation": "USERADMIN manages users and roles.",
+          "ref": "USERADMIN"
+        },
+        {
+          "id": "d",
+          "text": "PUBLIC",
+          "correct": false,
+          "explanation": "PUBLIC doesn't have it.",
+          "ref": "PUBLIC role"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-integrations-pressure-02",
+      "concept": "sf-integrations",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 3,
+      "stem": "Can you commit and push changes through a Git repository clone created with CREATE GIT REPOSITORY?",
+      "source_url": "https://docs.snowflake.com/en/developer-guide/git/git-overview",
+      "evidence": "The clone is read-only: you can’t create, edit, commit, or push files through it.",
+      "verified_on": "2026-12-21",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No; the clone is read-only",
+          "correct": true,
+          "explanation": "You can't create, edit, commit or push through the clone. Git workspaces handle editing."
+        },
+        {
+          "id": "b",
+          "text": "Yes, with ALTER GIT REPOSITORY PUSH",
+          "correct": false,
+          "explanation": "The clone is read-only.",
+          "ref": "Git repository"
+        },
+        {
+          "id": "c",
+          "text": "Only for .sql files",
+          "correct": false,
+          "explanation": "No files can be changed through the clone.",
+          "ref": "Git repository"
+        },
+        {
+          "id": "d",
+          "text": "Only by ACCOUNTADMIN",
+          "correct": false,
+          "explanation": "It isn't a privilege issue; the clone is read-only.",
+          "ref": "Git repository"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-integrations-mock-01",
+      "concept": "sf-integrations",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 3,
+      "stem": "How many external stages can a single storage integration support?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-storage-integration",
+      "evidence": "A single storage integration can support multiple external stages.",
+      "verified_on": "2026-12-21",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Multiple stages",
+          "correct": true,
+          "explanation": "A single storage integration can support multiple external stages."
+        },
+        {
+          "id": "b",
+          "text": "Exactly one",
+          "correct": false,
+          "explanation": "One integration can serve many stages.",
+          "ref": "Storage integration"
+        },
+        {
+          "id": "c",
+          "text": "None; stages use API integrations",
+          "correct": false,
+          "explanation": "Stages use storage integrations.",
+          "ref": "API integration"
+        },
+        {
+          "id": "d",
+          "text": "Only internal stages",
+          "correct": false,
+          "explanation": "Storage integrations are for external cloud storage.",
+          "ref": "Internal stage"
+        }
+      ]
+    }
+  ]
+}

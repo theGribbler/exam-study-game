@@ -1,0 +1,833 @@
+{
+  "concepts": [
+    {
+      "id": "apigw-openapi-api-first",
+      "name": "API-first design with OpenAPI in API Gateway",
+      "tag": "weak",
+      "domain": 2,
+      "exam_task": "2.5",
+      "exam_skill": "2.5.2",
+      "stage": 1,
+      "summary": "Import an OpenAPI definition into API Gateway, stand up mock integrations before the backend exists, and generate client SDKs from the API.",
+      "pdf_example": "OpenAPI specifications for API-first development approaches",
+      "source_urls": [
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-import-api.html",
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-mock-integration.html",
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-generate-sdk.html"
+      ]
+    },
+    {
+      "id": "apigw-request-validation",
+      "name": "API Gateway request validation",
+      "tag": "weak",
+      "domain": 2,
+      "exam_task": "2.4",
+      "exam_skill": "2.4.1",
+      "stage": 1,
+      "summary": "Request validators check required parameters and validate the body against a JSON schema model, rejecting bad requests with a 400 before they reach the integration.",
+      "pdf_example": "API Gateway to provide custom API clients with request validation",
+      "source_urls": [
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.html",
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-generate-sdk.html",
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-validation-set-up.html"
+      ]
+    },
+    {
+      "id": "lambda-webhook-handlers",
+      "name": "Lambda webhook handlers",
+      "tag": "weak",
+      "domain": 2,
+      "exam_task": "2.3",
+      "exam_skill": "2.3.2",
+      "stage": 1,
+      "summary": "Receive webhooks on a Lambda function URL, make handling idempotent with DynamoDB condition expressions, and troubleshoot EventBridge delivery.",
+      "pdf_example": "Lambda functions for webhook handlers",
+      "source_urls": [
+        "https://docs.aws.amazon.com/lambda/latest/dg/urls-webhook-tutorial.html",
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html",
+        "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-troubleshooting.html"
+      ]
+    },
+    {
+      "id": "lambda-timeout-guards",
+      "name": "Lambda timeout mechanisms for FM calls",
+      "tag": "weak",
+      "domain": 2,
+      "exam_task": "2.1",
+      "exam_skill": "2.1.3",
+      "stage": 1,
+      "summary": "Use the context object's remaining-time method and the function timeout setting to stop or hand off slow model calls safely.",
+      "pdf_example": "Lambda functions to implement timeout mechanisms",
+      "source_urls": [
+        "https://docs.aws.amazon.com/lambda/latest/dg/python-context.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html"
+      ]
+    },
+    {
+      "id": "fm-token-limit-management",
+      "name": "Token limit management with CountTokens",
+      "tag": "weak",
+      "domain": 2,
+      "exam_task": "2.5",
+      "exam_skill": "2.5.1",
+      "stage": 1,
+      "summary": "Count input tokens before invoking a model so the API can trim, reject or route requests that would exceed the model's limits.",
+      "pdf_example": "token limit management",
+      "source_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/count-tokens.html",
+        "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_CountTokens.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html"
+      ]
+    },
+    {
+      "id": "apigw-response-streaming",
+      "name": "API Gateway response streaming",
+      "tag": "weak",
+      "domain": 2,
+      "exam_task": "2.4",
+      "exam_skill": "2.4.2",
+      "stage": 1,
+      "summary": "Set the integration response transfer mode to STREAM, with Lambda response streaming behind it, to cut time to first byte for chat responses.",
+      "pdf_example": "API Gateway to implement chunked transfer encoding",
+      "source_urls": [
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/response-transfer-mode.html",
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/response-transfer-mode-lambda.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/configuration-response-streaming.html"
+      ]
+    },
+    {
+      "id": "amplify-ai-kit",
+      "name": "Amplify AI Kit for accessible AI interfaces",
+      "tag": "weak",
+      "domain": 2,
+      "exam_task": "2.5",
+      "exam_skill": "2.5.2",
+      "stage": 1,
+      "summary": "Use the Amplify AI Kit's generation and conversation routes to put Bedrock-backed features into a web front end quickly.",
+      "pdf_example": "Develop accessible AI interfaces to accelerate adoption and integration of FMs",
+      "source_urls": [
+        "https://docs.amplify.aws/react/ai/generation/",
+        "https://docs.amplify.aws/react/ai/concepts/architecture/",
+        "https://aws.amazon.com/blogs/mobile/build-fullstack-ai-apps-in-minutes-with-the-new-amplify-ai-kit/"
+      ]
+    },
+    {
+      "id": "wavelength-edge-deployment",
+      "name": "Edge deployment with AWS Wavelength",
+      "tag": "weak",
+      "domain": 2,
+      "exam_task": "2.3",
+      "exam_skill": "2.3.4",
+      "stage": 1,
+      "summary": "Wavelength Zones put compute inside carrier 5G networks for low latency and in-geography processing; Global Accelerator instead routes internet traffic over the AWS network to Regional endpoints.",
+      "pdf_example": "AWS Wavelength to perform edge deployments",
+      "source_urls": [
+        "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
+        "https://docs.aws.amazon.com/wavelength/latest/developerguide/architecture.html",
+        "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+      ]
+    },
+    {
+      "id": "well-architected-custom-lenses",
+      "name": "Well-Architected Tool review templates, custom lenses and profiles",
+      "tag": "weak",
+      "domain": 1,
+      "exam_task": "1.1",
+      "exam_skill": "1.1.3",
+      "stage": 1,
+      "summary": "Standardize reviews across teams with Well-Architected Tool review templates, custom lenses for in-house best practices, and profiles that prioritize questions.",
+      "pdf_example": "the AWS Well-Architected Framework",
+      "source_urls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/userguide/review-templates.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/userguide/lenses-custom.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/userguide/profiles.html"
+      ]
+    },
+    {
+      "id": "well-architected-genai-lens",
+      "name": "Well-Architected Generative AI Lens",
+      "tag": "weak",
+      "domain": 1,
+      "exam_task": "1.1",
+      "exam_skill": "1.1.3",
+      "stage": 1,
+      "summary": "Apply the Generative AI Lens from the lens catalog, and know when the Machine Learning Lens fits instead.",
+      "pdf_example": "AWS WA Tool Generative AI Lens",
+      "source_urls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/userguide/lens-catalog.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lens.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lens.html"
+      ]
+    },
+    {
+      "id": "bedrock-runtime-apis",
+      "name": "Bedrock runtime APIs: InvokeModel, Converse and streaming",
+      "tag": "core",
+      "domain": 2,
+      "exam_task": "2.4",
+      "stage": 2,
+      "summary": "InvokeModel takes a model-specific body; Converse gives one message format across models; the streaming variants return tokens as they are generated.",
+      "source_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeModel.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html",
+        "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_ConverseStream.html"
+      ]
+    },
+    {
+      "id": "converse-conversation-formatting",
+      "name": "Conversation and tool-use formatting in Converse",
+      "tag": "weak",
+      "domain": 1,
+      "exam_task": "1.3",
+      "exam_skill": "1.3.3",
+      "stage": 2,
+      "summary": "Structure multi-turn messages with alternating roles, and return tool results to the model as toolResult content blocks.",
+      "pdf_example": "conversation formatting for dialog-based applications",
+      "source_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use-client-side.html",
+        "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_ToolResultBlock.html",
+        "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html"
+      ]
+    },
+    {
+      "id": "inference-parameters",
+      "name": "Inference parameters: temperature, top-p and top-k",
+      "tag": "weak",
+      "domain": 4,
+      "exam_task": "4.2",
+      "exam_skill": "4.2.4",
+      "stage": 2,
+      "summary": "Choose temperature, top-p and top-k for the use case: low randomness for factual or deterministic output, higher for creative output.",
+      "pdf_example": "appropriate temperature and top-k/top-p selection based on requirements",
+      "source_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html",
+        "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InferenceConfiguration.html"
+      ]
+    },
+    {
+      "id": "structured-prompt-components",
+      "name": "Structured prompt components and templates",
+      "tag": "weak",
+      "domain": 1,
+      "exam_task": "1.6",
+      "exam_skill": "1.6.5",
+      "stage": 2,
+      "summary": "Separate instructions, context, input data and output format in a prompt, and use templates and examples to refine responses iteratively.",
+      "pdf_example": "structured input components",
+      "source_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-templates-and-examples.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html"
+      ]
+    },
+    {
+      "id": "prompt-template-repository-s3",
+      "name": "Prompt template repositories in S3",
+      "tag": "weak",
+      "domain": 1,
+      "exam_task": "1.6",
+      "exam_skill": "1.6.3",
+      "stage": 2,
+      "summary": "Keep prompt templates in versioned S3 buckets, replicated across Regions or accounts, so every environment uses a governed copy.",
+      "pdf_example": "Amazon S3 to store template repositories",
+      "source_urls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html"
+      ]
+    },
+    {
+      "id": "static-model-routing",
+      "name": "Static model routing in application code",
+      "tag": "weak",
+      "domain": 2,
+      "exam_task": "2.4",
+      "exam_skill": "2.4.4",
+      "stage": 2,
+      "summary": "Map each task type to a model ID in configuration so the application calls Converse with the right model without changing code.",
+      "pdf_example": "application code to implement static routing configurations",
+      "source_urls": [
+        "https://aws.amazon.com/blogs/machine-learning/multi-llm-routing-strategies-for-generative-ai-applications-on-aws/",
+        "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html"
+      ]
+    },
+    {
+      "id": "stepfunctions-content-routing",
+      "name": "Dynamic content-based routing with Step Functions",
+      "tag": "weak",
+      "domain": 2,
+      "exam_task": "2.4",
+      "exam_skill": "2.4.4",
+      "stage": 2,
+      "summary": "Classify a request, then use a Choice state to send it to the specialized model or workflow branch that fits its content.",
+      "pdf_example": "Step Functions for dynamic content-based routing to specialized FMs",
+      "source_urls": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-patterns/workflow-for-routing.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf02-bp02.html",
+        "https://docs.aws.amazon.com/step-functions/latest/dg/state-choice.html"
+      ]
+    },
+    {
+      "id": "stepfunctions-agent-patterns",
+      "name": "Step Functions orchestration of agent patterns",
+      "tag": "weak",
+      "domain": 2,
+      "exam_task": "2.5",
+      "exam_skill": "2.5.5",
+      "stage": 2,
+      "summary": "Use a Parallel state for fixed, different branches and a Map state to run the same steps over each item of a collection.",
+      "pdf_example": "Step Functions to orchestrate agent design patterns",
+      "source_urls": [
+        "https://docs.aws.amazon.com/step-functions/latest/dg/state-map-inline.html",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-patterns/workflow-for-parallelization.html",
+        "https://docs.aws.amazon.com/step-functions/latest/dg/state-parallel.html"
+      ]
+    },
+    {
+      "id": "model-ensemble-aggregation",
+      "name": "Model ensembles with custom aggregation",
+      "tag": "weak",
+      "domain": 2,
+      "exam_task": "2.1",
+      "exam_skill": "2.1.4",
+      "stage": 2,
+      "summary": "Fan a prompt out to several models in parallel branches, then combine their outputs with custom aggregation logic.",
+      "pdf_example": "custom aggregation logic for model ensembles",
+      "source_urls": [
+        "https://docs.aws.amazon.com/step-functions/latest/dg/state-parallel.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html"
+      ]
+    },
+    {
+      "id": "bedrock-agents-action-groups",
+      "name": "Bedrock Agents action groups and return of control",
+      "tag": "core",
+      "domain": 2,
+      "exam_task": "2.1",
+      "stage": 2,
+      "summary": "Define agent actions with an OpenAPI schema or function details backed by Lambda, or return control to the application to run the action itself.",
+      "source_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-action-create.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-returncontrol.html"
+      ]
+    },
+    {
+      "id": "bedrock-multi-agent-collaboration",
+      "name": "Bedrock multi-agent collaboration",
+      "tag": "core",
+      "domain": 2,
+      "exam_task": "2.1",
+      "stage": 2,
+      "summary": "A supervisor agent breaks work down and delegates to collaborator agents, either routing directly or coordinating their answers.",
+      "source_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-multi-agent-collaboration.html"
+      ]
+    },
+    {
+      "id": "model-selection-evaluation",
+      "name": "Model selection and evaluation",
+      "tag": "core",
+      "domain": 1,
+      "exam_task": "1.2",
+      "stage": 2,
+      "summary": "Compare candidate foundation models on modality, context length, Region support and evaluated quality before choosing one.",
+      "source_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+      ]
+    },
+    {
+      "id": "model-customization-methods",
+      "name": "Model customization: fine-tuning, continued pre-training and distillation",
+      "tag": "core",
+      "domain": 1,
+      "exam_task": "1.2",
+      "stage": 2,
+      "summary": "Fine-tune with labeled examples, continue pre-training with unlabeled domain text, or distill a large teacher model into a smaller student.",
+      "source_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html"
+      ]
+    },
+    {
+      "id": "custom-model-deployment",
+      "name": "Deploying custom and imported models",
+      "tag": "core",
+      "domain": 2,
+      "exam_task": "2.2",
+      "stage": 2,
+      "summary": "Serve customized models through Provisioned Throughput or on-demand inference where supported, and bring open-weight models in with Custom Model Import.",
+      "source_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html"
+      ]
+    },
+    {
+      "id": "model-lifecycle-retirement",
+      "name": "Model lifecycle: legacy, retirement and replacement",
+      "tag": "weak",
+      "domain": 1,
+      "exam_task": "1.2",
+      "exam_skill": "1.2.4",
+      "stage": 2,
+      "summary": "Track model lifecycle states, plan migration before a model reaches end of life, and copy custom models between Regions.",
+      "pdf_example": "lifecycle management to retire and replace models",
+      "source_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/copy-model-copy.html"
+      ]
+    },
+    {
+      "id": "data-validation-lambda",
+      "name": "Data validation workflows with Lambda",
+      "tag": "weak",
+      "domain": 1,
+      "exam_task": "1.3",
+      "exam_skill": "1.3.1",
+      "stage": 3,
+      "summary": "Trigger Lambda on S3 uploads to check training and inference data against the required format before it is used.",
+      "pdf_example": "custom Lambda functions",
+      "source_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html",
+        "https://docs.aws.amazon.com/nova/latest/userguide/fine-tune-prepare-data-understanding.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html"
+      ]
+    },
+    {
+      "id": "transcribe-audio-processing",
+      "name": "Audio processing with Amazon Transcribe",
+      "tag": "weak",
+      "domain": 1,
+      "exam_task": "1.3",
+      "exam_skill": "1.3.2",
+      "stage": 3,
+      "summary": "Improve transcription accuracy with custom vocabularies for terms and custom language models for domain speech before text goes to an FM.",
+      "pdf_example": "AWS Transcribe",
+      "source_urls": [
+        "https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary-create-table.html",
+        "https://docs.aws.amazon.com/transcribe/latest/dg/improving-accuracy.html",
+        "https://docs.aws.amazon.com/transcribe/latest/dg/custom-language-models.html"
+      ]
+    },
+    {
+      "id": "kb-chunking-strategies",
+      "name": "Knowledge base chunking and custom transformation",
+      "tag": "weak",
+      "domain": 1,
+      "exam_task": "1.5",
+      "exam_skill": "1.5.1",
+      "stage": 3,
+      "summary": "Pick fixed-size, hierarchical, semantic or no chunking, or a Lambda custom transformation, to fit document structure and retrieval needs.",
+      "pdf_example": "Develop effective document segmentation approaches to optimize retrieval performance for FM context augmentation",
+      "source_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-custom-transformation.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html"
+      ]
+    },
+    {
+      "id": "embedding-batch-sqs-lambda",
+      "name": "Batch embedding generation with SQS and Lambda",
+      "tag": "weak",
+      "domain": 1,
+      "exam_task": "1.5",
+      "exam_skill": "1.5.2",
+      "stage": 3,
+      "summary": "Queue documents in SQS, let Lambda generate embeddings in batches, and report partial batch failures so only failed messages retry.",
+      "pdf_example": "Lambda functions to batch generate embeddings",
+      "source_urls": [
+        "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html"
+      ]
+    },
+    {
+      "id": "kb-vector-stores",
+      "name": "Vector stores for Bedrock Knowledge Bases",
+      "tag": "core",
+      "domain": 1,
+      "exam_task": "1.4",
+      "stage": 3,
+      "summary": "Choose a supported vector store, such as OpenSearch Serverless, Aurora PostgreSQL with pgvector or S3 Vectors, and set up its index and field mapping.",
+      "source_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html"
+      ]
+    },
+    {
+      "id": "dynamodb-vector-metadata",
+      "name": "DynamoDB alongside vector databases for metadata",
+      "tag": "weak",
+      "domain": 1,
+      "exam_task": "1.4",
+      "exam_skill": "1.4.1",
+      "stage": 3,
+      "summary": "Keep document metadata in DynamoDB, fetch it efficiently with BatchGetItem instead of Scan, and sync changes to a separate vector store through DynamoDB Streams and Lambda.",
+      "pdf_example": "Amazon DynamoDB with vector databases for metadata and embeddings",
+      "source_urls": [
+        "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/services-dynamodb-eventsourcemapping.html",
+        "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html"
+      ]
+    },
+    {
+      "id": "kb-retrieval-apis",
+      "name": "Knowledge base retrieval: Retrieve, RetrieveAndGenerate and query settings",
+      "tag": "core",
+      "domain": 1,
+      "exam_task": "1.5",
+      "stage": 3,
+      "summary": "Retrieve returns chunks for your own prompt; RetrieveAndGenerate also writes the answer with citations; tune results with hybrid search, metadata filters and reranking.",
+      "source_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
+      ]
+    },
+    {
+      "id": "kb-retrieval-latency",
+      "name": "Measuring retrieval latency and quality",
+      "tag": "weak",
+      "domain": 5,
+      "exam_task": "5.1",
+      "exam_skill": "5.1.6",
+      "stage": 3,
+      "summary": "Measure retrieval latency with OpenSearch Serverless and Bedrock CloudWatch metrics and X-Ray traces; knowledge base logs cover ingestion, not query latency.",
+      "pdf_example": "retrieval latency measurements",
+      "source_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html",
+        "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/monitoring-cloudwatch.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-bases-logging.html"
+      ]
+    },
+    {
+      "id": "guardrails-policies",
+      "name": "Bedrock Guardrails policies",
+      "tag": "core",
+      "domain": 3,
+      "exam_task": "3.1",
+      "stage": 4,
+      "summary": "Configure content filters, denied topics, word filters and sensitive information filters that block or mask on input and output.",
+      "source_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html"
+      ]
+    },
+    {
+      "id": "guardrails-grounding-applyguardrail",
+      "name": "Contextual grounding checks and the ApplyGuardrail API",
+      "tag": "core",
+      "domain": 3,
+      "exam_task": "3.1",
+      "stage": 4,
+      "summary": "Filter ungrounded or irrelevant answers with contextual grounding checks, and call ApplyGuardrail to check text without invoking a Bedrock model.",
+      "source_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.html"
+      ]
+    },
+    {
+      "id": "custom-moderation-workflows",
+      "name": "Custom moderation workflows with Step Functions and Lambda",
+      "tag": "weak",
+      "domain": 3,
+      "exam_task": "3.1",
+      "exam_skill": "3.1.1",
+      "stage": 4,
+      "summary": "Chain Rekognition image moderation and Comprehend toxicity detection in a Standard or Express workflow chosen by duration and volume.",
+      "pdf_example": "Step Functions and Lambda functions to implement custom moderation workflows",
+      "source_urls": [
+        "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-standard-vs-express.html",
+        "https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DetectModerationLabels.html",
+        "https://docs.aws.amazon.com/comprehend/latest/dg/trust-safety.html"
+      ]
+    },
+    {
+      "id": "apigw-response-filtering",
+      "name": "API response filtering at API Gateway and AWS WAF",
+      "tag": "weak",
+      "domain": 3,
+      "exam_task": "3.1",
+      "exam_skill": "3.1.4",
+      "stage": 4,
+      "summary": "Reshape or strip integration responses with mapping templates, and use AWS WAF rule actions as another layer in front of the API.",
+      "pdf_example": "API Gateway to implement API response filtering",
+      "source_urls": [
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-integration-settings-integration-response.html",
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-data-transformations.html",
+        "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-action.html"
+      ]
+    },
+    {
+      "id": "pii-detection-macie-comprehend",
+      "name": "PII detection with Macie and Comprehend",
+      "tag": "weak",
+      "domain": 3,
+      "exam_task": "3.2",
+      "exam_skill": "3.2.2",
+      "stage": 4,
+      "summary": "Macie discovers and scores sensitive data at rest in S3; Comprehend detects PII in text passing through an application.",
+      "pdf_example": "Amazon Comprehend and Amazon Macie to detect personally identifiable information [PII]",
+      "source_urls": [
+        "https://docs.aws.amazon.com/macie/latest/user/discovery-asdd.html",
+        "https://docs.aws.amazon.com/macie/latest/user/discovery-scoring-s3.html",
+        "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+      ]
+    },
+    {
+      "id": "bedrock-native-data-privacy",
+      "name": "Bedrock native data privacy features",
+      "tag": "weak",
+      "domain": 3,
+      "exam_task": "3.2",
+      "exam_skill": "3.2.2",
+      "stage": 4,
+      "summary": "Bedrock does not use prompts or outputs to train models, and custom models and jobs can be encrypted with customer managed KMS keys.",
+      "pdf_example": "Amazon Bedrock native data privacy features",
+      "source_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/encryption-custom-job.html",
+        "https://aws.amazon.com/bedrock/faqs/"
+      ]
+    },
+    {
+      "id": "s3-retention-lifecycle",
+      "name": "Data retention with S3 Lifecycle and Object Lock",
+      "tag": "weak",
+      "domain": 3,
+      "exam_task": "3.2",
+      "exam_skill": "3.2.2",
+      "stage": 4,
+      "summary": "Expire invocation logs and prompt data with S3 Lifecycle rules, and use Object Lock where records must not be deleted early.",
+      "pdf_example": "Amazon S3 Lifecycle configurations to implement data retention policies",
+      "source_urls": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-expire-general-considerations.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+      ]
+    },
+    {
+      "id": "data-access-monitoring",
+      "name": "Monitoring data access with CloudTrail and CloudWatch",
+      "tag": "weak",
+      "domain": 3,
+      "exam_task": "3.2",
+      "exam_skill": "3.2.1",
+      "stage": 4,
+      "summary": "Log data events in CloudTrail, alarm on them in CloudWatch, and review Macie findings for exposed sensitive data.",
+      "pdf_example": "CloudWatch to monitor data access",
+      "source_urls": [
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html",
+        "https://docs.aws.amazon.com/macie/latest/user/findings-types.html"
+      ]
+    },
+    {
+      "id": "log-data-masking",
+      "name": "Token-level redaction with CloudWatch Logs data protection",
+      "tag": "weak",
+      "domain": 3,
+      "exam_task": "3.3",
+      "exam_skill": "3.3.4",
+      "stage": 4,
+      "summary": "Apply a CloudWatch Logs data protection policy with managed data identifiers to mask sensitive values in log events.",
+      "pdf_example": "token-level redaction",
+      "source_urls": [
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL-managed-data-identifiers.html"
+      ]
+    },
+    {
+      "id": "prompt-ab-testing-fairness",
+      "name": "A/B testing prompts and flows for fairness",
+      "tag": "weak",
+      "domain": 3,
+      "exam_task": "3.4",
+      "exam_skill": "3.4.2",
+      "stage": 4,
+      "summary": "Version prompts in Prompt Management and flows with aliases, and split traffic with weighted aliases to compare variants systematically.",
+      "pdf_example": "Amazon Bedrock Prompt Management and Amazon Bedrock Prompt Flows to perform systematic A/B testing",
+      "source_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/flows-deploy.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-create.html"
+      ]
+    },
+    {
+      "id": "bedrock-pricing-poc",
+      "name": "Bedrock pricing and throughput for a proof of concept",
+      "tag": "weak",
+      "domain": 1,
+      "exam_task": "1.1",
+      "exam_skill": "1.1.2",
+      "stage": 5,
+      "summary": "Estimate proof-of-concept cost from on-demand token pricing, know when Provisioned Throughput is needed, and read runtime metrics to size it.",
+      "pdf_example": "Amazon Bedrock",
+      "source_urls": [
+        "https://aws.amazon.com/bedrock/pricing/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-runtime-metrics.html"
+      ]
+    },
+    {
+      "id": "token-response-size-controls",
+      "name": "Response size controls for token cost",
+      "tag": "weak",
+      "domain": 4,
+      "exam_task": "4.1",
+      "exam_skill": "4.1.1",
+      "stage": 5,
+      "summary": "Cap output with maxTokens and stop sequences in the inference configuration, and ask for concise output in the prompt.",
+      "pdf_example": "response size controls",
+      "source_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InferenceConfiguration.html",
+        "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html"
+      ]
+    },
+    {
+      "id": "bedrock-batch-inference",
+      "name": "Bedrock batch inference",
+      "tag": "core",
+      "domain": 4,
+      "exam_task": "4.1",
+      "stage": 5,
+      "summary": "Run large sets of prompts that are not latency-sensitive as a batch job from S3 at a lower price than on-demand calls.",
+      "source_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html"
+      ]
+    },
+    {
+      "id": "bedrock-prompt-caching",
+      "name": "Bedrock prompt caching",
+      "tag": "core",
+      "domain": 4,
+      "exam_task": "4.1",
+      "stage": 5,
+      "summary": "Mark repeated prompt prefixes with cache checkpoints so later requests reuse them, cutting latency and input token cost.",
+      "source_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html"
+      ]
+    },
+    {
+      "id": "cross-region-inference",
+      "name": "Cross-Region inference for throughput",
+      "tag": "core",
+      "domain": 4,
+      "exam_task": "4.2",
+      "stage": 5,
+      "summary": "Call a system-defined inference profile so Bedrock routes requests across Regions to absorb traffic bursts.",
+      "source_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"
+      ]
+    },
+    {
+      "id": "inference-profile-cost-tracking",
+      "name": "Utilization and cost tracking with application inference profiles",
+      "tag": "weak",
+      "domain": 4,
+      "exam_task": "4.2",
+      "exam_skill": "4.2.5",
+      "stage": 5,
+      "summary": "Create tagged application inference profiles per team or workload, then track token usage and cost by profile in CloudWatch and billing.",
+      "pdf_example": "utilization monitoring for prompt and completion patterns",
+      "source_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles.html",
+        "https://aws.amazon.com/blogs/machine-learning/track-allocate-and-manage-your-generative-ai-cost-and-usage-with-amazon-bedrock/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-runtime-metrics.html"
+      ]
+    },
+    {
+      "id": "converse-metrics-profiling",
+      "name": "API call profiling with ConverseMetrics and Logs Insights",
+      "tag": "weak",
+      "domain": 4,
+      "exam_task": "4.2",
+      "exam_skill": "4.2.6",
+      "stage": 5,
+      "summary": "Read latencyMs and token usage from each Converse response, and aggregate logged calls with the CloudWatch Logs Insights stats command.",
+      "pdf_example": "API call profiling for prompt-completion patterns",
+      "source_urls": [
+        "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html",
+        "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_ConverseMetrics.html",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Stats.html"
+      ]
+    },
+    {
+      "id": "user-interaction-tracking",
+      "name": "User interaction tracking with CloudWatch RUM and API logs",
+      "tag": "weak",
+      "domain": 4,
+      "exam_task": "4.3",
+      "exam_skill": "4.3.3",
+      "stage": 5,
+      "summary": "Send custom events from the browser with CloudWatch RUM and turn on API Gateway access and execution logging to see how users interact.",
+      "pdf_example": "user interaction tracking",
+      "source_urls": [
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-RUM-custom-events.html",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-RUM.html",
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-logging.html"
+      ]
+    },
+    {
+      "id": "confidence-metrics-cloudwatch",
+      "name": "Confidence and uncertainty metrics in CloudWatch",
+      "tag": "weak",
+      "domain": 3,
+      "exam_task": "3.4",
+      "exam_skill": "3.4.1",
+      "stage": 5,
+      "summary": "Publish confidence scores as custom metrics, use percentile statistics to quantify uncertainty, and alarm with PutMetricAlarm.",
+      "pdf_example": "CloudWatch to collect confidence metrics and quantify uncertainty",
+      "source_urls": [
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Statistics-definitions.html",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_PutMetricAlarm.html"
+      ]
+    },
+    {
+      "id": "context-window-overflow",
+      "name": "Context window overflow diagnostics",
+      "tag": "weak",
+      "domain": 5,
+      "exam_task": "5.2",
+      "exam_skill": "5.2.1",
+      "stage": 5,
+      "summary": "Recognize the error codes and stop reasons that mean input or output was cut off, and trim history or tool output to fit the context window.",
+      "pdf_example": "context window overflow diagnostics",
+      "source_urls": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentperf06-bp01.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html"
+      ]
+    },
+    {
+      "id": "deployment-rollback-guardrails",
+      "name": "Rollback with SageMaker deployment guardrails",
+      "tag": "weak",
+      "domain": 1,
+      "exam_task": "1.2",
+      "exam_skill": "1.2.4",
+      "stage": 5,
+      "summary": "Shift endpoint traffic with blue/green canary or linear deployment and roll back automatically when CloudWatch alarms fire.",
+      "pdf_example": "rollback strategies for failed deployments",
+      "source_urls": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails-blue-green-canary.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails.html"
+      ]
+    },
+    {
+      "id": "synthetic-workflow-validation",
+      "name": "Deployment validation with synthetic user workflows",
+      "tag": "weak",
+      "domain": 5,
+      "exam_task": "5.1",
+      "exam_skill": "5.1.9",
+      "stage": 5,
+      "summary": "Run CloudWatch Synthetics canaries that replay user workflows, and gate CodePipeline stages on their results with stage conditions.",
+      "pdf_example": "synthetic user workflows",
+      "source_urls": [
+        "https://aws.amazon.com/about-aws/whats-new/2024/08/aws-codepipeline-stage-level-conditions-implement-pipeline-gates/",
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries_Blueprints.html",
+        "https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts-how-it-works-conditions.html"
+      ]
+    }
+  ]
+}

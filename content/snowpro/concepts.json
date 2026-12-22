@@ -1,0 +1,711 @@
+{
+  "concepts": [
+    {
+      "id": "sf-architecture-layers",
+      "name": "Snowflake architecture: storage, compute and cloud services",
+      "tag": "core",
+      "domain": 1,
+      "exam_task": "1.1",
+      "stage": 1,
+      "summary": "Database storage holds data in Snowflake's optimized format; virtual warehouses are independent compute clusters; the cloud services layer coordinates security, metadata and query optimization.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/intro-key-concepts"
+      ]
+    },
+    {
+      "id": "sf-editions",
+      "name": "Snowflake editions",
+      "tag": "core",
+      "domain": 1,
+      "exam_task": "1.1",
+      "stage": 1,
+      "summary": "Standard is the introductory edition; Enterprise adds features such as multi-cluster warehouses and Time Travel up to 90 days; Business Critical adds enhanced security for sensitive data such as PHI and Tri-Secret Secure; VPS is a completely separate environment.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/intro-editions"
+      ]
+    },
+    {
+      "id": "sf-interfaces",
+      "name": "Snowflake interfaces: Snowsight, Snowflake CLI and the VS Code extension",
+      "tag": "core",
+      "domain": 1,
+      "exam_task": "1.2",
+      "stage": 1,
+      "summary": "Snowsight is the web interface for worksheets, notebooks, Streamlit apps and monitoring; Snowflake CLI is the preferred command-line client; the VS Code extension runs Snowflake SQL inside the editor.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/ui-snowsight",
+        "https://docs.snowflake.com/en/developer-guide/snowflake-cli",
+        "https://docs.snowflake.com/en/user-guide/vscode-ext"
+      ]
+    },
+    {
+      "id": "sf-object-hierarchy",
+      "name": "Snowflake object hierarchy",
+      "tag": "core",
+      "domain": 1,
+      "exam_task": "1.3",
+      "stage": 1,
+      "summary": "Organization contains accounts; an account contains databases; databases contain schemas; schemas contain objects such as tables, views, stages, functions and procedures. Managed access schemas centralize grant decisions.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/security-access-control-overview"
+      ]
+    },
+    {
+      "id": "sf-parameters",
+      "name": "Session and object parameters: hierarchy and overrides",
+      "tag": "core",
+      "domain": 1,
+      "exam_task": "1.3",
+      "stage": 1,
+      "summary": "Account parameters are set only at the account level; session parameters can be set for the account, overridden per user, and overridden again for the current session; object parameters can be set for the account and overridden per object.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/sql-reference/parameters"
+      ]
+    },
+    {
+      "id": "sf-warehouse-types",
+      "name": "Warehouse types: standard Gen1 and Gen2, and Snowpark-optimized",
+      "tag": "core",
+      "domain": 1,
+      "exam_task": "1.4",
+      "stage": 1,
+      "summary": "Standard warehouses default to generation 2, which runs most queries faster; Snowpark-optimized warehouses give 16x memory per node by default for memory-heavy Snowpark work such as ML training in a stored procedure.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/warehouses-snowpark-optimized",
+        "https://docs.snowflake.com/en/user-guide/warehouses-gen2",
+        "https://docs.snowflake.com/en/user-guide/warehouses-overview"
+      ]
+    },
+    {
+      "id": "sf-warehouse-scaling",
+      "name": "Scaling warehouses: up versus out, multi-cluster modes and scaling policies",
+      "tag": "core",
+      "domain": 1,
+      "exam_task": "1.4",
+      "stage": 1,
+      "summary": "Resizing (scaling up) adds compute per cluster for bigger, complex queries; multi-cluster warehouses (scaling out, Enterprise and higher) add clusters for concurrency. Maximized mode runs a fixed count; auto-scale starts and stops clusters, with the Standard policy favoring no queuing and Economy favoring credits.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/warehouses-multicluster",
+        "https://docs.snowflake.com/en/user-guide/warehouses-overview",
+        "https://docs.snowflake.com/en/user-guide/warehouses-considerations"
+      ]
+    },
+    {
+      "id": "sf-warehouse-practices",
+      "name": "Warehouse sizing and auto-suspend best practices",
+      "tag": "core",
+      "domain": 1,
+      "exam_task": "1.4",
+      "stage": 1,
+      "summary": "Match size to query complexity (larger isn't faster for small queries), size loading warehouses to the files being loaded, keep similar queries on the same warehouse, set auto-suspend low because billing is per second with a 60-second minimum, and remember suspending drops the warehouse cache.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/warehouses-considerations",
+        "https://docs.snowflake.com/en/user-guide/warehouses-overview"
+      ]
+    },
+    {
+      "id": "sf-micro-partitions",
+      "name": "Micro-partitions, pruning and clustering keys",
+      "tag": "core",
+      "domain": 1,
+      "exam_task": "1.5",
+      "stage": 1,
+      "summary": "All table data is automatically divided into micro-partitions of 50 MB to 500 MB uncompressed, stored by column, with metadata that enables pruning; clustering keys can be set on specific tables.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions"
+      ]
+    },
+    {
+      "id": "sf-table-types",
+      "name": "Table types: permanent, temporary, transient, Iceberg, external and dynamic",
+      "tag": "core",
+      "domain": 1,
+      "exam_task": "1.5",
+      "stage": 1,
+      "summary": "Temporary tables last for the session and are visible only to it; transient tables persist until dropped but have no Fail-safe; Iceberg tables keep data in external storage you manage; external tables are read-only; dynamic tables refresh a query result to a target lag.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/tables-temp-transient",
+        "https://docs.snowflake.com/en/user-guide/tables-iceberg",
+        "https://docs.snowflake.com/en/user-guide/tables-external-intro",
+        "https://docs.snowflake.com/en/user-guide/dynamic-tables/overview"
+      ]
+    },
+    {
+      "id": "sf-view-types",
+      "name": "View types: standard, materialized and secure",
+      "tag": "core",
+      "domain": 1,
+      "exam_task": "1.5",
+      "stage": 1,
+      "summary": "A standard view runs its query when referenced; a materialized view stores pre-computed results maintained by a background service, at extra cost, and can query only a single table; a secure view hides its definition and skips optimizations that could expose data.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/views-introduction",
+        "https://docs.snowflake.com/en/user-guide/views-materialized",
+        "https://docs.snowflake.com/en/user-guide/views-secure"
+      ]
+    },
+    {
+      "id": "sf-cortex-ai",
+      "name": "Snowflake Cortex: AI SQL functions, Cortex Search and Cortex Analyst",
+      "tag": "core",
+      "domain": 1,
+      "exam_task": "1.6",
+      "stage": 1,
+      "summary": "Cortex AI functions are managed SQL (and Python) functions for tasks such as summarizing, translating and sentiment; Cortex Search is a hybrid vector and keyword search engine for RAG and enterprise search; Cortex Analyst answers natural-language business questions over structured data using a semantic model.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql",
+        "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview",
+        "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst"
+      ]
+    },
+    {
+      "id": "sf-app-dev-features",
+      "name": "Snowpark, Streamlit in Snowflake, Notebooks and Snowflake ML",
+      "tag": "core",
+      "domain": 1,
+      "exam_task": "1.6",
+      "stage": 1,
+      "summary": "Snowpark libraries for Java, Python and Scala push processing into Snowflake; Streamlit in Snowflake builds and shares data apps without moving data; Notebooks (now in Workspaces) give Jupyter-compatible development; Snowflake ML covers end-to-end ML on governed data, with the Model Registry for inference.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/developer-guide/snowpark/index",
+        "https://docs.snowflake.com/en/developer-guide/streamlit/about-streamlit",
+        "https://docs.snowflake.com/en/user-guide/ui-snowsight/notebooks",
+        "https://docs.snowflake.com/en/developer-guide/snowflake-ml/overview"
+      ]
+    },
+    {
+      "id": "sf-access-control-model",
+      "name": "Access control: RBAC, DAC and securable objects",
+      "tag": "core",
+      "domain": 2,
+      "exam_task": "2.1",
+      "stage": 2,
+      "summary": "Privileges are granted to roles, and roles to users (RBAC). Every securable object has one owning role, which can grant access to it (DAC). Objects sit in a hierarchy of containers: account, database, schema, then tables, views and stages.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/security-access-control-overview"
+      ]
+    },
+    {
+      "id": "sf-system-defined-roles",
+      "name": "System-defined and custom roles",
+      "tag": "core",
+      "domain": 2,
+      "exam_task": "2.1",
+      "stage": 2,
+      "summary": "ACCOUNTADMIN encapsulates SYSADMIN and SECURITYADMIN. SECURITYADMIN manages grants globally and inherits USERADMIN, which manages users and roles. SYSADMIN creates warehouses and databases. PUBLIC is granted to everyone. Custom roles should roll up to SYSADMIN.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+        "https://docs.snowflake.com/en/user-guide/security-access-control-considerations"
+      ]
+    },
+    {
+      "id": "sf-database-secondary-roles",
+      "name": "Database roles and secondary roles",
+      "tag": "core",
+      "domain": 2,
+      "exam_task": "2.1",
+      "stage": 2,
+      "summary": "A database role limits privileges to one database and can't be activated in a session directly; grant it to an account role. A session has exactly one primary role and any number of secondary roles, and can use their combined privileges.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/security-access-control-overview"
+      ]
+    },
+    {
+      "id": "sf-network-policies",
+      "name": "Network policies and network rules",
+      "tag": "core",
+      "domain": 2,
+      "exam_task": "2.1",
+      "stage": 2,
+      "summary": "Network policies allow or block requests by origin. They add network rules to allowed and blocked lists, and do nothing until activated on the account, a user or a security integration. User policies override account policies; security integration policies override both.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/network-policies"
+      ]
+    },
+    {
+      "id": "sf-authentication",
+      "name": "Authentication: MFA, SSO, OAuth and key pairs",
+      "tag": "core",
+      "domain": 2,
+      "exam_task": "2.1",
+      "stage": 2,
+      "summary": "MFA adds a second factor for password users. Federated authentication gives SSO through a SAML 2.0 or OIDC identity provider. OAuth uses a security integration to issue access tokens. Key-pair authentication needs at least a 2048-bit RSA key pair and supports key rotation.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/security-mfa",
+        "https://docs.snowflake.com/en/user-guide/admin-security-fed-auth-overview",
+        "https://docs.snowflake.com/en/user-guide/oauth-intro",
+        "https://docs.snowflake.com/en/user-guide/key-pair-auth"
+      ]
+    },
+    {
+      "id": "sf-masking-row-access",
+      "name": "Column- and row-level security",
+      "tag": "core",
+      "domain": 2,
+      "exam_task": "2.2",
+      "stage": 2,
+      "summary": "Dynamic Data Masking (column-level security) uses schema-level masking policies to mask column values at query time based on context such as role. Row access policies decide which rows a query returns. When both exist, the row access policy is evaluated first.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/security-column-ddm-intro",
+        "https://docs.snowflake.com/en/user-guide/security-row-intro"
+      ]
+    },
+    {
+      "id": "sf-object-tagging",
+      "name": "Object tagging",
+      "tag": "core",
+      "domain": 2,
+      "exam_task": "2.2",
+      "stage": 2,
+      "summary": "A tag is a schema-level key with a string value assigned to objects. Tags are inherited down the securable object hierarchy, support governance and cost monitoring, and can carry a masking policy (tag-based masking). An object can have up to 50 tags.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/object-tagging/introduction"
+      ]
+    },
+    {
+      "id": "sf-encryption-keys",
+      "name": "Encryption and key management",
+      "tag": "core",
+      "domain": 2,
+      "exam_task": "2.2",
+      "stage": 2,
+      "summary": "All data is encrypted at rest and in transit. Snowflake uses AES with a four-level hierarchical key model (root, account master, table master, file keys), rotates keys older than 30 days, and offers periodic rekeying on Enterprise and above. Tri-Secret Secure combines a Snowflake key with a customer-managed key into a composite master key.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/security-encryption-end-to-end",
+        "https://docs.snowflake.com/en/user-guide/security-encryption-manage",
+        "https://docs.snowflake.com/en/user-guide/security-encryption-tss"
+      ]
+    },
+    {
+      "id": "sf-replication-failover",
+      "name": "Replication and failover",
+      "tag": "core",
+      "domain": 2,
+      "exam_task": "2.2",
+      "stage": 2,
+      "summary": "A replication group copies a set of objects to target accounts as read-only secondaries. A failover group can also fail over: promoting a secondary gives read-write access. Replication groups are available to all accounts; failover and replication of other account objects need Business Critical or higher.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/account-replication-intro"
+      ]
+    },
+    {
+      "id": "sf-resource-monitors",
+      "name": "Resource monitors",
+      "tag": "core",
+      "domain": 2,
+      "exam_task": "2.3",
+      "stage": 2,
+      "summary": "Resource monitors track warehouse credit usage against a quota and trigger actions at thresholds: notify, suspend after running statements finish, or suspend immediately. They don't cover serverless features or AI services. Only ACCOUNTADMIN can create them; each warehouse can belong to only one.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/resource-monitors"
+      ]
+    },
+    {
+      "id": "sf-credits-account-usage",
+      "name": "Warehouse credit usage and ACCOUNT_USAGE",
+      "tag": "core",
+      "domain": 2,
+      "exam_task": "2.3",
+      "stage": 2,
+      "summary": "Warehouses bill credits per second with a 60-second minimum each time they start, resume or resize up; each size up roughly doubles credits per hour. Cloud services is billed only above 10% of daily warehouse usage. ACCOUNT_USAGE views keep 1 year of history, include dropped objects and have 45-minute to 3-hour latency; Information Schema has no latency but shorter retention.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/cost-understanding-compute",
+        "https://docs.snowflake.com/en/sql-reference/account-usage"
+      ]
+    },
+    {
+      "id": "sf-file-formats",
+      "name": "File formats for loading and unloading",
+      "tag": "core",
+      "domain": 3,
+      "exam_task": "3.1",
+      "stage": 3,
+      "summary": "A file format describes staged files: CSV, JSON, Avro, ORC, Parquet or XML. CSV, JSON and Parquet work for loading and unloading; Avro and ORC are load-only. Aim for data files of roughly 100-250 MB compressed so loads run in parallel.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/sql-reference/sql/create-file-format",
+        "https://docs.snowflake.com/en/user-guide/data-load-considerations-prepare"
+      ]
+    },
+    {
+      "id": "sf-stages",
+      "name": "Internal and external stages",
+      "tag": "core",
+      "domain": 3,
+      "exam_task": "3.1",
+      "stage": 3,
+      "summary": "External stages point at cloud storage you manage; internal stages live in Snowflake. Every user has a user stage (@~) and every table a table stage (@%table); named stages are schema objects controlled by privileges. Internal stages encrypt with SNOWFLAKE_FULL (client- and server-side) or SNOWFLAKE_SSE (server-side only).",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/data-load-overview",
+        "https://docs.snowflake.com/en/user-guide/data-load-local-file-system-create-stage",
+        "https://docs.snowflake.com/en/sql-reference/sql/create-stage"
+      ]
+    },
+    {
+      "id": "sf-directory-tables",
+      "name": "Directory tables",
+      "tag": "core",
+      "domain": 3,
+      "exam_task": "3.1",
+      "stage": 3,
+      "summary": "A directory table is an implicit object on an internal or external stage that stores file-level metadata. You query it to list files, join it to tables, and build unstructured data pipelines; refresh it to register changes. Automatic refresh overhead is billed as Snowpipe.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/data-load-dirtables"
+      ]
+    },
+    {
+      "id": "sf-copy-into-loading",
+      "name": "Bulk loading with COPY INTO <table>",
+      "tag": "core",
+      "domain": 3,
+      "exam_task": "3.1",
+      "stage": 3,
+      "summary": "COPY INTO <table> bulk loads staged files using a warehouse. Load metadata makes COPY skip files already loaded; FORCE reloads them and may duplicate data. Files can be chosen by FILES (fastest, up to 1,000) or PATTERN. PURGE removes successfully loaded files.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+        "https://docs.snowflake.com/en/user-guide/data-load-considerations-load",
+        "https://docs.snowflake.com/en/user-guide/data-load-overview"
+      ]
+    },
+    {
+      "id": "sf-copy-error-handling",
+      "name": "COPY error handling: ON_ERROR and VALIDATION_MODE",
+      "tag": "core",
+      "domain": 3,
+      "exam_task": "3.1",
+      "stage": 3,
+      "summary": "ON_ERROR decides what COPY does with bad rows: CONTINUE, SKIP_FILE (also by count or percent), or ABORT_STATEMENT. The default is ABORT_STATEMENT for bulk loading and SKIP_FILE for Snowpipe. VALIDATION_MODE tests files and returns errors without loading.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table"
+      ]
+    },
+    {
+      "id": "sf-unloading",
+      "name": "Unloading with COPY INTO <location>",
+      "tag": "core",
+      "domain": 3,
+      "exam_task": "3.1",
+      "stage": 3,
+      "summary": "COPY INTO <location> writes table or query results to an internal stage, external stage or external location; GET downloads from a Snowflake stage. SINGLE chooses one file or many, MAX_FILE_SIZE defaults to 16 MB, and PARTITION BY splits output into paths.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/data-unload-overview",
+        "https://docs.snowflake.com/en/sql-reference/sql/copy-into-location"
+      ]
+    },
+    {
+      "id": "sf-snowpipe",
+      "name": "Snowpipe",
+      "tag": "core",
+      "domain": 3,
+      "exam_task": "3.2",
+      "stage": 3,
+      "summary": "A pipe holds a COPY INTO statement that Snowpipe runs for each new file on Snowflake-managed serverless compute. Files load as they arrive via cloud event notifications (AUTO_INGEST) or REST API calls, usually within minutes, billed per GB loaded. Pipe load metadata stops files from loading twice.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro"
+      ]
+    },
+    {
+      "id": "sf-snowpipe-streaming",
+      "name": "Snowpipe Streaming",
+      "tag": "core",
+      "domain": 3,
+      "exam_task": "3.2",
+      "stage": 3,
+      "summary": "Snowpipe Streaming writes rows from applications, devices and services straight into tables with low latency, with no staged files. Rows flow through channels: Elastic Channels (at-least-once, no ordering) or Named Channels (ordered, exactly-once per channel with offset tokens). The Kafka connector is built on it.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/snowpipe-streaming/data-load-snowpipe-streaming-overview",
+        "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro"
+      ]
+    },
+    {
+      "id": "sf-streams",
+      "name": "Streams (change data capture)",
+      "tag": "core",
+      "domain": 3,
+      "exam_task": "3.2",
+      "stage": 3,
+      "summary": "A stream records an offset on a source object and returns the row-level changes made since. Standard streams track inserts, updates and deletes; append-only streams track inserts. The offset only advances when the stream is consumed in a DML transaction. A stream goes stale if its offset falls outside the source's retention period.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/streams-intro"
+      ]
+    },
+    {
+      "id": "sf-tasks",
+      "name": "Tasks and task graphs",
+      "tag": "core",
+      "domain": 3,
+      "exam_task": "3.2",
+      "stage": 3,
+      "summary": "Tasks run SQL on a schedule or when triggered, for example when a stream has data (SYSTEM$STREAM_HAS_DATA). They use serverless compute or a user-managed warehouse, start suspended until ALTER TASK ... RESUME, and can be chained into task graphs.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/tasks-intro"
+      ]
+    },
+    {
+      "id": "sf-drivers-connectors",
+      "name": "Drivers and connectors",
+      "tag": "core",
+      "domain": 3,
+      "exam_task": "3.3",
+      "stage": 3,
+      "summary": "Drivers let applications connect from their own languages: JDBC, ODBC, Go, .NET, Node.js, PHP PDO, and the Snowflake Connector for Python. The Kafka connector loads Kafka topics into tables; the Spark connector lets Spark read from and write to Snowflake.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/developer-guide/drivers",
+        "https://docs.snowflake.com/en/user-guide/connectors"
+      ]
+    },
+    {
+      "id": "sf-integrations",
+      "name": "Storage, API and Git integrations",
+      "tag": "core",
+      "domain": 3,
+      "exam_task": "3.3",
+      "stage": 3,
+      "summary": "A storage integration stores an IAM entity for external cloud storage so users don't supply credentials, and one integration can serve many stages. An API integration stores details of an HTTPS API, such as for external functions or Git. A Git repository clone (via an API integration) syncs a remote repo read-only into Snowflake.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/sql-reference/sql/create-storage-integration",
+        "https://docs.snowflake.com/en/sql-reference/sql/create-api-integration",
+        "https://docs.snowflake.com/en/developer-guide/git/git-overview"
+      ]
+    },
+    {
+      "id": "sf-query-profile",
+      "name": "Query Profile and query insights",
+      "tag": "core",
+      "domain": 4,
+      "exam_task": "4.1",
+      "stage": 4,
+      "summary": "Query Profile shows a query's execution plan as operator nodes. Watch for bytes spilled to local then remote storage (memory pressure), inefficient pruning (partitions scanned close to partitions total) and exploding joins (missing or loose join conditions). Query insights flag issues such as non-selective filters.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity",
+        "https://docs.snowflake.com/en/user-guide/query-insights"
+      ]
+    },
+    {
+      "id": "sf-query-history-attribution",
+      "name": "Query history and cost attribution",
+      "tag": "core",
+      "domain": 4,
+      "exam_task": "4.1",
+      "stage": 4,
+      "summary": "Snowsight's Query History covers the last 14 days; ACCOUNT_USAGE.QUERY_HISTORY covers 365 days. Attribute cost with object tags on warehouses or users, and with query tags when one application runs queries for several departments. QUERY_ATTRIBUTION_HISTORY (ACCOUNT_USAGE only) gives per-query cost.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity",
+        "https://docs.snowflake.com/en/user-guide/performance-query-exploring",
+        "https://docs.snowflake.com/en/user-guide/cost-attributing"
+      ]
+    },
+    {
+      "id": "sf-workload-management",
+      "name": "Warehouse workload management: queues and spilling",
+      "tag": "core",
+      "domain": 4,
+      "exam_task": "4.1",
+      "stage": 4,
+      "summary": "Queries queue when a warehouse's resources are exhausted. Fix queues by spreading queries across more warehouses, converting to a multi-cluster warehouse (Enterprise) or raising its maximum clusters. Fix memory spilling with a larger warehouse or smaller batches.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-queue",
+        "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-memory",
+        "https://docs.snowflake.com/en/user-guide/performance-query-warehouse"
+      ]
+    },
+    {
+      "id": "sf-query-acceleration",
+      "name": "Query Acceleration Service (QAS)",
+      "tag": "core",
+      "domain": 4,
+      "exam_task": "4.2",
+      "stage": 4,
+      "summary": "QAS offloads parts of query processing to shared serverless compute, cutting the impact of outlier queries with large scans and selective filters. Enable it with ENABLE_QUERY_ACCELERATION; the max scale factor (default 8, 0 = no limit) caps its use. QUERY_ACCELERATION_ELIGIBLE and SYSTEM$ESTIMATE_QUERY_ACCELERATION find candidates.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/query-acceleration-service"
+      ]
+    },
+    {
+      "id": "sf-search-optimization",
+      "name": "Search optimization service",
+      "tag": "core",
+      "domain": 4,
+      "exam_task": "4.2",
+      "stage": 4,
+      "summary": "Search optimization builds and maintains a search access path that tracks which values may be in each micro-partition, so selective point lookups, substring and regex searches, and some semi-structured queries skip micro-partitions. Enable it with ALTER TABLE ... ADD SEARCH OPTIMIZATION; queries speed up only once the path is built.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/search-optimization-service"
+      ]
+    },
+    {
+      "id": "sf-result-cache",
+      "name": "Query result cache",
+      "tag": "core",
+      "domain": 4,
+      "exam_task": "4.3",
+      "stage": 4,
+      "summary": "If a query repeats and the data hasn't changed, Snowflake returns the persisted result instead of rerunning it. Results expire after 24 hours, and each reuse resets the 24 hours, up to 31 days. The role must have the needed privileges, and USE_CACHED_RESULT can turn reuse off.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/querying-persisted-results"
+      ]
+    },
+    {
+      "id": "sf-warehouse-metadata-cache",
+      "name": "Warehouse cache and metadata",
+      "tag": "core",
+      "domain": 4,
+      "exam_task": "4.3",
+      "stage": 4,
+      "summary": "A running warehouse caches table data for later queries on the same warehouse; suspending it can drop the cache. Snowflake suggests auto-suspend around 5 minutes for ad hoc work and at least 10 minutes for BI query warehouses. Micro-partition metadata lets some operations, such as deleting all rows, run as metadata-only.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-cache",
+        "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions"
+      ]
+    },
+    {
+      "id": "sf-semi-structured",
+      "name": "Semi-structured data: VARIANT and path notation",
+      "tag": "core",
+      "domain": 4,
+      "exam_task": "4.4",
+      "stage": 4,
+      "summary": "Semi-structured data has nested structures and no fixed schema. VARIANT holds any type, including OBJECT and ARRAY. Traverse it with colon plus dot or bracket notation; column names are case-insensitive but element names are case-sensitive. Values come back as VARIANT, so cast with :: to drop the quotes.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/semistructured-intro",
+        "https://docs.snowflake.com/en/user-guide/querying-semistructured"
+      ]
+    },
+    {
+      "id": "sf-flatten",
+      "name": "FLATTEN and lateral views",
+      "tag": "core",
+      "domain": 4,
+      "exam_task": "4.4",
+      "stage": 4,
+      "summary": "FLATTEN is a table function that explodes VARIANT, OBJECT or ARRAY values into rows as a lateral view, turning semi-structured data relational. PATH picks the element to expand, OUTER => TRUE keeps rows that can't be expanded, and RECURSIVE => TRUE expands all sub-elements.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/sql-reference/functions/flatten"
+      ]
+    },
+    {
+      "id": "sf-unstructured-files",
+      "name": "Unstructured data and file URLs",
+      "tag": "core",
+      "domain": 4,
+      "exam_task": "4.4",
+      "stage": 4,
+      "summary": "Unstructured files (text, images, video, audio) live on internal or external stages. Share access with scoped URLs (only the generating user, expire with the 24-hour result cache, access logged), file URLs (permanent, need authorization) or pre-signed URLs (open to anyone with the link until the token expires).",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/unstructured-intro"
+      ]
+    },
+    {
+      "id": "sf-window-aggregate",
+      "name": "Aggregate and window functions",
+      "tag": "core",
+      "domain": 4,
+      "exam_task": "4.4",
+      "stage": 4,
+      "summary": "An aggregate function takes a group of rows and returns one row. A window function, defined by OVER, computes over a partition and returns one row per input row, enabling running totals and moving averages. SUM, COUNT and AVG exist in both forms.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/sql-reference/functions-aggregation",
+        "https://docs.snowflake.com/en/user-guide/functions-window-using"
+      ]
+    },
+    {
+      "id": "sf-time-travel",
+      "name": "Time Travel",
+      "tag": "core",
+      "domain": 5,
+      "exam_task": "5.1",
+      "stage": 5,
+      "summary": "Time Travel lets you query past data, clone objects as of a point in the past, and UNDROP dropped objects within the retention period. The standard retention is 1 day; Enterprise and higher allow up to 90 days for permanent objects. Transient and temporary objects allow 0 or 1 day. Use AT or BEFORE with TIMESTAMP, OFFSET or STATEMENT.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/data-time-travel"
+      ]
+    },
+    {
+      "id": "sf-fail-safe",
+      "name": "Fail-safe",
+      "tag": "core",
+      "domain": 5,
+      "exam_task": "5.1",
+      "stage": 5,
+      "summary": "Fail-safe is a non-configurable 7-day period after Time Travel during which Snowflake, not users, may recover historical data after extreme failures. It's best-effort, can take hours to days, and needs a Support case. Transient and temporary tables have no Fail-safe.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/data-failsafe",
+        "https://docs.snowflake.com/en/user-guide/tables-storage-considerations"
+      ]
+    },
+    {
+      "id": "sf-cloning",
+      "name": "Zero-copy cloning",
+      "tag": "core",
+      "domain": 5,
+      "exam_task": "5.1",
+      "stage": 5,
+      "summary": "A clone is a snapshot of a table, schema or database that initially shares the source's micro-partitions, so it uses no extra storage until either side changes. Clones change independently. Cloning a database or schema keeps grants on child objects but not on the container; most CLONE commands don't copy the source's own grants unless COPY GRANTS is used.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/object-clone",
+        "https://docs.snowflake.com/en/user-guide/tables-storage-considerations"
+      ]
+    },
+    {
+      "id": "sf-secure-data-sharing",
+      "name": "Secure Data Sharing",
+      "tag": "core",
+      "domain": 5,
+      "exam_task": "5.2",
+      "stage": 5,
+      "summary": "A provider creates a share, grants access to objects in a database, and adds consumer accounts; the consumer creates a read-only database from it. No data is copied, so consumers pay nothing for storage, only for the warehouse compute they use to query. Direct shares work only within the same region.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/data-sharing-intro"
+      ]
+    },
+    {
+      "id": "sf-reader-accounts",
+      "name": "Reader accounts",
+      "tag": "core",
+      "domain": 5,
+      "exam_task": "5.2",
+      "stage": 5,
+      "summary": "A reader account lets a provider share with a consumer who isn't a Snowflake customer. The provider creates, owns and manages it, and pays all its credit charges. It can only consume data from that provider and can't load or change data. A provider can create 75 by default.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/data-sharing-reader-create",
+        "https://docs.snowflake.com/en/user-guide/data-sharing-intro"
+      ]
+    },
+    {
+      "id": "sf-data-clean-rooms",
+      "name": "Snowflake Data Clean Rooms",
+      "tag": "core",
+      "domain": 5,
+      "exam_task": "5.2",
+      "stage": 5,
+      "summary": "A clean room is a collaboration defined by a YAML spec. The owner creates it and assigns roles; data providers offer live views of their data with controlled columns and policies; analysis runners run permitted templates on permitted data. Providers need Enterprise Edition; owners and analysis runners can use Standard.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/user-guide/cleanrooms/overview"
+      ]
+    },
+    {
+      "id": "sf-listings-marketplace",
+      "name": "Listings and the Snowflake Marketplace",
+      "tag": "core",
+      "domain": 5,
+      "exam_task": "5.3",
+      "stage": 5,
+      "summary": "A listing is an enhanced form of Secure Data Sharing for data or a Native App. It adds metadata, usage monitoring, public offering on the Snowflake Marketplace and optional charging. Listings can be private (specific accounts, any region) or public on the Marketplace, free or paid.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/collaboration/collaboration-listings-about",
+        "https://docs.snowflake.com/en/collaboration/collaboration-marketplace-about"
+      ]
+    },
+    {
+      "id": "sf-native-apps",
+      "name": "Snowflake Native App Framework",
+      "tag": "core",
+      "domain": 5,
+      "exam_task": "5.3",
+      "stage": 5,
+      "summary": "The Native App Framework lets providers build data applications that share data and business logic (Streamlit, stored procedures, functions) with other accounts. Providers build an application package, which needs a manifest file and a setup script, and distribute it through private or Marketplace listings.",
+      "source_urls": [
+        "https://docs.snowflake.com/en/developer-guide/native-apps/native-apps-about"
+      ]
+    }
+  ]
+}
