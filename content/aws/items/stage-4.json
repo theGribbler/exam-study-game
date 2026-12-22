@@ -1018,7 +1018,7 @@
       "domain": 3,
       "pool": "session",
       "response": "multiple",
-      "stem": "Each review submission contains a JPEG photo and a short English text. A Step Functions Parallel state runs one Lambda task for the photo and one for the text. Which TWO API calls should these tasks make? (Select TWO.)",
+      "stem": "Product reviews must be screened for offensive or unsafe content before they're published. Each submission contains a JPEG photo and a short English text. A Step Functions Parallel state runs one Lambda task for the photo and one for the text. Which TWO API calls should these tasks make? (Select TWO.)",
       "options": [
         {
           "id": "a",
@@ -1050,7 +1050,7 @@
           "text": "Amazon Comprehend ContainsPiiEntities on the text",
           "correct": false,
           "ref": "Amazon Comprehend ContainsPiiEntities",
-          "explanation": "ContainsPiiEntities reports which PII entity types appear in the text. It says nothing about toxic language.",
+          "explanation": "ContainsPiiEntities reports which PII entity types appear in the text. That's a privacy check; it says nothing about offensive or unsafe language.",
           "source_url": "https://docs.aws.amazon.com/comprehend/latest/dg/trust-safety.html",
           "evidence": "You can use the Amazon Comprehend console or APIs to detect personally identifiable information (PII) in English or Spanish text documents."
         },
@@ -1072,7 +1072,7 @@
           "evidence": "Detects unsafe content in a specified JPEG or PNG format image."
         }
       ],
-      "verified_on": "2026-12-14"
+      "verified_on": "2026-12-22"
     },
     {
       "id": "s4-custom-moderation-workflows-pressure-03",
@@ -2256,9 +2256,9 @@
       "options": [
         {
           "id": "a",
-          "text": "Set the account's Bedrock data retention mode to none in eu-west-1",
+          "text": "Set the account's Bedrock data retention mode to none in eu-west-1, and leave every project's mode at inherit",
           "correct": true,
-          "explanation": "The none mode is zero data retention: no request or response data is written to durable storage by AWS. The setting is per Region, and Bedrock blocks requests to a model that requires retention instead of retaining data."
+          "explanation": "The none mode is zero data retention: AWS doesn't write inputs or outputs to durable storage. The setting applies only in the Region where you set it, and a project with its own mode overrides the account, so projects must stay at inherit. Bedrock blocks requests to a model that requires retention instead of retaining data."
         },
         {
           "id": "b",
@@ -2287,10 +2287,14 @@
       "extra_sources": [
         {
           "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html",
-          "evidence": "The setting is per-Region: it governs every request in the Region where you set it and does not propagate to other Regions."
+          "evidence": "The setting applies only in the Region where you set it."
+        },
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html",
+          "evidence": "it takes precedence over your account mode for requests that you send through the project."
         }
       ],
-      "verified_on": "2026-12-01"
+      "verified_on": "2026-12-22"
     },
     {
       "id": "s4-bedrock-native-data-privacy-pressure-04",
