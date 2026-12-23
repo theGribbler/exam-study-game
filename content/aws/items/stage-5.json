@@ -3184,11 +3184,11 @@
           "evidence": "Execution logging – API Gateway logs the actions taken to process API requests, including errors and execution traces."
         },
         {
-          "text": "Send the logs to a log group the team creates and names.",
-          "answer": "left",
-          "explanation": "For access logs you create or choose the log group; execution logs go to a group API Gateway manages.",
-          "source_url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-logging.html",
-          "evidence": "You create your own log group, choose a log format, and specify which $context variables to include."
+          "text": "API Gateway creates and names a CloudWatch log group for these logs automatically when they are turned on.",
+          "answer": "right",
+          "explanation": "Standard execution logging writes to a log group API Gateway creates, named API-Gateway-Execution-Logs_{rest-api-id}/{stage_name}. Access logging never creates one: you create your own log group and give it to the stage.",
+          "source_url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-execution-logging.html",
+          "evidence": "When you enable execution logging on a stage, API Gateway automatically creates and manages a CloudWatch Logs log group."
         },
         {
           "text": "Turned on by setting the stage's loggingLevel to ERROR or INFO.",
@@ -3206,7 +3206,7 @@
           "evidence": "Execution logging records the actions that API Gateway takes to process an API request."
         }
       ],
-      "verified_on": "2026-12-14"
+      "verified_on": "2026-12-23"
     },
     {
       "id": "s5-user-interaction-tracking-pressure-01",
