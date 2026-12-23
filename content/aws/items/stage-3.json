@@ -2553,13 +2553,13 @@
       "domain": 1,
       "pool": "session",
       "response": "multiple",
-      "stem": "A Lambda function syncs Ridgeline's DynamoDB catalog changes to the vector store. It needs each item's previous and new attribute values to decide whether to update or remove a document, and batches that keep failing must be kept for investigation rather than lost. Which TWO configurations should you use? (Select TWO.)",
+      "stem": "A Lambda function syncs Ridgeline's DynamoDB catalog changes to the vector store. For every changed item it needs the attribute values from before and after the change, to decide whether to update or delete that item's entry in the vector store, and batches that keep failing must be kept for investigation rather than lost. Which TWO configurations should you use? (Select TWO.)",
       "options": [
         {
           "id": "a",
           "text": "Enable the stream with the NEW_AND_OLD_IMAGES view type",
           "correct": true,
-          "explanation": "NEW_AND_OLD_IMAGES writes both the new and the old images of the item to the stream.",
+          "explanation": "NEW_AND_OLD_IMAGES writes both the new and the old images of the item to the stream. In DynamoDB Streams an \"image\" is a snapshot of the item's attributes, not a picture.",
           "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html",
           "evidence": "NEW_AND_OLD_IMAGES — Both the new and the old images of the item."
         },
@@ -2607,7 +2607,7 @@
           "evidence": "When Lambda discards a batch of records that's too old or has exhausted all retries, Lambda sends details about the batch to the queue or topic."
         }
       ],
-      "verified_on": "2026-12-14"
+      "verified_on": "2026-12-23"
     },
     {
       "id": "s3-dynamodb-vector-metadata-pressure-03",

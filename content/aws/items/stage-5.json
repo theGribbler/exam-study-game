@@ -1302,7 +1302,7 @@
           "evidence": "To calculate the percentage of progress for a running job, divide processedRecordCount by totalRecordCount."
         }
       ],
-      "verified_on": "2026-12-17"
+      "verified_on": "2026-12-23"
     },
     {
       "id": "s5-bedrock-batch-inference-pressure-01",
