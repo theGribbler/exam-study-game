@@ -7,7 +7,7 @@
       "level": 1,
       "domain": 1,
       "stem": "A query arrives from a BI tool. Something must authenticate the user, parse and optimize the query, and look up table metadata before any compute runs it against stored data. Which layer fills the gap?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts",
+      "source_url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts#cloud-services",
       "evidence": "The cloud services layer is a collection of services that coordinate activities across Snowflake.",
       "verified_on": "2026-12-16",
       "nodes": [
@@ -54,7 +54,7 @@
       "level": 2,
       "domain": 1,
       "stem": "A heavy data science job runs on its own warehouse during business hours. Analysts on a separate warehouse report that their dashboards are unaffected. Which statement explains why?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts",
+      "source_url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts#compute",
       "evidence": "Each virtual warehouse is an independent compute cluster that doesn’t share compute resources with other virtual warehouses.",
       "verified_on": "2026-12-16",
       "options": [
@@ -97,7 +97,7 @@
       "level": 1,
       "domain": 1,
       "stem": "Sort each responsibility to the layer that handles it.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts",
+      "source_url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts#cloud-services",
       "evidence": "Services managed in this layer include the following:",
       "verified_on": "2026-12-16",
       "duel": {
@@ -109,28 +109,28 @@
           "text": "Parsing and optimizing a query before it runs",
           "answer": "left",
           "explanation": "Query parsing and optimization is listed as a service managed in the cloud services layer.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts",
+          "source_url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts#cloud-services",
           "evidence": "Query parsing and optimization"
         },
         {
           "text": "Executing SQL statements and Snowpark code",
           "answer": "right",
           "explanation": "Virtual warehouses process SQL statements and run Snowpark code in languages such as Java, Python and Scala.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts",
+          "source_url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts#compute",
           "evidence": "Virtual warehouses process SQL statements and, using Snowpark, run code in languages, such as Java, Python, and Scala."
         },
         {
           "text": "Authenticating users and enforcing access control",
           "answer": "left",
           "explanation": "Security, authentication and access control are managed in the cloud services layer.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts",
+          "source_url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts#cloud-services",
           "evidence": "Security, authentication, and access control"
         },
         {
           "text": "Supplying the cluster of compute resources a query runs on",
           "answer": "right",
           "explanation": "A virtual warehouse is a cluster of compute resources.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts",
+          "source_url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts#compute",
           "evidence": "A virtual warehouse is a cluster of compute resources in Snowflake."
         }
       ]
@@ -142,7 +142,7 @@
       "level": 1,
       "domain": 1,
       "stem": "A team loads CSV files into a standard Snowflake table. Who decides the file size, compression and structure of the data as Snowflake stores it?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts",
+      "source_url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts#snowflake-tables",
       "evidence": "Snowflake manages all aspects of how this data is stored — including the organization, file size, structure, compression, metadata, and statistics.",
       "verified_on": "2026-12-16",
       "pool": "session",
@@ -184,7 +184,7 @@
       "level": 2,
       "domain": 1,
       "stem": "Which statement best describes how Snowflake's architecture differs from a traditional shared-nothing warehouse where storage and compute are bundled together?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts",
+      "source_url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts#data-engineering",
       "evidence": "Snowflake separates storage and compute, which simplifies some traditional challenges of data engineering, such as infrastructure management and performance tuning.",
       "verified_on": "2026-12-16",
       "pool": "session",
@@ -226,7 +226,7 @@
       "level": 2,
       "domain": 1,
       "stem": "An administrator asks where Snowflake keeps track of table metadata and the Information Schema that SQL commands read. Which layer manages this?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts",
+      "source_url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts#cloud-services",
       "evidence": "Metadata management, including the SNOWFLAKE database and the Snowflake Information Schema",
       "verified_on": "2026-12-16",
       "pool": "mock",
@@ -268,7 +268,7 @@
       "level": 1,
       "domain": 1,
       "stem": "Snowflake's architecture is described as a hybrid of which two traditional database designs?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts",
+      "source_url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts#snowflake-architecture",
       "evidence": "Snowflake architecture¶ Snowflake’s architecture is a hybrid of traditional shared-disk and shared-nothing database architectures.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -310,7 +310,7 @@
       "level": 2,
       "domain": 1,
       "stem": "A healthcare company will store PHI that must comply with HIPAA, and needs customer-managed encryption keys and private connectivity. They pick the lowest edition that meets these needs, then sign a business associate agreement before loading data. Which edition fills the gap?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions",
+      "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions#business-critical-edition",
       "evidence": "Business Critical Edition, formerly known as Enterprise for Sensitive Data (ESD), offers even higher levels of data protection to support the needs of organizations with extremely sensitive data, particularly PHI data that must comply with HIPAA and HITRUST CSF regulations.",
       "verified_on": "2026-12-16",
       "nodes": [
@@ -357,7 +357,7 @@
       "level": 2,
       "domain": 1,
       "stem": "A team on Standard Edition wants to keep dropped and changed data recoverable with Time Travel for 30 days. What must change?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions",
+      "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions#security-governance-and-data-protection",
       "evidence": "Extended Time Travel (up to 90 days).",
       "verified_on": "2026-12-16",
       "options": [
@@ -400,7 +400,7 @@
       "level": 2,
       "domain": 1,
       "stem": "Sort each feature to the lowest edition that includes it.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions",
+      "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions#enterprise-edition",
       "evidence": "Enterprise Edition provides all the features and services of Standard Edition, with additional features that are designed specifically for the needs of large-scale enterprises and organizations.",
       "verified_on": "2026-12-16",
       "duel": {
@@ -412,28 +412,28 @@
           "text": "Multi-cluster warehouses to meet concurrency needs",
           "answer": "left",
           "explanation": "Multi-cluster virtual warehouses are an Enterprise Edition feature.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions",
+          "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions#compute-resource-management",
           "evidence": "Multi-cluster virtual warehouses for scaling compute resources to meet concurrency needs."
         },
         {
           "text": "Customer-managed encryption keys through Tri-Secret Secure",
           "answer": "right",
           "explanation": "Tri-Secret Secure is available from Business Critical upward.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions",
+          "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions#security-governance-and-data-protection",
           "evidence": "Customer-managed encryption keys through Tri-Secret Secure."
         },
         {
           "text": "Masking policies on columns in tables or views",
           "answer": "left",
           "explanation": "Column-level Security is an Enterprise Edition feature.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions",
+          "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions#security-governance-and-data-protection",
           "evidence": "Column-level Security to apply masking policies to columns in tables or views."
         },
         {
           "text": "Private connectivity to the Snowflake service",
           "answer": "right",
           "explanation": "Private connectivity support starts at Business Critical.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions",
+          "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions#security-governance-and-data-protection",
           "evidence": "Support for private connectivity to the Snowflake service."
         }
       ]
@@ -445,7 +445,7 @@
       "level": 1,
       "domain": 1,
       "stem": "A regulator requires that a bank's Snowflake account share no hardware resources with any account outside its own environment. Which edition meets this?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions",
+      "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions#virtual-private-snowflake-vps",
       "evidence": "It includes all the features and services of Business Critical Edition, but in a completely separate Snowflake environment, isolated from all other Snowflake accounts (that is, VPS accounts do not share any type of hardware resources with accounts outside the VPS).",
       "verified_on": "2026-12-16",
       "pool": "session",
@@ -487,7 +487,7 @@
       "level": 2,
       "domain": 1,
       "stem": "A company needs account failover and failback across regions for business continuity. Which TWO editions include this capability? (Select TWO.)",
-      "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions",
+      "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions#business-critical-edition",
       "evidence": "In addition, account failover/failback adds support for business continuity and disaster recovery.",
       "verified_on": "2026-12-16",
       "pool": "session",
@@ -498,7 +498,7 @@
           "text": "Business Critical Edition",
           "correct": true,
           "explanation": "Business Critical adds account failover/failback for business continuity and disaster recovery.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions",
+          "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions#business-critical-edition",
           "evidence": "In addition, account failover/failback adds support for business continuity and disaster recovery."
         },
         {
@@ -506,7 +506,7 @@
           "text": "Virtual Private Snowflake",
           "correct": true,
           "explanation": "VPS includes all the features and services of Business Critical, so it has failover/failback too.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions",
+          "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions#virtual-private-snowflake-vps",
           "evidence": "It includes all the features and services of Business Critical Edition, but in a completely separate Snowflake environment, isolated from all other Snowflake accounts (that is, VPS accounts do not share any type of hardware resources with accounts outside the VPS)."
         },
         {
@@ -515,7 +515,7 @@
           "correct": false,
           "explanation": "Enterprise adds large-enterprise features such as multi-cluster warehouses, but failover/failback is added at Business Critical.",
           "ref": "Enterprise Edition",
-          "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions",
+          "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions#business-critical-edition",
           "evidence": "Business Critical Edition, formerly known as Enterprise for Sensitive Data (ESD), offers even higher levels of data protection to support the needs of organizations with extremely sensitive data, particularly PHI data that must comply with HIPAA and HITRUST CSF regulations."
         },
         {
@@ -524,7 +524,7 @@
           "correct": false,
           "explanation": "Standard is the introductory offering with Snowflake's standard features only.",
           "ref": "Standard Edition",
-          "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions",
+          "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions#standard-edition",
           "evidence": "Standard Edition is our introductory level offering, providing full, unlimited access to all of Snowflake’s standard features."
         },
         {
@@ -533,7 +533,7 @@
           "correct": false,
           "explanation": "Failover/failback is an edition feature, introduced with Business Critical, not something every edition gets from a second account.",
           "ref": "Account replication",
-          "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions",
+          "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions#business-critical-edition",
           "evidence": "It includes all the features and services of Enterprise Edition, with the addition of enhanced security and data protection."
         }
       ]
@@ -545,7 +545,7 @@
       "level": 1,
       "domain": 1,
       "stem": "On Standard Edition, how long can Time Travel keep modified and deleted data available?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions",
+      "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions#security-governance-and-data-protection",
       "evidence": "Standard Time Travel (up to 1 day) for accessing/restoring modified and deleted data.",
       "verified_on": "2026-12-16",
       "pool": "mock",
@@ -587,7 +587,7 @@
       "level": 2,
       "domain": 1,
       "stem": "A payments company must run workloads that comply with PCI DSS. Which is the lowest edition that supports this?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions",
+      "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions#security-governance-and-data-protection",
       "evidence": "Support for PCI DSS.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -629,7 +629,7 @@
       "level": 1,
       "domain": 1,
       "stem": "A release pipeline runs on a build server with no browser. It must run SQL scripts and deploy a Snowpark Python stored procedure and a Streamlit app to Snowflake from the command line. Which tool fills the gap?",
-      "source_url": "https://docs.snowflake.com/en/developer-guide/snowflake-cli",
+      "source_url": "https://docs.snowflake.com/en/developer-guide/snowflake-cli#projects-and-deployments",
       "evidence": "Build or deploy with Snowpark, Notebooks, Streamlit, Snowflake Native Apps, or Snowpark Container Services.",
       "verified_on": "2026-12-21",
       "nodes": [
@@ -932,7 +932,7 @@
       "level": 1,
       "domain": 1,
       "stem": "Complete the containment chain for a table in Snowflake, from the top container down.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#securable-objects",
       "evidence": "Securable objects such as tables, views, functions, and stages are contained in a schema object, which are in turn contained in a database.",
       "verified_on": "2026-12-16",
       "nodes": [
@@ -980,7 +980,7 @@
       "level": 2,
       "domain": 1,
       "stem": "A security team wants only the schema owner, or a role with a specific privilege, to decide grants on objects in a schema, even though developers create and own the tables. What should they use?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#securable-objects",
       "evidence": "However, in a managed access schema, object owners lose the ability to make grant decisions.",
       "verified_on": "2026-12-16",
       "options": [
@@ -1023,7 +1023,7 @@
       "level": 2,
       "domain": 1,
       "stem": "Sort each object to the container it lives directly in.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#securable-objects",
       "evidence": "All databases for your Snowflake account are contained in the account object.",
       "verified_on": "2026-12-16",
       "duel": {
@@ -1035,21 +1035,21 @@
           "text": "A database",
           "answer": "left",
           "explanation": "All databases for an account are contained in the account object.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#securable-objects",
           "evidence": "All databases for your Snowflake account are contained in the account object."
         },
         {
           "text": "A stage",
           "answer": "right",
           "explanation": "Stages are securable objects contained in a schema.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#securable-objects",
           "evidence": "Securable objects such as tables, views, functions, and stages are contained in a schema object, which are in turn contained in a database."
         },
         {
           "text": "A view",
           "answer": "right",
           "explanation": "Views are contained in a schema.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#securable-objects",
           "evidence": "Securable objects such as tables, views, functions, and stages are contained in a schema object, which are in turn contained in a database."
         }
       ]
@@ -1061,7 +1061,7 @@
       "level": 1,
       "domain": 1,
       "stem": "What is the top-most container in Snowflake's object hierarchy?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#securable-objects",
       "evidence": "The top-most container is the customer organization.",
       "verified_on": "2026-12-16",
       "pool": "session",
@@ -1103,7 +1103,7 @@
       "level": 2,
       "domain": 1,
       "stem": "In a managed access schema, which TWO can grant privileges on the tables in the schema? (Select TWO.)",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#securable-objects",
       "evidence": "Only the schema owner (the role with the OWNERSHIP privilege on the schema) or a role with the MANAGE GRANTS privilege can grant privileges on objects in the schema.",
       "verified_on": "2026-12-16",
       "pool": "session",
@@ -1114,7 +1114,7 @@
           "text": "The role that owns the schema",
           "correct": true,
           "explanation": "The schema owner can grant privileges on objects in a managed access schema.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#securable-objects",
           "evidence": "Only the schema owner (the role with the OWNERSHIP privilege on the schema) or a role with the MANAGE GRANTS privilege can grant privileges on objects in the schema."
         },
         {
@@ -1122,7 +1122,7 @@
           "text": "A role with the MANAGE GRANTS privilege",
           "correct": true,
           "explanation": "A role with MANAGE GRANTS can also grant privileges there.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#securable-objects",
           "evidence": "Only the schema owner (the role with the OWNERSHIP privilege on the schema) or a role with the MANAGE GRANTS privilege can grant privileges on objects in the schema."
         },
         {
@@ -1131,7 +1131,7 @@
           "correct": false,
           "explanation": "In a managed access schema, object owners lose the ability to make grant decisions.",
           "ref": "Object ownership",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#securable-objects",
           "evidence": "However, in a managed access schema, object owners lose the ability to make grant decisions."
         },
         {
@@ -1140,7 +1140,7 @@
           "correct": false,
           "explanation": "SELECT lets a role read the table; it doesn't let it grant privileges.",
           "ref": "SELECT privilege",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#securable-objects",
           "evidence": "In a regular schema, the owner role has all privileges on the object by default, including the ability to grant or revoke privileges on the object to other roles."
         },
         {
@@ -1149,7 +1149,7 @@
           "correct": false,
           "explanation": "USAGE on the database lets a role use it; it isn't a grant-management privilege.",
           "ref": "USAGE privilege",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#securable-objects",
           "evidence": "Only the schema owner (the role with the OWNERSHIP privilege on the schema) or a role with the MANAGE GRANTS privilege can grant privileges on objects in the schema."
         }
       ]
@@ -1161,7 +1161,7 @@
       "level": 1,
       "domain": 1,
       "stem": "Where do tables, views, functions and stages live in the Snowflake object hierarchy?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#securable-objects",
       "evidence": "Securable objects such as tables, views, functions, and stages are contained in a schema object, which are in turn contained in a database.",
       "verified_on": "2026-12-16",
       "pool": "mock",
@@ -1203,7 +1203,7 @@
       "level": 1,
       "domain": 1,
       "stem": "Which statement is true of every securable object in Snowflake?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#securable-objects",
       "evidence": "Securable objects¶ Every securable object resides within a logical container in a hierarchy of containers.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -1245,7 +1245,7 @@
       "level": 2,
       "domain": 1,
       "stem": "An account administrator sets a session parameter for the whole account, and a security administrator overrides it for one user. That user wants a different value just for the current session. Which step fills the gap?",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/parameters",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/parameters#session-parameters",
       "evidence": "Users can run the ALTER SESSION command to override session parameters for the current session.",
       "verified_on": "2026-12-16",
       "nodes": [
@@ -1292,7 +1292,7 @@
       "level": 2,
       "domain": 1,
       "stem": "A user wants to change a network policy setting that is an account parameter. How can account parameters be set?",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/parameters",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/parameters#account-parameters",
       "evidence": "You can only set account parameters at the account level, if you are using a role that has been granted the privilege to set the parameter.",
       "verified_on": "2026-12-16",
       "options": [
@@ -1347,21 +1347,21 @@
           "text": "ALTER SESSION run by a user for their current connection",
           "answer": "left",
           "explanation": "ALTER SESSION overrides session parameters for the current session.",
-          "source_url": "https://docs.snowflake.com/en/sql-reference/parameters",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/parameters#session-parameters",
           "evidence": "Users can run the ALTER SESSION command to override session parameters for the current session."
         },
         {
           "text": "ALTER TABLE run by a role with privileges on one table",
           "answer": "right",
           "explanation": "CREATE or ALTER on an object overrides object parameters for that object.",
-          "source_url": "https://docs.snowflake.com/en/sql-reference/parameters",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/parameters#object-parameters",
           "evidence": "Users with the appropriate privileges can run the CREATE <object> or ALTER <object> commands to override object parameters for an individual object."
         },
         {
           "text": "ALTER USER run by a security administrator for one user",
           "answer": "left",
           "explanation": "Administrators can run ALTER USER to override session parameters for individual users.",
-          "source_url": "https://docs.snowflake.com/en/sql-reference/parameters",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/parameters#session-parameters",
           "evidence": "Administrators with the appropriate privileges (typically, a user who has been granted the SECURITYADMIN role) can run the ALTER USER command to override session parameters for individual users."
         }
       ]
@@ -1373,7 +1373,7 @@
       "level": 1,
       "domain": 1,
       "stem": "Which command lets an individual user override default session parameters for themselves across all their sessions?",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/parameters",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/parameters#session-parameters",
       "evidence": "In addition, individual users can run the ALTER USER command to override default session parameters for themselves.",
       "verified_on": "2026-12-16",
       "pool": "session",
@@ -1415,7 +1415,7 @@
       "level": 2,
       "domain": 1,
       "stem": "An administrator sets a session parameter account-wide with ALTER ACCOUNT. A user then runs ALTER SESSION with a different value. Which value applies to the user's current session?",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/parameters",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/parameters#session-parameters",
       "evidence": "Users can run the ALTER SESSION command to override session parameters for the current session.",
       "verified_on": "2026-12-16",
       "pool": "session",
@@ -1457,7 +1457,7 @@
       "level": 2,
       "domain": 1,
       "stem": "How can an object parameter such as a table's data retention be changed for one table only?",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/parameters",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/parameters#object-parameters",
       "evidence": "Users with the appropriate privileges can run the CREATE <object> or ALTER <object> commands to override object parameters for an individual object.",
       "verified_on": "2026-12-16",
       "pool": "mock",
@@ -1499,7 +1499,7 @@
       "level": 2,
       "domain": 1,
       "stem": "An administrator runs SHOW PARAMETERS with no other clauses. What does it display by default?",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/parameters",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/parameters#session-parameters",
       "evidence": "Note By default, only session parameters are displayed in the output of SHOW PARAMETERS.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -1541,7 +1541,7 @@
       "level": 2,
       "domain": 1,
       "stem": "A data scientist trains an ML model inside a Python stored procedure on a single warehouse node, and the job runs out of memory on a standard warehouse. Which warehouse should run the procedure?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-snowpark-optimized",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-snowpark-optimized#when-to-use-a-snowpark-optimized-warehouse",
       "evidence": "Example workloads include Machine Learning (ML) training use cases using a stored procedure on a single virtual warehouse node.",
       "verified_on": "2026-12-16",
       "nodes": [
@@ -1588,7 +1588,7 @@
       "level": 2,
       "domain": 1,
       "stem": "A team creates a standard warehouse without a GENERATION clause in a region where Gen2 is available. What generation does it get?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-gen2",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-gen2#default-value-for-the-generation-for-standard-warehouses",
       "evidence": "If you create a standard warehouse without specifying the GENERATION clause, Snowflake defaults to GENERATION = '2' (Gen2), unless Gen2 isn’t available in your region.",
       "verified_on": "2026-12-16",
       "options": [
@@ -1631,7 +1631,7 @@
       "level": 2,
       "domain": 1,
       "stem": "Sort each workload to the warehouse type that suits it best.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-snowpark-optimized",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-snowpark-optimized#when-to-use-a-snowpark-optimized-warehouse",
       "evidence": "While Snowpark workloads can be run on both standard and Snowpark-optimized warehouses, Snowpark-optimized warehouses are recommended for running Snowpark workloads such as code that has large memory requirements or dependencies on a specific CPU architecture.",
       "verified_on": "2026-12-16",
       "duel": {
@@ -1643,7 +1643,7 @@
           "text": "Snowpark code with large memory requirements",
           "answer": "left",
           "explanation": "Snowpark-optimized warehouses are recommended for code with large memory requirements.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-snowpark-optimized",
+          "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-snowpark-optimized#configuration-options-for-snowpark-optimized-warehouses",
           "evidence": "The default configuration for a Snowpark-optimized warehouse provides 16x memory per node compared to a standard warehouse."
         },
         {
@@ -1657,7 +1657,7 @@
           "text": "ML training inside a stored procedure on one node",
           "answer": "left",
           "explanation": "ML training in a stored procedure on a single node is an example Snowpark-optimized workload.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-snowpark-optimized",
+          "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-snowpark-optimized#when-to-use-a-snowpark-optimized-warehouse",
           "evidence": "Example workloads include Machine Learning (ML) training use cases using a stored procedure on a single virtual warehouse node."
         }
       ]
@@ -1669,7 +1669,7 @@
       "level": 1,
       "domain": 1,
       "stem": "How much memory per node does a Snowpark-optimized warehouse provide by default, compared to a standard warehouse?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-snowpark-optimized",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-snowpark-optimized#configuration-options-for-snowpark-optimized-warehouses",
       "evidence": "The default configuration for a Snowpark-optimized warehouse provides 16x memory per node compared to a standard warehouse.",
       "verified_on": "2026-12-16",
       "pool": "session",
@@ -1711,7 +1711,7 @@
       "level": 2,
       "domain": 1,
       "stem": "A team wants their existing Gen1 standard warehouse to become Gen2 without creating a new warehouse. What should they do?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-gen2",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-gen2#changing-a-warehouse-to-or-from-a-generation-2-warehouse",
       "evidence": "You can alter a standard warehouse and specify a different GENERATION clause or RESOURCE_CONSTRAINT clause to change it from generation 1 to generation 2, or from generation 2 to generation 1.",
       "verified_on": "2026-12-16",
       "pool": "session",
@@ -1795,7 +1795,7 @@
       "level": 2,
       "domain": 1,
       "stem": "A busy Gen1 warehouse is converted to Gen2 without suspending it first. What happens to queries that were already running?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-gen2",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-gen2#changing-a-warehouse-to-or-from-a-generation-2-warehouse",
       "evidence": "Note When you convert a Gen1 warehouse to Gen2 without suspending it first, existing queries that were running on Gen1 continue to run to completion using the Gen1 compute resources.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -1837,7 +1837,7 @@
       "level": 2,
       "domain": 1,
       "stem": "At 9 a.m. hundreds of analysts open dashboards and queries start to queue on one warehouse. Each query is small. The warehouse should add capacity only while the rush lasts. Which configuration fills the gap?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster#maximized-vs-auto-scale",
       "evidence": "As the number of concurrent user sessions and/or queries for the warehouse increases, and queries start to queue due to insufficient resources, Snowflake automatically starts additional clusters, up to the maximum number defined for the warehouse.",
       "verified_on": "2026-12-16",
       "nodes": [
@@ -1884,7 +1884,7 @@
       "level": 2,
       "domain": 1,
       "stem": "A team configures a multi-cluster warehouse and wants Snowflake to minimize queuing even if that means starting clusters sooner and spending more credits. Which scaling policy fits?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster#setting-the-scaling-policy-for-a-multi-cluster-warehouse",
       "evidence": "Prevents/minimizes queuing by favoring starting additional clusters over conserving credits.",
       "verified_on": "2026-12-16",
       "options": [
@@ -1927,7 +1927,7 @@
       "level": 2,
       "domain": 1,
       "stem": "Sort each problem to the fix that matches it.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-overview#warehouse-size",
       "evidence": "Another way that you can scale the capacity of Snowflake warehouses without changing the warehouse size is by using multi-cluster warehouses.",
       "verified_on": "2026-12-16",
       "duel": {
@@ -1939,7 +1939,7 @@
           "text": "One large, complex query runs too slowly",
           "answer": "left",
           "explanation": "Queries scale roughly linearly with warehouse size, especially larger, complex ones.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations",
+          "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations#how-does-query-composition-impact-warehouse-processing",
           "evidence": "For the most part, queries scale linearly with respect to warehouse size, particularly for larger, more complex queries."
         },
         {
@@ -1960,7 +1960,7 @@
           "text": "A transformation needs more compute per cluster",
           "answer": "left",
           "explanation": "Size specifies the amount of compute resources available per cluster.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-overview#warehouse-size",
           "evidence": "Size specifies the amount of compute resources available per cluster in a warehouse."
         }
       ]
@@ -1972,7 +1972,7 @@
       "level": 1,
       "domain": 1,
       "stem": "How do you run a multi-cluster warehouse in maximized mode?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster#maximized-vs-auto-scale",
       "evidence": "This mode is enabled by specifying the same value for both maximum and minimum number of clusters (note that the specified value must be larger than 1).",
       "verified_on": "2026-12-16",
       "pool": "session",
@@ -2014,7 +2014,7 @@
       "level": 2,
       "domain": 1,
       "stem": "A finance team accepts some queuing at peak times but wants multi-cluster credit use kept low. Which TWO settings fit? (Select TWO.)",
-      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster#setting-the-scaling-policy-for-a-multi-cluster-warehouse",
       "evidence": "Conserves credits by favoring keeping running clusters fully-loaded rather than starting additional clusters, which may result in queries being queued and taking longer to complete.",
       "verified_on": "2026-12-16",
       "pool": "session",
@@ -2025,7 +2025,7 @@
           "text": "Auto-scale mode, with different minimum and maximum cluster counts",
           "correct": true,
           "explanation": "Auto-scale starts and stops clusters as needed, so extra clusters run only when load requires them.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster",
+          "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster#maximized-vs-auto-scale",
           "evidence": "This mode is enabled by specifying different values for maximum and minimum number of clusters."
         },
         {
@@ -2033,7 +2033,7 @@
           "text": "The Economy scaling policy",
           "correct": true,
           "explanation": "Economy conserves credits by keeping running clusters fully loaded, accepting that queries may queue.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster",
+          "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster#setting-the-scaling-policy-for-a-multi-cluster-warehouse",
           "evidence": "Conserves credits by favoring keeping running clusters fully-loaded rather than starting additional clusters, which may result in queries being queued and taking longer to complete."
         },
         {
@@ -2042,7 +2042,7 @@
           "correct": false,
           "explanation": "Maximized mode starts every cluster whenever the warehouse runs, the opposite of keeping credits low.",
           "ref": "Maximized mode",
-          "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster",
+          "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster#maximized-vs-auto-scale",
           "evidence": "In this mode, when the warehouse is started, Snowflake starts all the clusters so that maximum resources are available while the warehouse is running."
         },
         {
@@ -2051,7 +2051,7 @@
           "correct": false,
           "explanation": "Standard favors starting clusters over conserving credits.",
           "ref": "Standard scaling policy",
-          "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster",
+          "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster#setting-the-scaling-policy-for-a-multi-cluster-warehouse",
           "evidence": "Prevents/minimizes queuing by favoring starting additional clusters over conserving credits."
         },
         {
@@ -2060,7 +2060,7 @@
           "correct": false,
           "explanation": "Larger clusters cost more per hour and don't address concurrency.",
           "ref": "Warehouse resizing",
-          "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations",
+          "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations#selecting-an-initial-warehouse-size",
           "evidence": "Also, larger is not necessarily faster for smaller, more basic queries."
         }
       ]
@@ -2114,7 +2114,7 @@
       "level": 2,
       "domain": 1,
       "stem": "A running warehouse is resized from Medium to Large while queries are executing. What happens to those running queries?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-overview#impact-on-query-processing",
       "evidence": "The additional resources do not impact any queries that are already running, but once they are fully provisioned they become available for use by any queries that are queued or newly submitted.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -2156,7 +2156,7 @@
       "level": 2,
       "domain": 1,
       "stem": "An ad hoc reporting warehouse sits idle for long stretches between bursts of queries. The team wants to stop paying for idle time while keeping per-second billing working for them. Which setting fills the gap?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations#automating-warehouse-suspension",
       "evidence": "If you enable auto-suspend, we recommend setting it to a low value (for example, 5 or 10 minutes or less) because Snowflake utilizes per-second billing.",
       "verified_on": "2026-12-16",
       "nodes": [
@@ -2203,7 +2203,7 @@
       "level": 2,
       "domain": 1,
       "stem": "A team moves its simple lookup queries to an X-Large warehouse, expecting them to finish much faster. What is likely?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations#selecting-an-initial-warehouse-size",
       "evidence": "Small/simple queries typically do not need an X-Large (or larger) warehouse because they do not necessarily benefit from the additional resources, regardless of the number of queries being processed concurrently.",
       "verified_on": "2026-12-16",
       "options": [
@@ -2246,7 +2246,7 @@
       "level": 2,
       "domain": 1,
       "stem": "Sort each statement to the warehouse setting it is about.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations#automating-warehouse-suspension",
       "evidence": "Auto-suspend is enabled by specifying the time period (minutes, hours, etc.) of inactivity for the warehouse.",
       "verified_on": "2026-12-16",
       "duel": {
@@ -2258,28 +2258,28 @@
           "text": "Its cache of table data is dropped, so the first queries afterward can run slower",
           "answer": "left",
           "explanation": "The warehouse cache is dropped when the warehouse suspends.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations",
+          "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations#how-does-warehouse-caching-impact-queries",
           "evidence": "This cache is dropped when the warehouse is suspended, which might result in slower initial performance for some queries after the warehouse is resumed."
         },
         {
           "text": "It sets how much compute each cluster has",
           "answer": "right",
           "explanation": "Size specifies the compute resources available per cluster.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-overview#warehouse-size",
           "evidence": "Size specifies the amount of compute resources available per cluster in a warehouse."
         },
         {
           "text": "It is defined by a period of inactivity",
           "answer": "left",
           "explanation": "Auto-suspend is enabled by specifying a time period of inactivity.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations",
+          "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations#automating-warehouse-suspension",
           "evidence": "Auto-suspend is enabled by specifying the time period (minutes, hours, etc.) of inactivity for the warehouse."
         },
         {
           "text": "For loading, it should match the number and size of the files",
           "answer": "right",
           "explanation": "For data loading, warehouse size should match the number of files and the data in each.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations",
+          "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations#selecting-an-initial-warehouse-size",
           "evidence": "For data loading, the warehouse size should match the number of files being loaded and the amount of data in each file."
         }
       ]
@@ -2291,7 +2291,7 @@
       "level": 1,
       "domain": 1,
       "stem": "A warehouse is resumed and suspended again after 20 seconds of work. How much compute is it billed for?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations#how-are-credits-charged-for-warehouses",
       "evidence": "The minimum billing charge for provisioning compute resources is 1 minute (i.e. 60 seconds).",
       "verified_on": "2026-12-16",
       "pool": "session",
@@ -2333,7 +2333,7 @@
       "level": 2,
       "domain": 1,
       "stem": "One warehouse runs both tiny lookups and hour-long transformations, and the team can't tell how to size it. What does Snowflake recommend?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations#how-does-query-composition-impact-warehouse-processing",
       "evidence": "To achieve the best results, try to execute relatively homogeneous queries (complexity, data sets, etc.) on the same warehouse;",
       "verified_on": "2026-12-16",
       "pool": "session",
@@ -2375,7 +2375,7 @@
       "level": 2,
       "domain": 1,
       "stem": "A team considers suspending its BI warehouse every few minutes to save credits. Which trade-off should it weigh?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations#how-does-warehouse-caching-impact-queries",
       "evidence": "This cache is dropped when the warehouse is suspended, which might result in slower initial performance for some queries after the warehouse is resumed.",
       "verified_on": "2026-12-16",
       "pool": "mock",
@@ -2417,7 +2417,7 @@
       "level": 1,
       "domain": 1,
       "stem": "How do you disable auto-suspend on a warehouse in SQL?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations#automating-warehouse-suspension",
       "evidence": "To disable auto-suspend, you must explicitly select Never in the web interface, or specify 0 or NULL in SQL.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -2459,7 +2459,7 @@
       "level": 2,
       "domain": 1,
       "stem": "A query filters a billion-row table on order_date. Before reading data, Snowflake uses stored metadata about each micro-partition to skip the ones that can't match. Which step fills the gap?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions#query-pruning",
       "evidence": "The micro-partition metadata maintained by Snowflake enables precise pruning of columns in micro-partitions at query run-time, including columns containing semi-structured data.",
       "verified_on": "2026-12-16",
       "nodes": [
@@ -2506,7 +2506,7 @@
       "level": 2,
       "domain": 1,
       "stem": "A new engineer asks how to partition a table in Snowflake before loading it. What is the right answer?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions#benefits-of-micro-partitioning",
       "evidence": "In contrast to traditional static partitioning, Snowflake micro-partitions are derived automatically; they don’t need to be explicitly defined up-front or maintained by users.",
       "verified_on": "2026-12-16",
       "options": [
@@ -2549,7 +2549,7 @@
       "level": 2,
       "domain": 1,
       "stem": "Sort each statement to what it describes.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions#what-are-micro-partitions",
       "evidence": "All data in Snowflake tables is automatically divided into micro-partitions, which are contiguous units of storage.",
       "verified_on": "2026-12-16",
       "duel": {
@@ -2561,21 +2561,21 @@
           "text": "Created automatically for every Snowflake table",
           "answer": "left",
           "explanation": "Micro-partitioning is automatically performed on all Snowflake tables.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions",
+          "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions#what-are-micro-partitions",
           "evidence": "Micro-partitioning is automatically performed on all Snowflake tables."
         },
         {
           "text": "Enabled by you on specific tables",
           "answer": "right",
           "explanation": "You enable clustering by specifying a clustering key for specific tables.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions",
+          "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions#benefits-of-micro-partitioning",
           "evidence": "You can enable clustering on specific tables by specifying a clustering key for each of those tables."
         },
         {
           "text": "Hold 50 MB to 500 MB of uncompressed data each",
           "answer": "left",
           "explanation": "Each micro-partition contains 50 MB to 500 MB of uncompressed data.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions",
+          "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions#what-are-micro-partitions",
           "evidence": "Each micro-partition contains between 50 MB and 500 MB of uncompressed data (note that the actual size in Snowflake is smaller because data is always stored compressed)."
         }
       ]
@@ -2587,7 +2587,7 @@
       "level": 1,
       "domain": 1,
       "stem": "How much uncompressed data does each micro-partition contain?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions#what-are-micro-partitions",
       "evidence": "Each micro-partition contains between 50 MB and 500 MB of uncompressed data (note that the actual size in Snowflake is smaller because data is always stored compressed).",
       "verified_on": "2026-12-16",
       "pool": "session",
@@ -2629,7 +2629,7 @@
       "level": 2,
       "domain": 1,
       "stem": "Which TWO statements about how micro-partitions store data are true? (Select TWO.)",
-      "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions#benefits-of-micro-partitioning",
       "evidence": "Columns are stored independently within micro-partitions, often referred to as columnar storage.",
       "verified_on": "2026-12-16",
       "pool": "session",
@@ -2640,7 +2640,7 @@
           "text": "Columns are stored independently within each micro-partition",
           "correct": true,
           "explanation": "Micro-partitions store columns independently, known as columnar storage.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions",
+          "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions#benefits-of-micro-partitioning",
           "evidence": "Columns are stored independently within micro-partitions, often referred to as columnar storage."
         },
         {
@@ -2648,7 +2648,7 @@
           "text": "Snowflake chooses the compression algorithm for each column",
           "correct": true,
           "explanation": "Snowflake automatically determines the most efficient compression algorithm per column in each micro-partition.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions",
+          "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions#benefits-of-micro-partitioning",
           "evidence": "Snowflake automatically determines the most efficient compression algorithm for the columns in each micro-partition."
         },
         {
@@ -2657,7 +2657,7 @@
           "correct": false,
           "explanation": "Compression is chosen automatically by Snowflake.",
           "ref": "Column compression",
-          "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions",
+          "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions#benefits-of-micro-partitioning",
           "evidence": "Snowflake automatically determines the most efficient compression algorithm for the columns in each micro-partition."
         },
         {
@@ -2666,7 +2666,7 @@
           "correct": false,
           "explanation": "Rows are grouped into micro-partitions, but organized in a columnar fashion.",
           "ref": "Row storage",
-          "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions",
+          "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions#what-are-micro-partitions",
           "evidence": "Groups of rows in tables are mapped into individual micro-partitions, organized in a columnar fashion."
         },
         {
@@ -2675,7 +2675,7 @@
           "correct": false,
           "explanation": "Micro-partitions are derived and maintained automatically.",
           "ref": "Static partitioning",
-          "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions",
+          "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions#benefits-of-micro-partitioning",
           "evidence": "In contrast to traditional static partitioning, Snowflake micro-partitions are derived automatically; they don’t need to be explicitly defined up-front or maintained by users."
         }
       ]
@@ -2687,7 +2687,7 @@
       "level": 2,
       "domain": 1,
       "stem": "Why can deleting all rows from a large table complete almost instantly in Snowflake?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions#dml",
       "evidence": "For example, some operations, such as deleting all rows from a table, are metadata-only operations.",
       "verified_on": "2026-12-16",
       "pool": "mock",
@@ -2729,7 +2729,7 @@
       "level": 2,
       "domain": 1,
       "stem": "Can two micro-partitions in the same table contain overlapping ranges of values?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions#benefits-of-micro-partitioning",
       "evidence": "Micro-partitions can overlap in their range of values, which, combined with their uniformly small size, helps prevent skew.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -2817,7 +2817,7 @@
       "level": 2,
       "domain": 1,
       "stem": "An ETL process stages intermediate data that must survive across sessions, but the team doesn't want to pay for Fail-safe on it. Which table type fits?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/tables-temp-transient",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tables-temp-transient#transient-tables",
       "evidence": "Transient tables are similar to permanent tables with the key difference that they do not have a Fail-safe period.",
       "verified_on": "2026-12-16",
       "options": [
@@ -2860,7 +2860,7 @@
       "level": 2,
       "domain": 1,
       "stem": "Sort each property to the table type it belongs to.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/tables-temp-transient",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tables-temp-transient#transient-tables",
       "evidence": "As a result, transient tables are specifically designed for transitory data that needs to be maintained beyond each session (in contrast to temporary tables), but does not need the same level of data protection and recovery provided by permanent tables.",
       "verified_on": "2026-12-16",
       "duel": {
@@ -2872,28 +2872,28 @@
           "text": "Not visible to other users or sessions",
           "answer": "left",
           "explanation": "A temporary table exists only in its session and isn't visible to other users or sessions.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/tables-temp-transient",
+          "source_url": "https://docs.snowflake.com/en/user-guide/tables-temp-transient#temporary-tables",
           "evidence": "As such, the table is not visible to other users or sessions."
         },
         {
           "text": "Persists until explicitly dropped",
           "answer": "right",
           "explanation": "Transient tables persist until explicitly dropped.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/tables-temp-transient",
+          "source_url": "https://docs.snowflake.com/en/user-guide/tables-temp-transient#transient-tables",
           "evidence": "Snowflake supports creating transient tables that persist until explicitly dropped and are available to all users with the appropriate privileges."
         },
         {
           "text": "Purged and unrecoverable when the session ends",
           "answer": "left",
           "explanation": "When the session ends, the temporary table's data is purged and isn't recoverable.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/tables-temp-transient",
+          "source_url": "https://docs.snowflake.com/en/user-guide/tables-temp-transient#temporary-tables",
           "evidence": "When the session ends, data in the table is purged and is not recoverable, either for the user who created the table or for Snowflake."
         },
         {
           "text": "Available to all users with the right privileges",
           "answer": "right",
           "explanation": "Transient tables are available to all users with the appropriate privileges.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/tables-temp-transient",
+          "source_url": "https://docs.snowflake.com/en/user-guide/tables-temp-transient#transient-tables",
           "evidence": "Snowflake supports creating transient tables that persist until explicitly dropped and are available to all users with the appropriate privileges."
         }
       ]
@@ -2905,7 +2905,7 @@
       "level": 1,
       "domain": 1,
       "stem": "A company wants Snowflake to work with table data that stays in its own Amazon S3 bucket in an open table format. Which table type fits, and how does Snowflake reach the storage?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/tables-iceberg",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tables-iceberg#data-storage",
       "evidence": "Snowflake connects to customer-managed storage using an external volume.",
       "verified_on": "2026-12-16",
       "pool": "session",
@@ -2989,7 +2989,7 @@
       "level": 2,
       "domain": 1,
       "stem": "After a permanent table is dropped, how long is it kept in Fail-safe?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/tables-temp-transient",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tables-temp-transient#transient-tables-created-as-clones-of-permanent-tables",
       "evidence": "When a permanent table is deleted, it enters Fail-safe for a 7-day period.",
       "verified_on": "2026-12-16",
       "pool": "mock",
@@ -3031,7 +3031,7 @@
       "level": 1,
       "domain": 1,
       "stem": "How long does a temporary table created with CREATE TEMPORARY TABLE exist by default?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/tables-temp-transient",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tables-temp-transient#temporary-tables",
       "evidence": "By default, a temporary table created with CREATE TEMPORARY TABLE exists only in the session in which it was created and persists for the remainder of that session.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -3119,7 +3119,7 @@
       "level": 2,
       "domain": 1,
       "stem": "A team tries to create a materialized view that joins orders to customers. What happens?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/views-materialized",
+      "source_url": "https://docs.snowflake.com/en/user-guide/views-materialized#limitations-on-creating-materialized-views",
       "evidence": "A materialized view can query only a single table.",
       "verified_on": "2026-12-16",
       "options": [
@@ -3162,7 +3162,7 @@
       "level": 2,
       "domain": 1,
       "stem": "Sort each property to the view type it belongs to.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/views-introduction",
+      "source_url": "https://docs.snowflake.com/en/user-guide/views-introduction#non-materialized-views",
       "evidence": "Querying a materialized view can be faster than querying a non-materialized view, because a materialized view’s results are pre-computed.",
       "verified_on": "2026-12-16",
       "duel": {
@@ -3174,14 +3174,14 @@
           "text": "Results are produced by running the query when the view is referenced",
           "answer": "left",
           "explanation": "A non-materialized view's results are created when it's referenced in a query.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/views-introduction",
+          "source_url": "https://docs.snowflake.com/en/user-guide/views-introduction#non-materialized-views",
           "evidence": "A non-materialized view’s results are created by executing the query at the time that the view is referenced in a query."
         },
         {
           "text": "A background service updates it after the base table changes",
           "answer": "right",
           "explanation": "A background service maintains materialized views.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/views-materialized",
+          "source_url": "https://docs.snowflake.com/en/user-guide/views-materialized#advantages-of-materialized-views",
           "evidence": "A background service updates the materialized view after changes are made to the base table."
         },
         {
@@ -3200,7 +3200,7 @@
       "level": 1,
       "domain": 1,
       "stem": "A view shared with a partner must not reveal its SQL definition to the partner's users. Which view type should you use?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/views-secure",
+      "source_url": "https://docs.snowflake.com/en/user-guide/views-secure#why-should-i-use-secure-views",
       "evidence": "With secure views, the view definition and details are visible only to authorized users (that is, users who are granted the role that owns the view).",
       "verified_on": "2026-12-16",
       "pool": "session",
@@ -3242,7 +3242,7 @@
       "level": 2,
       "domain": 1,
       "stem": "Why can a secure view run slower than the same query as a standard view?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/views-secure",
+      "source_url": "https://docs.snowflake.com/en/user-guide/views-secure#why-should-i-use-secure-views",
       "evidence": "Secure views do not utilize these optimizations, ensuring that users have no access to the underlying data.",
       "verified_on": "2026-12-16",
       "pool": "session",
@@ -3326,7 +3326,7 @@
       "level": 1,
       "domain": 1,
       "stem": "When are a standard (non-materialized) view's results produced?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/views-introduction",
+      "source_url": "https://docs.snowflake.com/en/user-guide/views-introduction#non-materialized-views",
       "evidence": "A non-materialized view’s results are created by executing the query at the time that the view is referenced in a query.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -3368,7 +3368,7 @@
       "level": 2,
       "domain": 1,
       "stem": "A support chatbot must answer from thousands of product manuals stored as text in Snowflake. The team wants retrieval without building embeddings, managing infrastructure or refreshing indexes. Which feature fills the retrieval step?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview#overview",
       "evidence": "Cortex Search gets you up and running with a hybrid (vector and keyword) search engine on your text data in minutes, without having to worry about embedding, infrastructure maintenance, search quality parameter tuning, or ongoing index refreshes.",
       "verified_on": "2026-12-16",
       "nodes": [
@@ -3415,7 +3415,7 @@
       "level": 2,
       "domain": 1,
       "stem": "Business users want to ask questions such as \"revenue by region last quarter\" in plain English and get answers from sales tables, without writing SQL. Which feature fits?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst",
+      "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst#overview",
       "evidence": "With Cortex Analyst, business users can ask questions in natural language and receive direct answers without writing SQL.",
       "verified_on": "2026-12-16",
       "options": [
@@ -3458,7 +3458,7 @@
       "level": 2,
       "domain": 1,
       "stem": "Sort each need to the Cortex feature that fits it.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst",
+      "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst#overview",
       "evidence": "Cortex Analyst is a fully managed, LLM-powered Snowflake Cortex feature that helps you create applications capable of reliably answering business questions based on your structured data in Snowflake.",
       "verified_on": "2026-12-16",
       "duel": {
@@ -3470,28 +3470,28 @@
           "text": "A search bar over unstructured support articles",
           "answer": "left",
           "explanation": "Enterprise search, such as a search bar in an application, is a primary Cortex Search use case.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview#when-to-use-cortex-search",
           "evidence": "The two primary use cases for Cortex Search are retrieval augmented generation (RAG) and enterprise search."
         },
         {
           "text": "Accurate text-to-SQL answers over structured tables",
           "answer": "right",
           "explanation": "Cortex Analyst generates highly accurate text-to-SQL responses.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst",
+          "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst#overview",
           "evidence": "Cortex Analyst simplifies this process by providing a fully managed, sophisticated agentic AI system that handles all of these complexities, generating highly accurate text-to-SQL responses."
         },
         {
           "text": "Uses a semantic model to bridge business terms and database schema",
           "answer": "right",
           "explanation": "Cortex Analyst uses a semantic model to bridge business users and databases.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst",
+          "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst#key-features",
           "evidence": "Cortex Analyst overcomes this limitation by using a semantic model to bridge the gap between business users and databases."
         },
         {
           "text": "Retrieval for a RAG chatbot over text",
           "answer": "left",
           "explanation": "RAG is one of the two primary Cortex Search use cases.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview#when-to-use-cortex-search",
           "evidence": "The two primary use cases for Cortex Search are retrieval augmented generation (RAG) and enterprise search."
         }
       ]
@@ -3503,7 +3503,7 @@
       "level": 1,
       "domain": 1,
       "stem": "A team wants to translate a column of customer comments into English inside a SQL query, with no model customization. What should they use?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql",
+      "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql#cortex-ai-functions",
       "evidence": "Translates text between supported languages.",
       "verified_on": "2026-12-16",
       "pool": "session",
@@ -3545,7 +3545,7 @@
       "level": 1,
       "domain": 1,
       "stem": "In what forms are Snowflake Cortex AI functions provided?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql",
+      "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql#available-functions",
       "evidence": "Snowflake Cortex features are provided as SQL functions and are also available in Python.",
       "verified_on": "2026-12-16",
       "pool": "session",
@@ -3587,7 +3587,7 @@
       "level": 2,
       "domain": 1,
       "stem": "What does Cortex Analyst use to map business terms onto tables and columns so it can generate accurate SQL?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst",
+      "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst#key-features",
       "evidence": "Cortex Analyst overcomes this limitation by using a semantic model to bridge the gap between business users and databases.",
       "verified_on": "2026-12-16",
       "pool": "mock",
@@ -3629,7 +3629,7 @@
       "level": 1,
       "domain": 1,
       "stem": "A support team wants to sort incoming tickets into categories they define, using a SQL function. Which Cortex AI function fits?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql",
+      "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql#cortex-ai-functions",
       "evidence": "AI_CLASSIFY: Classifies text or images into user-defined categories.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -3671,7 +3671,7 @@
       "level": 2,
       "domain": 1,
       "stem": "A data team wants an interactive web app for business users that reads Snowflake tables, without moving the data or app code to an external system. Which feature fills the gap?",
-      "source_url": "https://docs.snowflake.com/en/developer-guide/streamlit/about-streamlit",
+      "source_url": "https://docs.snowflake.com/en/developer-guide/streamlit/about-streamlit#deploy-streamlit-apps-in-snowflake",
       "evidence": "Using Streamlit in Snowflake, you can build applications that process and use data in Snowflake without moving data or application code to an external system.",
       "verified_on": "2026-12-16",
       "nodes": [
@@ -3717,7 +3717,7 @@
       "level": 2,
       "domain": 1,
       "stem": "A Python developer writes DataFrame transformations and wants them to run inside Snowflake rather than pulling data to their laptop. What should they use?",
-      "source_url": "https://docs.snowflake.com/en/developer-guide/snowpark/index",
+      "source_url": "https://docs.snowflake.com/en/developer-guide/snowpark/index#benefits-when-compared-with-the-spark-connector",
       "evidence": "Support for pushdown for all operations, including Snowflake UDFs.",
       "verified_on": "2026-12-16",
       "options": [
@@ -3924,7 +3924,7 @@
       "level": 2,
       "domain": 1,
       "stem": "A data science team wants one place to define, manage, store and discover the ML features derived from their data. Which Snowflake ML capability fits?",
-      "source_url": "https://docs.snowflake.com/en/developer-guide/snowflake-ml/overview",
+      "source_url": "https://docs.snowflake.com/en/developer-guide/snowflake-ml/overview#manage-and-serve-features",
       "evidence": "Manage and Serve Features¶ The Snowflake Feature Store is an integrated solution for defining, managing, storing and discovering ML features derived from your data.",
       "verified_on": "2026-12-21",
       "pool": "mock",

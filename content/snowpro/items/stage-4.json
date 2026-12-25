@@ -7,7 +7,7 @@
       "level": 2,
       "domain": 4,
       "stem": "A query that filters on a date is slow. In the TableScan operator, Partitions scanned is nearly equal to Partitions total. What does that point to?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity",
+      "source_url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity#inefficient-pruning",
       "evidence": "The efficiency of pruning can be observed by comparing Partitions scanned and Partitions total statistics in the TableScan operators.",
       "verified_on": "2026-12-21",
       "nodes": [
@@ -53,7 +53,7 @@
       "level": 3,
       "domain": 4,
       "stem": "A join of orders and customers returns far more rows than either table holds. Query Profile flags an exploding join. What's the most likely cause?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity",
+      "source_url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity#common-query-problems-identified-by-query-profile",
       "evidence": "Common query problems identified by Query Profile¶ This section describes some of the problems you can identify and troubleshoot using Query Profile. “Exploding” joins¶ One of the common mistakes SQL users make is joining tables without providing a join condition (resulting in a “Cartesian product”), or providing a condition where records from one table match multiple records from another table.",
       "verified_on": "2026-12-21",
       "options": [
@@ -96,7 +96,7 @@
       "level": 2,
       "domain": 4,
       "stem": "Sort each symptom to the problem it signals.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity",
+      "source_url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity#statistics",
       "evidence": "Spilling — information about disk usage for operations where intermediate results do not fit in memory:",
       "verified_on": "2026-12-21",
       "duel": {
@@ -108,28 +108,28 @@
           "text": "Bytes spilled to local storage is high",
           "answer": "left",
           "explanation": "Bytes spilled to local storage is data spilled to local disk.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity",
+          "source_url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity#statistics",
           "evidence": "Bytes spilled to local storage — volume of data spilled to local disk."
         },
         {
           "text": "Partitions scanned is close to partitions total",
           "answer": "right",
           "explanation": "Pruning is efficient only when scanned is a small fraction of total.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity",
+          "source_url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity#inefficient-pruning",
           "evidence": "If the former is a small fraction of the latter, pruning is efficient."
         },
         {
           "text": "Data overflowed local disk into remote disk",
           "answer": "left",
           "explanation": "When local disk isn't enough, spilled data goes to remote disks.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity",
+          "source_url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity#queries-too-large-to-fit-in-memory",
           "evidence": "If the local disk space is not sufficient, the spilled data is then saved to remote disks."
         },
         {
           "text": "A WHERE clause filters out no rows",
           "answer": "right",
           "explanation": "A filter that removes nothing means the query scans more data than intended.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/query-insights",
+          "source_url": "https://docs.snowflake.com/en/user-guide/query-insights#filter-not-applicable",
           "evidence": "Filter not applicable¶ A WHERE clause doesn’t filter out any rows, which means that the query might scan more data than intended."
         }
       ]
@@ -141,7 +141,7 @@
       "level": 1,
       "domain": 4,
       "stem": "What do the nodes in a Query Profile execution plan represent?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity",
+      "source_url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity#review-query-profile",
       "evidence": "The query execution plan is composed of operator nodes, which represent rowset operators.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -314,7 +314,7 @@
       "level": 2,
       "domain": 4,
       "stem": "An auditor asks which queries a user ran four months ago. Where should the admin look?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-exploring",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-exploring#write-queries-to-explore-execution-times",
       "evidence": "ACCOUNT_USAGE View Description Latency QUERY_HISTORY Used to analyze the Snowflake query history by various dimensions (time range, execution time, session, user, warehouse, etc.) within the last 365 days (1 year).",
       "verified_on": "2026-12-21",
       "options": [
@@ -369,7 +369,7 @@
           "text": "A department owns a whole warehouse",
           "answer": "left",
           "explanation": "Object tags on warehouses attribute their cost to a department.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/cost-attributing",
+          "source_url": "https://docs.snowflake.com/en/user-guide/cost-attributing#types-of-cost-attribution-scenarios",
           "evidence": "An example of this is using object tags to associate warehouses with a department."
         },
         {
@@ -383,7 +383,7 @@
           "text": "Each user belongs to one department and runs their own queries",
           "answer": "left",
           "explanation": "Tag users with their department and break down costs by user.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/cost-attributing",
+          "source_url": "https://docs.snowflake.com/en/user-guide/cost-attributing#types-of-cost-attribution-scenarios",
           "evidence": "In this case, you use object tags to associate each user with a department."
         }
       ]
@@ -437,7 +437,7 @@
       "level": 2,
       "domain": 4,
       "stem": "Where is the QUERY_ATTRIBUTION_HISTORY view available?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/cost-attributing",
+      "source_url": "https://docs.snowflake.com/en/user-guide/cost-attributing#viewing-cost-by-tag-in-sql",
       "evidence": "The QUERY_ATTRIBUTION_HISTORY view is only available in the ACCOUNT_USAGE schema for an account.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -479,7 +479,7 @@
       "level": 2,
       "domain": 4,
       "stem": "A user without access to ACCOUNT_USAGE wants recent execution times for their own queries. What can they use?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-exploring",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-exploring#write-queries-to-explore-execution-times",
       "evidence": "Users without access to the ACCOUNT_USAGE schema (e.g. a user who ran a query or a warehouse administrator) can still return recent execution times and other query metadata using the QUERY_HISTORY table functions of the Information Schema.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -521,7 +521,7 @@
       "level": 2,
       "domain": 4,
       "stem": "Every morning at 9, dozens of dashboards hit one standard warehouse at once and queries queue. Each query is fast once it runs. What fixes the queuing on Enterprise Edition?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-queue",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-queue#options-for-reducing-queues",
       "evidence": "Consider converting a warehouse to a multi-cluster warehouse so the warehouse can elastically provision additional compute resources when demand spikes.",
       "verified_on": "2026-12-21",
       "nodes": [
@@ -567,7 +567,7 @@
       "level": 2,
       "domain": 4,
       "stem": "A single large transformation spills gigabytes to local and remote storage. What should the team try first?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-memory",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-memory#recommendations",
       "evidence": "Using a larger warehouse (effectively increasing the available memory/local storage space for the operation) Processing data in smaller batches.",
       "verified_on": "2026-12-21",
       "options": [
@@ -622,28 +622,28 @@
           "text": "Raise the maximum number of clusters",
           "answer": "left",
           "explanation": "Raising max clusters on a multi-cluster warehouse reduces queues.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-queue",
+          "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-queue#options-for-reducing-queues",
           "evidence": "If you are already using a multi-cluster warehouse, increase the maximum number of clusters."
         },
         {
           "text": "Move to a larger warehouse",
           "answer": "right",
           "explanation": "A larger warehouse increases available memory and local storage.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-memory",
+          "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-memory#recommendations",
           "evidence": "Using a larger warehouse (effectively increasing the available memory/local storage space for the operation) Processing data in smaller batches."
         },
         {
           "text": "Create more warehouses and spread queries across them",
           "answer": "left",
           "explanation": "For a regular warehouse, distribute queries across additional warehouses.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-queue",
+          "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-queue#options-for-reducing-queues",
           "evidence": "For a regular warehouse (i.e. not a multi-cluster warehouse), consider creating additional warehouses, and then distribute the queries among them."
         },
         {
           "text": "Process the data in smaller batches",
           "answer": "right",
           "explanation": "Smaller batches need less memory.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-memory",
+          "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-memory#recommendations",
           "evidence": "Using a larger warehouse (effectively increasing the available memory/local storage space for the operation) Processing data in smaller batches."
         }
       ]
@@ -697,7 +697,7 @@
       "level": 2,
       "domain": 4,
       "stem": "Which edition do multi-cluster warehouses require?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-queue",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-queue#options-for-reducing-queues",
       "evidence": "Multi-cluster warehouses require the Enterprise Edition of Snowflake.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -739,7 +739,7 @@
       "level": 2,
       "domain": 4,
       "stem": "Where in Snowsight can you see whether a warehouse had queued load?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-queue",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-queue#finding-queues",
       "evidence": "In the Warehouse Activity chart, use the color associated with Queued load to identify queues.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -828,7 +828,7 @@
       "level": 2,
       "domain": 4,
       "stem": "Before enabling QAS, an admin wants to know which recent queries on warehouse MYWH would have benefited. What should they query?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service",
+      "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service#identifying-queries-and-warehouses-that-might-benefit-from-query-acceleration",
       "evidence": "Identifying queries and warehouses that might benefit from query acceleration¶ To identify the queries or warehouses that might benefit from the query acceleration service, you can query the QUERY_ACCELERATION_ELIGIBLE view.",
       "verified_on": "2026-12-21",
       "options": [
@@ -883,21 +883,21 @@
           "text": "If no scale factor is set, the default is 8",
           "answer": "left",
           "explanation": "The default scale factor is 8.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service",
+          "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service#adjusting-the-scale-factor",
           "evidence": "If the scale factor is not explicitly set, the default value is 8."
         },
         {
           "text": "A scale factor of 0 blocks all acceleration",
           "answer": "right",
           "explanation": "Setting 0 removes the upper bound instead.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service",
+          "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service#adjusting-the-scale-factor",
           "evidence": "Setting the scale factor to 0 eliminates the upper bound limit and allows queries to lease as many resources as necessary and as available to service the query."
         },
         {
           "text": "It's on by default in Gen2 standard and multi-cluster warehouses",
           "answer": "left",
           "explanation": "QAS is enabled by default there.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service",
+          "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service#enabling-query-acceleration",
           "evidence": "The Query Acceleration Service is also enabled by default in Snowflake Gen2 standard warehouses and multi-cluster warehouses."
         },
         {
@@ -916,7 +916,7 @@
       "level": 1,
       "domain": 4,
       "stem": "How do you enable QAS on a warehouse?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service",
+      "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service#enabling-query-acceleration",
       "evidence": "Enabling query acceleration¶ To enable the query acceleration service, specify the clause ENABLE_QUERY_ACCELERATION = TRUE with the CREATE WAREHOUSE or ALTER WAREHOUSE command.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -1000,7 +1000,7 @@
       "level": 2,
       "domain": 4,
       "stem": "What does the QAS max scale factor control?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service",
+      "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service#examples",
       "evidence": "The maximum scale factor can help limit the consumption rate.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -1088,7 +1088,7 @@
       "level": 3,
       "domain": 4,
       "stem": "Search optimization was just enabled, but lookups aren't faster yet. Why?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/search-optimization-service",
+      "source_url": "https://docs.snowflake.com/en/user-guide/search-optimization-service#how-the-search-optimization-service-works",
       "evidence": "Queries are not accelerated until the search access path has been fully built.",
       "verified_on": "2026-12-21",
       "options": [
@@ -1150,7 +1150,7 @@
           "text": "Scan a huge table with an aggregation",
           "answer": "right",
           "explanation": "QAS helps large scans with an aggregation or selective filter.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service",
+          "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service#eligible-queries",
           "evidence": "Large scans with an aggregation or selective filter."
         },
         {
@@ -1164,7 +1164,7 @@
           "text": "An INSERT that copies many new rows from a large scan",
           "answer": "right",
           "explanation": "QAS helps large scans that insert or copy many rows.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service",
+          "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service#eligible-queries",
           "evidence": "Large scans that insert or copy many new rows (for example, INSERT and COPY commands)."
         }
       ]
@@ -1176,7 +1176,7 @@
       "level": 1,
       "domain": 4,
       "stem": "What structure does search optimization build?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/search-optimization-service",
+      "source_url": "https://docs.snowflake.com/en/user-guide/search-optimization-service#how-the-search-optimization-service-works",
       "evidence": "How the search optimization service works¶ To improve performance of search queries, the search optimization service creates and maintains a persistent data structure called a search access path.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -1218,7 +1218,7 @@
       "level": 2,
       "domain": 4,
       "stem": "New rows are loaded into a search-optimized table. What keeps the search access path current?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/search-optimization-service",
+      "source_url": "https://docs.snowflake.com/en/user-guide/search-optimization-service#how-the-search-optimization-service-works",
       "evidence": "When data in the table is updated (for example, by loading new data sets or through DML operations), the maintenance service automatically updates the search access path to reflect the changes to the data.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -1260,7 +1260,7 @@
       "level": 1,
       "domain": 4,
       "stem": "How do you enable search optimization on a table?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/search-optimization-service",
+      "source_url": "https://docs.snowflake.com/en/user-guide/search-optimization-service#examples",
       "evidence": "Copy code ALTER TABLE test_table ADD SEARCH OPTIMIZATION; The following queries can use the search optimization service:",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -1302,7 +1302,7 @@
       "level": 1,
       "domain": 4,
       "stem": "A dashboard reruns the same query every few minutes, and the underlying tables only change once a day. What returns results without recomputing?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results",
+      "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results#retrieval-optimization",
       "evidence": "Instead of running the query again, Snowflake simply returns the same result that it returned previously.",
       "verified_on": "2026-12-21",
       "nodes": [
@@ -1348,7 +1348,7 @@
       "level": 2,
       "domain": 4,
       "stem": "During a benchmark, a team needs every query to actually execute, not come back from earlier results. What should they change?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results",
+      "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results#retrieval-optimization",
       "evidence": "By default, result reuse is enabled, but can be overridden at the account, user, and session level using the USE_CACHED_RESULT session parameter.",
       "verified_on": "2026-12-21",
       "options": [
@@ -1410,21 +1410,21 @@
           "text": "A result can be reused forever if queried daily",
           "answer": "right",
           "explanation": "Reuse resets the 24 hours, but only up to 31 days from the first run.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results",
+          "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results#retrieval-optimization",
           "evidence": "Note Each time the persisted result for a query is reused, Snowflake resets the 24-hour retention period for the result, up to a maximum of 31 days from the date and time that the query was first executed."
         },
         {
           "text": "The role reusing it must have the required privileges",
           "answer": "left",
           "explanation": "The role accessing cached results needs the privileges.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results",
+          "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results#retrieval-optimization",
           "evidence": "The role accessing the cached results has the required privileges."
         },
         {
           "text": "A SHOW result can be reused by any role",
           "answer": "right",
           "explanation": "For SHOW queries, the role must match the one that generated the result.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results",
+          "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results#retrieval-optimization",
           "evidence": "If the query was a SHOW query, the role executing the query must match the role that generated the cached results."
         }
       ]
@@ -1478,7 +1478,7 @@
       "level": 2,
       "domain": 4,
       "stem": "A result is reused every day. What is the longest it can keep being reused before Snowflake purges it?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results",
+      "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results#retrieval-optimization",
       "evidence": "After 31 days, the result is purged and the next time the query is submitted, a new result is generated and persisted.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -1520,7 +1520,7 @@
       "level": 2,
       "domain": 4,
       "stem": "Which condition must hold for Snowflake to reuse a persisted query result?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results",
+      "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results#retrieval-optimization",
       "evidence": "Retrieval Optimization¶ If a user repeats a query that has already been run, and the data in the table(s) hasn’t changed since the last time that the query was run, then the result of the query is the same.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -1562,7 +1562,7 @@
       "level": 2,
       "domain": 4,
       "stem": "BI users run similar queries all day on one warehouse, but auto-suspend is set to 1 minute and queries keep starting cold. What setting fills the gap?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-cache",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-cache#about-the-cache-and-auto-suspension",
       "evidence": "For query warehouses, for example BI and SELECT use cases, Snowflake recommends setting auto-suspend to at least 10 minutes to maintain the cache for users.",
       "verified_on": "2026-12-21",
       "nodes": [
@@ -1608,7 +1608,7 @@
       "level": 2,
       "domain": 4,
       "stem": "A data science warehouse runs ad hoc, one-off queries. What auto-suspend does Snowflake suggest?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-cache",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-cache#about-the-cache-and-auto-suspension",
       "evidence": "For DevOps, DataOps, and Data Science use cases, Snowflake recommends setting auto-suspension to approximately 5 minutes because the cache is not as important for ad-hoc and unique queries.",
       "verified_on": "2026-12-21",
       "options": [
@@ -1670,14 +1670,14 @@
           "text": "Returns a previous result without running the query",
           "answer": "right",
           "explanation": "The result cache returns the earlier result.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results",
+          "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results#retrieval-optimization",
           "evidence": "Instead of running the query again, Snowflake simply returns the same result that it returned previously."
         },
         {
           "text": "Can be dropped when the warehouse suspends",
           "answer": "left",
           "explanation": "Suspending may drop the cache before the next query.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-cache",
+          "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-cache#about-the-cache-and-auto-suspension",
           "evidence": "If a warehouse is running frequent and similar queries, it might not make sense to suspend the warehouse in between queries because the cache might be dropped before the next query is executed."
         },
         {
@@ -1738,7 +1738,7 @@
       "level": 2,
       "domain": 4,
       "stem": "Why can deleting all rows from a table be very fast in Snowflake?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions#dml",
       "evidence": "For example, some operations, such as deleting all rows from a table, are metadata-only operations.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -1780,7 +1780,7 @@
       "level": 2,
       "domain": 4,
       "stem": "A warehouse runs one query every 30 minutes. Is a 10-minute auto-suspend a good way to keep its cache warm?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-cache",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-cache#cost-considerations",
       "evidence": "For example, if a warehouse executes a query every 30 minutes, it does not make sense to set the auto-suspend setting to 10 minutes.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -1822,7 +1822,7 @@
       "level": 1,
       "domain": 4,
       "stem": "JSON events with fields that change over time must load without defining a schema first. Which column type fills the gap?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/semistructured-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/semistructured-intro#about-hierarchical-data",
       "evidence": "A VARIANT can hold a value of any other data type, including an ARRAY or an OBJECT.",
       "verified_on": "2026-12-21",
       "nodes": [
@@ -1868,7 +1868,7 @@
       "level": 2,
       "domain": 4,
       "stem": "A query on src:Salesperson.Name returns NULL, but src:salesperson.name returns values. Why?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/querying-semistructured",
+      "source_url": "https://docs.snowflake.com/en/user-guide/querying-semistructured#traversing-semi-structured-data",
       "evidence": "Important Regardless of which notation you use, the column name is case-insensitive but element names are case-sensitive.",
       "verified_on": "2026-12-21",
       "options": [
@@ -1911,7 +1911,7 @@
       "level": 2,
       "domain": 4,
       "stem": "Sort each statement to the kind of data it describes.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/semistructured-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/semistructured-intro#about-semi-structured-data",
       "evidence": "Two of the key attributes that distinguish semi-structured data from structured data are nested data structures and the lack of a fixed schema:",
       "verified_on": "2026-12-21",
       "duel": {
@@ -1923,21 +1923,21 @@
           "text": "New attributes can be added at any time",
           "answer": "left",
           "explanation": "Semi-structured data has no prior schema and can evolve.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/semistructured-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/semistructured-intro#about-semi-structured-data",
           "evidence": "Semi-structured data does not require a prior definition of a schema and can constantly evolve (i.e. new attributes can be added at any time)."
         },
         {
           "text": "Needs a fixed schema before loading",
           "answer": "right",
           "explanation": "Structured data requires a fixed schema defined first.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/semistructured-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/semistructured-intro#about-semi-structured-data",
           "evidence": "Structured data requires a fixed schema that is defined before the data can be loaded and queried in a relational database system."
         },
         {
           "text": "Objects can contain arrays that contain more objects",
           "answer": "left",
           "explanation": "Nesting is a key trait of semi-structured data.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/semistructured-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/semistructured-intro#about-hierarchical-data",
           "evidence": "Complex data structures can be built by nesting simpler data types, such as arrays and objects. (Note: a Snowflake OBJECT corresponds to a “dictionary” or a “map”."
         }
       ]
@@ -1949,7 +1949,7 @@
       "level": 1,
       "domain": 4,
       "stem": "Which syntax uses dot notation to read a nested JSON element?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/querying-semistructured",
+      "source_url": "https://docs.snowflake.com/en/user-guide/querying-semistructured#traversing-semi-structured-data",
       "evidence": "For example, in the following list, the first two paths are equivalent, but the third is not: src:salesperson.name SRC:salesperson.name SRC:Salesperson.Name Dot Notation¶ Use dot notation to traverse a path in a JSON object: <column>:<level1_element>.<level2_element>.<level3_element>.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -1991,7 +1991,7 @@
       "level": 2,
       "domain": 4,
       "stem": "A query returns \"Frank Beasley\" with double quotes from a VARIANT. How do you get plain text?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/querying-semistructured",
+      "source_url": "https://docs.snowflake.com/en/user-guide/querying-semistructured#explicitly-casting-values",
       "evidence": "You can eliminate the double quotes by explicitly casting the values.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -2033,7 +2033,7 @@
       "level": 2,
       "domain": 4,
       "stem": "What type do the : . and [] operators return when traversing a VARIANT?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/querying-semistructured",
+      "source_url": "https://docs.snowflake.com/en/user-guide/querying-semistructured#traversing-semi-structured-data",
       "evidence": "Note In the following examples, the query output is enclosed in double quotes because the query output is VARIANT, not VARCHAR. (The VARIANT values are not strings; the VARIANT values contain strings.) Operators : and subsequent . and [] always return VARIANT values containing strings.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -2121,7 +2121,7 @@
       "level": 3,
       "domain": 4,
       "stem": "Some orders have an empty items array, and they vanish from the flattened output. The report must still list them. What fixes it?",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/functions/flatten",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/functions/flatten#arguments",
       "evidence": "Zero-length string (empty path) OUTER => TRUE | FALSE If FALSE, any input rows that can’t be expanded, either because they can’t be accessed in the path or because they have zero fields or entries, are completely omitted from the output.",
       "verified_on": "2026-12-21",
       "options": [
@@ -2164,7 +2164,7 @@
       "level": 2,
       "domain": 4,
       "stem": "Sort each FLATTEN argument to what it does.",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/functions/flatten",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/functions/flatten#syntax",
       "evidence": "Syntax¶ Copy code FLATTEN( INPUT => <expr> [ , PATH => <constant_expr> ] [ , OUTER => TRUE | FALSE ] [ , RECURSIVE => TRUE | FALSE ] [ , MODE => 'OBJECT' | 'ARRAY' | 'BOTH' ] ) Arguments¶ Required:",
       "verified_on": "2026-12-21",
       "duel": {
@@ -2176,28 +2176,28 @@
           "text": "Names the element inside the VARIANT to flatten",
           "answer": "left",
           "explanation": "PATH is the path to the element that needs to be flattened.",
-          "source_url": "https://docs.snowflake.com/en/sql-reference/functions/flatten",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/functions/flatten#arguments",
           "evidence": "PATH => constant_expr The path to the element within a VARIANT data structure that needs to be flattened."
         },
         {
           "text": "When TRUE, expands all sub-elements too",
           "answer": "right",
           "explanation": "RECURSIVE => TRUE expands all sub-elements recursively.",
-          "source_url": "https://docs.snowflake.com/en/sql-reference/functions/flatten",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/functions/flatten#arguments",
           "evidence": "If TRUE, the expansion is performed for all sub-elements recursively."
         },
         {
           "text": "Can be empty to flatten the outermost element",
           "answer": "left",
           "explanation": "An empty path flattens the outermost element.",
-          "source_url": "https://docs.snowflake.com/en/sql-reference/functions/flatten",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/functions/flatten#arguments",
           "evidence": "Can be a zero-length string (that is, an empty path) if the outermost element is to be flattened."
         },
         {
           "text": "When FALSE, expands only the referenced element",
           "answer": "right",
           "explanation": "RECURSIVE => FALSE expands only the element referenced by PATH.",
-          "source_url": "https://docs.snowflake.com/en/sql-reference/functions/flatten",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/functions/flatten#arguments",
           "evidence": "RECURSIVE => TRUE | FALSE If FALSE, only the element referenced by PATH is expanded."
         }
       ]
@@ -2335,7 +2335,7 @@
       "level": 3,
       "domain": 4,
       "stem": "A file admin must give one role temporary, audited access to scanned invoices on a stage, without making them open to anyone with a link. What fills the gap?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro#types-of-urls-available-to-access-files",
       "evidence": "Scoped URL File URL Pre-signed URL Use cases Recommended for file administrators to give scoped access to data files to specific roles in the same account.",
       "verified_on": "2026-12-21",
       "nodes": [
@@ -2381,7 +2381,7 @@
       "level": 2,
       "domain": 4,
       "stem": "A partner app with no Snowflake login must download a product image for the next hour. Which URL fits?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro#types-of-urls-available-to-access-files",
       "evidence": "Pre-signed URLs are open; any user or application can directly access or download the files.",
       "verified_on": "2026-12-21",
       "options": [
@@ -2424,7 +2424,7 @@
       "level": 2,
       "domain": 4,
       "stem": "Sort each property to the URL type.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro#types-of-urls-available-to-access-files",
       "evidence": "Snowflake records information in the query history about who uses a scoped URL to access a file, and when.",
       "verified_on": "2026-12-21",
       "duel": {
@@ -2436,28 +2436,28 @@
           "text": "Only the user who generated it can use it",
           "answer": "left",
           "explanation": "Only the generating user can use a scoped URL.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro#types-of-urls-available-to-access-files",
           "evidence": "Authorization Only the user who generates a scoped URL can use the URL to access the referenced file."
         },
         {
           "text": "Anyone holding it can access the file until the token expires",
           "answer": "right",
           "explanation": "Pre-signed URLs work for anyone who has them.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro#types-of-urls-available-to-access-files",
           "evidence": "Any person who has the pre-signed URL can access the referenced file for the life of the token."
         },
         {
           "text": "Use is recorded in query history",
           "answer": "left",
           "explanation": "Snowflake records who used a scoped URL and when.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro#types-of-urls-available-to-access-files",
           "evidence": "Snowflake records information in the query history about who uses a scoped URL to access a file, and when."
         },
         {
           "text": "Its expiration time is configurable",
           "answer": "right",
           "explanation": "The pre-signed access token's expiration is configurable.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro#types-of-urls-available-to-access-files",
           "evidence": "The expiration time for the access token is configurable."
         }
       ]
@@ -2469,7 +2469,7 @@
       "level": 1,
       "domain": 4,
       "stem": "When does a scoped URL expire?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro#types-of-urls-available-to-access-files",
       "evidence": "The URL expires when the persisted query result period ends (that is, when the results cache expires), which is currently 24 hours.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -2511,7 +2511,7 @@
       "level": 2,
       "domain": 4,
       "stem": "Which URL type is a permanent URL to a file on a stage?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro#types-of-urls-available-to-access-files",
       "evidence": "Permanent URL to a file on a stage.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -2553,7 +2553,7 @@
       "level": 1,
       "domain": 4,
       "stem": "Which stages support unstructured data files?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro#cloud-storage-service-support",
       "evidence": "Cloud Storage service support¶ Both external (external cloud storage) and internal (Snowflake) stages support unstructured data.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -2595,7 +2595,7 @@
       "level": 2,
       "domain": 4,
       "stem": "A report must list every sale with a running total for its region beside it, without collapsing the rows. What fills the gap?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/functions-window-using",
+      "source_url": "https://docs.snowflake.com/en/user-guide/functions-window-using#window-functions-versus-aggregate-functions",
       "evidence": "For a window function, the input is each row within a partition, and the output is one row per input row.",
       "verified_on": "2026-12-21",
       "nodes": [
@@ -2641,7 +2641,7 @@
       "level": 2,
       "domain": 4,
       "stem": "An analyst writes AVG(price) and wants one average per menu category. What should the query include?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/functions-window-using",
+      "source_url": "https://docs.snowflake.com/en/user-guide/functions-window-using#window-functions-versus-aggregate-functions",
       "evidence": "Copy code SELECT menu_category, AVG(menu_cogs_usd) avg_cogs FROM menu_items GROUP BY 1 ORDER BY menu_category; +---------------+------------+ | MENU_CATEGORY | AVG_COGS | |---------------+------------| | Beverage | 0.60000000 | | Dessert | 1.79166667 | | Main | 6.11046512 | | Snack | 3.10000000 | +---------------+------------+ Note that the function returns one grouped result for avg_cogs.",
       "verified_on": "2026-12-21",
       "options": [
@@ -2684,7 +2684,7 @@
       "level": 2,
       "domain": 4,
       "stem": "Sort each statement to the function type.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/functions-window-using",
+      "source_url": "https://docs.snowflake.com/en/user-guide/functions-window-using#window-functions-versus-aggregate-functions",
       "evidence": "Several standard aggregate functions, such as SUM, COUNT, and AVG, have corresponding window functions with the same name.",
       "verified_on": "2026-12-21",
       "duel": {
@@ -2696,14 +2696,14 @@
           "text": "Input is a group of rows; output is one row",
           "answer": "left",
           "explanation": "Aggregates return one row for a group.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/functions-window-using",
+          "source_url": "https://docs.snowflake.com/en/user-guide/functions-window-using#window-functions-versus-aggregate-functions",
           "evidence": "For an aggregate function, the input is a group of rows, and the output is one row."
         },
         {
           "text": "Defined by an OVER clause",
           "answer": "right",
           "explanation": "The OVER clause defines window behavior.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/functions-window-using",
+          "source_url": "https://docs.snowflake.com/en/user-guide/functions-window-using#introduction",
           "evidence": "The syntax that defines this behavior is the OVER clause for the function."
         },
         {
@@ -2717,7 +2717,7 @@
           "text": "Powers a moving average over an explicit frame",
           "answer": "right",
           "explanation": "A moving average is a rolling window calculation.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/functions-window-using",
+          "source_url": "https://docs.snowflake.com/en/user-guide/functions-window-using#window-functions-versus-aggregate-functions",
           "evidence": "This query is a simple example of a “moving average,” a rolling calculation that depends on an explicit window frame."
         }
       ]
@@ -2729,7 +2729,7 @@
       "level": 1,
       "domain": 4,
       "stem": "What does a window function operate on?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/functions-window-using",
+      "source_url": "https://docs.snowflake.com/en/user-guide/functions-window-using#introduction",
       "evidence": "Introduction¶ A window function is an analytic SQL function that operates on a group of related rows known as a partition.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -2813,7 +2813,7 @@
       "level": 2,
       "domain": 4,
       "stem": "How does SUM as a window function differ from SUM as an aggregate?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/functions-window-using",
+      "source_url": "https://docs.snowflake.com/en/user-guide/functions-window-using#window-functions-versus-aggregate-functions",
       "evidence": "For example, the SUM aggregate function returns a single total value for all of the input rows, whereas a window function returns multiple totals: one for each row (the current row) relative to all the other rows in the partition.",
       "verified_on": "2026-12-21",
       "pool": "mock",

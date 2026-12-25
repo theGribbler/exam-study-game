@@ -120,6 +120,12 @@ class VerifyEvidenceTest(unittest.TestCase):
         self.assertEqual(self.fetched, [PAGE_A])
         self.assertIn("Page A - Amazon Bedrock", out)
 
+    def test_links_to_different_sections_of_a_page_share_one_download(self):
+        self.write_stage(1, [duel("s1-a-duel-01", "AWS owned keys.", [{"text": "x", "source_url": f"{PAGE_A}#actions", "evidence": "take any action."}], url=f"{PAGE_A}#keys")])
+        code, out = self.run_tool()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.fetched, [PAGE_A])
+
     def test_stage_and_item_filters_limit_the_run(self):
         self.write_stage(1, [duel("s1-a-duel-01", "not on the page", [])])
         self.write_stage(2, [duel("s2-a-duel-01", "AWS owned keys.", []), duel("s2-b-duel-01", "not on the page", [])])

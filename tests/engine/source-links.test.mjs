@@ -63,8 +63,9 @@ test("every evidence quote in the bank produces a well-formed link", () => {
   assert.ok(pairs.length > 700);
   for (const [url, quote] of pairs) {
     const link = quoteLink(url, quote);
-    assert.ok(link.startsWith(`${url}#:~:text=`), link);
-    const directive = link.slice(`${url}#:~:text=`.length);
+    const prefix = `${url}${url.includes("#") ? "" : "#"}:~:text=`; // SnowPro links name a section
+    assert.ok(link.startsWith(prefix), link);
+    const directive = link.slice(prefix.length);
     assert.doesNotMatch(directive, /[-&\s]/, link);
     assert.ok((directive.match(/,/g) ?? []).length <= 1, link);
   }

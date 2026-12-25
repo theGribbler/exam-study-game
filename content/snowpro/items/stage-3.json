@@ -53,7 +53,7 @@
       "level": 2,
       "domain": 3,
       "stem": "A team must export a table so a partner can read it. The partner accepts Avro, ORC or Parquet. Which format should the team unload to?",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-file-format",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-file-format#optional-parameters",
       "evidence": "PARQUET (for loading or unloading) Binary file in PARQUET format.",
       "verified_on": "2026-12-21",
       "options": [
@@ -96,7 +96,7 @@
       "level": 2,
       "domain": 3,
       "stem": "Sort each file format by what Snowflake can do with it.",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-file-format",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-file-format#optional-parameters",
       "evidence": "TYPE = CSV | JSON | AVRO | ORC | PARQUET | XML [ ... ] Specifies the format of the input files (for data loading) or output files (for data unloading).",
       "verified_on": "2026-12-21",
       "duel": {
@@ -108,28 +108,28 @@
           "text": "Parquet",
           "answer": "left",
           "explanation": "Parquet is supported for loading or unloading.",
-          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-file-format",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-file-format#optional-parameters",
           "evidence": "PARQUET (for loading or unloading) Binary file in PARQUET format."
         },
         {
           "text": "Avro",
           "answer": "right",
           "explanation": "You can't unload data to Avro.",
-          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-file-format",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-file-format#optional-parameters",
           "evidence": "AVRO (for loading only; you can’t unload data to AVRO format) Binary file in AVRO format."
         },
         {
           "text": "JSON",
           "answer": "left",
           "explanation": "JSON is supported for loading or unloading.",
-          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-file-format",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-file-format#optional-parameters",
           "evidence": "JSON (for loading or unloading) Any plain text file containing one or more JSON documents (such as objects or arrays)."
         },
         {
           "text": "ORC",
           "answer": "right",
           "explanation": "You can't unload data to ORC.",
-          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-file-format",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-file-format#optional-parameters",
           "evidence": "ORC (for loading only; you can’t unload data to ORC format) Binary file in ORC format."
         }
       ]
@@ -141,7 +141,7 @@
       "level": 1,
       "domain": 3,
       "stem": "What compressed file size does Snowflake recommend aiming for to get the most parallel load operations?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-considerations-prepare",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-considerations-prepare#general-file-sizing-recommendations",
       "evidence": "To optimize the number of parallel operations for a load, we recommend aiming to produce data files roughly 100-250 MB (or larger) in size compressed.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -183,7 +183,7 @@
       "level": 2,
       "domain": 3,
       "stem": "Why does loading a single very large file use a warehouse less efficiently than loading several medium files?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-considerations-prepare",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-considerations-prepare#general-file-sizing-recommendations",
       "evidence": "General file sizing recommendations¶ The number of load operations that run in parallel can’t exceed the number of data files to be loaded.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -225,7 +225,7 @@
       "level": 1,
       "domain": 3,
       "stem": "Which of these file formats can Snowflake load but NOT unload?",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-file-format",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-file-format#optional-parameters",
       "evidence": "ORC (for loading only; you can’t unload data to ORC format) Binary file in ORC format.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -267,7 +267,7 @@
       "level": 2,
       "domain": 3,
       "stem": "Several teams upload files that load into different tables, and access must be controlled with privileges. Which stage type fills the gap?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-overview#internal-stages",
       "evidence": "Because named stages are database objects, the ability to create, modify, use, or drop them can be controlled using security access control privileges.",
       "verified_on": "2026-12-21",
       "nodes": [
@@ -313,7 +313,7 @@
       "level": 2,
       "domain": 3,
       "stem": "A security team requires Tri-Secret Secure for everything, including files on internal stages. Which encryption type should new internal stages use?",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-stage",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-stage#internal-stage-parameters-internalstageparams",
       "evidence": "Important If you require Tri-Secret Secure for security compliance, use the SNOWFLAKE_FULL encryption type for internal stages.",
       "verified_on": "2026-12-21",
       "options": [
@@ -356,7 +356,7 @@
       "level": 1,
       "domain": 3,
       "stem": "Sort each description to the internal stage type.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-local-file-system-create-stage",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-local-file-system-create-stage#types-of-internal-stages",
       "evidence": "User Table Named By default, each user and table in Snowflake is automatically allocated an internal stage for staging data files to be loaded.",
       "verified_on": "2026-12-21",
       "duel": {
@@ -368,28 +368,28 @@
           "text": "Referenced as @~",
           "answer": "left",
           "explanation": "User stages are referenced using @~.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-local-file-system-create-stage",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-local-file-system-create-stage#user-stages",
           "evidence": "User stages are referenced using @~; e.g. use LIST @~ to list the files in a user stage."
         },
         {
           "text": "Referenced as @%mytable",
           "answer": "right",
           "explanation": "A table named mytable has a stage referenced as @%mytable.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-local-file-system-create-stage",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-local-file-system-create-stage#table-stages",
           "evidence": "For example, a table named mytable has a stage referenced as @%mytable."
         },
         {
           "text": "Files managed by one user, loadable into many tables",
           "answer": "left",
           "explanation": "User stages hold one user's files but can load into multiple tables.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-overview#internal-stages",
           "evidence": "This stage type is designed to store files that are staged and managed by a single user but can be loaded into multiple tables."
         },
         {
           "text": "Files from several users, loaded into only one table",
           "answer": "right",
           "explanation": "Table stages load only into their single table.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-overview#internal-stages",
           "evidence": "This stage type is designed to store files that are staged and managed by one or more users but only loaded into a single table."
         }
       ]
@@ -401,7 +401,7 @@
       "level": 1,
       "domain": 3,
       "stem": "Can you set file format options on a user stage?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-local-file-system-create-stage",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-local-file-system-create-stage#user-stages",
       "evidence": "User stages do not support setting file format options.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -443,7 +443,7 @@
       "level": 2,
       "domain": 3,
       "stem": "A team plans to share pre-signed URLs for files on an internal stage. Which encryption should the stage use?",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-stage",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-stage#internal-stage-parameters-internalstageparams",
       "evidence": "Specify server-side encryption if you plan to query pre-signed URLs for your staged files.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -485,7 +485,7 @@
       "level": 1,
       "domain": 3,
       "stem": "What kind of object is a named external stage?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-overview#external-stages",
       "evidence": "A named external stage is a database object created in a schema.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -527,7 +527,7 @@
       "level": 2,
       "domain": 3,
       "stem": "PDF contracts land on an external stage. Analysts want a queryable list of the files, joined to a table holding each contract's customer. What fills the gap?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables#about-directory-tables",
       "evidence": "You can join a directory table with a Snowflake table that contains additional data and metadata about unstructured files to see unstructured files and their related data in a single view.",
       "verified_on": "2026-12-21",
       "nodes": [
@@ -574,7 +574,7 @@
       "level": 2,
       "domain": 3,
       "stem": "Files were added to a stage, but the directory table doesn't show them yet. What should the team do?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables#about-directory-tables",
       "evidence": "To register changes to files on a stage, you can refresh the directory table metadata.",
       "verified_on": "2026-12-21",
       "options": [
@@ -617,7 +617,7 @@
       "level": 2,
       "domain": 3,
       "stem": "Sort each statement as true or false about directory tables.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables#about-directory-tables",
       "evidence": "About directory tables¶ A directory table is an implicit object layered on a stage (not a separate database object) and is conceptually similar to an external table because it stores file-level metadata about the data files in the stage.",
       "verified_on": "2026-12-21",
       "duel": {
@@ -629,28 +629,28 @@
           "text": "Internal and external stages both support them",
           "answer": "left",
           "explanation": "Both external and internal stages support directory tables.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables#about-directory-tables",
           "evidence": "Both external (external cloud storage) and internal (Snowflake) stages support directory tables."
         },
         {
           "text": "They are separate database objects with their own grants",
           "answer": "right",
           "explanation": "A directory table is an implicit object on a stage with no grantable privileges of its own.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables#about-directory-tables",
           "evidence": "A directory table has no grantable privileges of its own."
         },
         {
           "text": "You can add one to an existing stage with ALTER STAGE",
           "answer": "left",
           "explanation": "Directory tables can be added at CREATE STAGE or later with ALTER STAGE.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables#about-directory-tables",
           "evidence": "You can add a directory table to a stage when you create a stage (using CREATE STAGE) or later (using ALTER STAGE)."
         },
         {
           "text": "Automatic refresh is free",
           "answer": "right",
           "explanation": "The event notification overhead for automatic refresh is billed, appearing as Snowpipe charges.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables#billing-for-directory-tables",
           "evidence": "This overhead charge appears as Snowpipe charges in your billing statement because Snowpipe is used for event notifications for the automatic directory table refreshes."
         }
       ]
@@ -662,7 +662,7 @@
       "level": 1,
       "domain": 3,
       "stem": "What does a directory table store?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables#about-directory-tables",
       "evidence": "About directory tables¶ A directory table is an implicit object layered on a stage (not a separate database object) and is conceptually similar to an external table because it stores file-level metadata about the data files in the stage.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -704,7 +704,7 @@
       "level": 2,
       "domain": 3,
       "stem": "Directory table auto-refresh charges show up under which line on the bill?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables#billing-for-directory-tables",
       "evidence": "This overhead charge appears as Snowpipe charges in your billing statement because Snowpipe is used for event notifications for the automatic directory table refreshes.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -746,7 +746,7 @@
       "level": 2,
       "domain": 3,
       "stem": "Which statement about directory tables is correct?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables#about-directory-tables",
       "evidence": "You can query a directory table to retrieve a list of all the files on a stage.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -788,7 +788,7 @@
       "level": 2,
       "domain": 3,
       "stem": "A nightly job reruns COPY INTO over the same stage folder. Some files were loaded last night and are still there. What prevents them from loading twice?",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table#copy-options-copyoptions",
       "evidence": "Because the COPY command skips files that it has already loaded into the table (see Load metadata), each subsequent statement loads files that the previous statements didn’t load.",
       "verified_on": "2026-12-21",
       "nodes": [
@@ -835,7 +835,7 @@
       "level": 2,
       "domain": 3,
       "stem": "Yesterday's load had a bug in the target table. The team truncated the table and must reload the same unchanged files from the stage. What do they need?",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table#usage-notes",
       "evidence": "To reload the data, you must either specify FORCE = TRUE or modify the file and stage it again, which generates a new checksum.",
       "verified_on": "2026-12-21",
       "options": [
@@ -878,7 +878,7 @@
       "level": 2,
       "domain": 3,
       "stem": "Sort each COPY option to what it does.",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table#copy-options-copyoptions",
       "evidence": "Boolean that specifies to load all files, regardless of whether they were loaded previously and haven’t changed after they were loaded.",
       "verified_on": "2026-12-21",
       "duel": {
@@ -890,28 +890,28 @@
           "text": "Loads files even if they were loaded before",
           "answer": "left",
           "explanation": "FORCE loads all files regardless of previous loads.",
-          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table#copy-options-copyoptions",
           "evidence": "Boolean that specifies to load all files, regardless of whether they were loaded previously and haven’t changed after they were loaded."
         },
         {
           "text": "Removes files from the stage after they load successfully",
           "answer": "right",
           "explanation": "PURGE removes successfully loaded files.",
-          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table#purging-files-after-loading",
           "evidence": "Set PURGE=TRUE for the table to specify that all files successfully loaded into the table are purged after loading:"
         },
         {
           "text": "May duplicate data in the table",
           "answer": "left",
           "explanation": "FORCE reloads files, potentially duplicating data.",
-          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table#copy-options-copyoptions",
           "evidence": "This option reloads files, potentially duplicating data in a table."
         },
         {
           "text": "Fails silently if the cleanup fails",
           "answer": "right",
           "explanation": "If the purge operation fails, no error is returned.",
-          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table#copy-options-copyoptions",
           "evidence": "If the purge operation fails for any reason, no error is returned currently."
         }
       ]
@@ -923,7 +923,7 @@
       "level": 1,
       "domain": 3,
       "stem": "Which way of choosing files in a COPY statement is generally the fastest?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-considerations-load",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-considerations-load#lists-of-files",
       "evidence": "Tip Of the three options for identifying/specifying data files to load from a stage, providing a discrete list of files is generally the fastest; however, the FILES parameter supports a maximum of 1,000 files, meaning a COPY command executed with the FILES parameter can only load up to 1,000 files.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -965,7 +965,7 @@
       "level": 2,
       "domain": 3,
       "stem": "Bulk loading with COPY INTO uses what compute?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro#when-to-use-snowpipe",
       "evidence": "Use bulk loading with COPY INTO and a warehouse.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -1007,7 +1007,7 @@
       "level": 2,
       "domain": 3,
       "stem": "After how many days can a file's load status become uncertain, so that COPY may not know whether it was already loaded?",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table#copy-options-copyoptions",
       "evidence": "The file’s LAST_MODIFIED date (that is, the date when the file was staged) is older than 64 days.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -1049,7 +1049,7 @@
       "level": 2,
       "domain": 3,
       "stem": "Before loading a new vendor's files, an engineer wants a list of every error in them, without loading a single row. What goes in the gap?",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table#optional-parameters",
       "evidence": "VALIDATION_MODE = RETURN_n_ROWS | RETURN_ERRORS | RETURN_ALL_ERRORS String (constant) that instructs the COPY command to validate the data files instead of loading them into the specified table; i.e. the COPY command tests the files for errors but does not load them.",
       "verified_on": "2026-12-21",
       "nodes": [
@@ -1095,7 +1095,7 @@
       "level": 2,
       "domain": 3,
       "stem": "A load of 500 files should skip any file where more than 5% of rows are bad, but load the rest. Which ON_ERROR setting fits?",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table#copy-options-copyoptions",
       "evidence": "SKIP_FILE_num (for example, SKIP_FILE_10) Skip a file when the number of error rows found in the file is equal to or exceeds the specified number. 'SKIP_FILE_num%' (for example, 'SKIP_FILE_10%') Skip a file when the percentage of error rows found in the file exceeds the specified percentage.",
       "verified_on": "2026-12-21",
       "options": [
@@ -1138,7 +1138,7 @@
       "level": 2,
       "domain": 3,
       "stem": "Sort each ON_ERROR value to its behavior.",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table#copy-options-copyoptions",
       "evidence": "ON_ERROR = CONTINUE | SKIP_FILE | SKIP_FILE_num | 'SKIP_FILE_num%' | ABORT_STATEMENT Use:",
       "verified_on": "2026-12-21",
       "duel": {
@@ -1150,21 +1150,21 @@
           "text": "CONTINUE",
           "answer": "left",
           "explanation": "CONTINUE keeps loading the file when errors are found.",
-          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table#copy-options-copyoptions",
           "evidence": "CONTINUE Continue to load the file if errors are found."
         },
         {
           "text": "SKIP_FILE",
           "answer": "right",
           "explanation": "SKIP_FILE skips a file when an error is found.",
-          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table#copy-options-copyoptions",
           "evidence": "SKIP_FILE Skip a file when an error is found."
         },
         {
           "text": "ABORT_STATEMENT",
           "answer": "right",
           "explanation": "ABORT_STATEMENT stops the load if any error is found.",
-          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table#copy-options-copyoptions",
           "evidence": "ABORT_STATEMENT Stop the load operation if any error is found in a data file."
         }
       ]
@@ -1176,7 +1176,7 @@
       "level": 1,
       "domain": 3,
       "stem": "What is the default ON_ERROR behavior for bulk loading with COPY INTO?",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table#copy-options-copyoptions",
       "evidence": "For bulk loading, the default value is ABORT_STATEMENT, so a COPY INTO statement that doesn’t set ON_ERROR records no errors.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -1218,7 +1218,7 @@
       "level": 2,
       "domain": 3,
       "stem": "What is Snowpipe's default ON_ERROR behavior?",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table#usage-notes",
       "evidence": "With ON_ERROR = SKIP_FILE (the default for Snowpipe), one error is recorded for each skipped file.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -1260,7 +1260,7 @@
       "level": 2,
       "domain": 3,
       "stem": "Can VALIDATION_MODE be used with a COPY statement that transforms data during the load?",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table#optional-parameters",
       "evidence": "Expand Show lessSee more VALIDATION_MODE does not support COPY statements that transform data during a load.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -1302,7 +1302,7 @@
       "level": 1,
       "domain": 3,
       "stem": "An analyst wants a CSV export of a table on their laptop. The data is first unloaded to a Snowflake internal stage. What fills the gap?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-unload-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-unload-overview#bulk-unloading-process",
       "evidence": "From a Snowflake stage, use the GET command to download the data file(s).",
       "verified_on": "2026-12-21",
       "nodes": [
@@ -1349,7 +1349,7 @@
       "level": 2,
       "domain": 3,
       "stem": "A team unloads a large sales table to Parquet and wants output split into folders by sale date. What should they use?",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-location",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-location#optional-parameters",
       "evidence": "Optional parameters¶ PARTITION BY expr Specifies an expression used to partition the unloaded table rows into separate files.",
       "verified_on": "2026-12-21",
       "options": [
@@ -1392,7 +1392,7 @@
       "level": 2,
       "domain": 3,
       "stem": "Sort each statement to the command it describes.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-unload-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-unload-overview#bulk-unloading-process",
       "evidence": "Use the COPY INTO <location> command to copy the data from the Snowflake database table into one or more files in a Snowflake or external stage.",
       "verified_on": "2026-12-21",
       "duel": {
@@ -1404,21 +1404,21 @@
           "text": "Writes table data into files in a stage",
           "answer": "left",
           "explanation": "COPY INTO <location> copies table data into files in a Snowflake or external stage.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-unload-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-unload-overview#bulk-unloading-process",
           "evidence": "Use the COPY INTO <location> command to copy the data from the Snowflake database table into one or more files in a Snowflake or external stage."
         },
         {
           "text": "Downloads files from a Snowflake stage",
           "answer": "right",
           "explanation": "GET downloads data files from a Snowflake stage.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-unload-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-unload-overview#bulk-unloading-process",
           "evidence": "From a Snowflake stage, use the GET command to download the data file(s)."
         },
         {
           "text": "Can take a SELECT statement instead of a table",
           "answer": "left",
           "explanation": "Unloading supports a SELECT statement in place of a table.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-unload-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-unload-overview#bulk-unloading-using-queries",
           "evidence": "Bulk unloading using queries¶ Snowflake supports specifying a SELECT statement instead of a table in the COPY INTO <location> command."
         }
       ]
@@ -1430,7 +1430,7 @@
       "level": 1,
       "domain": 3,
       "stem": "What is the default MAX_FILE_SIZE when unloading?",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-location",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-location#optional-parameters",
       "evidence": "The default value for this copy option is 16 MB.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -1472,7 +1472,7 @@
       "level": 2,
       "domain": 3,
       "stem": "Which copy option makes COPY INTO <location> write one file instead of many?",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-location",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-location#copy-options-copyoptions",
       "evidence": "Boolean that specifies whether to generate a single file or multiple files.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -1665,21 +1665,21 @@
           "text": "Uses COPY INTO on a warehouse you choose",
           "answer": "right",
           "explanation": "Bulk loading uses COPY INTO and a warehouse.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro#when-to-use-snowpipe",
           "evidence": "Use bulk loading with COPY INTO and a warehouse."
         },
         {
           "text": "Can reload files with FORCE and check them with VALIDATION_MODE",
           "answer": "right",
           "explanation": "Bulk loading lets you reload with FORCE and validate first.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro#when-to-use-snowpipe",
           "evidence": "Bulk loading also lets you reload files with FORCE and, for standard tables, use VALIDATION_MODE to check files for errors before you load them."
         },
         {
           "text": "Fits files that arrive continuously at unpredictable times",
           "answer": "left",
           "explanation": "Snowpipe suits files that arrive continuously or unpredictably.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro#when-to-use-snowpipe",
           "evidence": "Files arrive continuously or at unpredictable times, and you want them loaded as they arrive rather than in scheduled batches."
         }
       ]
@@ -1733,7 +1733,7 @@
       "level": 2,
       "domain": 3,
       "stem": "A file Snowpipe already processed is staged again under the same name. What happens?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro#what-happens-when-a-file-arrives",
       "evidence": "Snowpipe records the file in the pipe’s load metadata, whether the file loaded or failed, so that Snowpipe ignores the file if it’s staged again.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -1775,7 +1775,7 @@
       "level": 2,
       "domain": 3,
       "stem": "Can Snowpipe filter, join or aggregate rows while loading?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro#when-to-use-snowpipe",
       "evidence": "Neither Snowpipe nor bulk loading can join, aggregate, or filter rows during a load.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -1817,7 +1817,7 @@
       "level": 2,
       "domain": 3,
       "stem": "IoT devices emit rows continuously and dashboards need them with low latency. The team wants no intermediate files or object storage. What fills the gap?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/snowpipe-streaming/data-load-snowpipe-streaming-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/snowpipe-streaming/data-load-snowpipe-streaming-overview#snowpipe-streaming-versus-snowpipe",
       "evidence": "Use Snowpipe Streaming when data arrives as rows from applications, devices, or services and you need low-latency data availability.",
       "verified_on": "2026-12-21",
       "nodes": [
@@ -1952,7 +1952,7 @@
       "level": 1,
       "domain": 3,
       "stem": "The Snowflake Connector for Kafka is built on which ingestion method?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro#when-to-use-snowpipe",
       "evidence": "To ingest Apache Kafka topics, use the Snowflake Connector for Kafka, which is built on Snowpipe Streaming.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -1994,7 +1994,7 @@
       "level": 2,
       "domain": 3,
       "stem": "Snowflake recommends the Snowpipe Streaming SDK over its REST API where possible. Why?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/snowpipe-streaming/data-load-snowpipe-streaming-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/snowpipe-streaming/data-load-snowpipe-streaming-overview#how-to-connect",
       "evidence": "Note Where possible, use the Snowpipe Streaming SDK instead of the REST API to benefit from automatic batching and simpler integration.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -2125,7 +2125,7 @@
       "level": 3,
       "domain": 3,
       "stem": "An engineer queries a stream with SELECT in a worksheet several times. Each time, the same changes appear. Why?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro#table-versioning",
       "evidence": "This behavior is controlled with the AUTOCOMMIT parameter.) Querying a stream alone does not advance its offset, even within an explicit transaction; the stream contents must be consumed in a DML statement.",
       "verified_on": "2026-12-21",
       "options": [
@@ -2168,7 +2168,7 @@
       "level": 2,
       "domain": 3,
       "stem": "Sort each statement to the stream type.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro#types-of-streams",
       "evidence": "A standard (i.e. delta) stream tracks all DML changes to the source object, including inserts, updates, and deletes (including table truncates).",
       "verified_on": "2026-12-21",
       "duel": {
@@ -2180,28 +2180,28 @@
           "text": "Tracks inserts, updates, deletes and truncates",
           "answer": "left",
           "explanation": "A standard stream tracks all DML changes.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro#types-of-streams",
           "evidence": "A standard (i.e. delta) stream tracks all DML changes to the source object, including inserts, updates, and deletes (including table truncates)."
         },
         {
           "text": "Tracks only inserted rows",
           "answer": "right",
           "explanation": "An append-only stream exclusively tracks inserts.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro#types-of-streams",
           "evidence": "An append-only stream exclusively tracks row inserts."
         },
         {
           "text": "Recommended for objects with geospatial data",
           "answer": "right",
           "explanation": "Standard streams can't retrieve geospatial change data, so append-only is recommended.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro#types-of-streams",
           "evidence": "We recommend creating append-only streams on objects that contain geospatial data."
         },
         {
           "text": "Also called a delta stream",
           "answer": "left",
           "explanation": "Standard streams are also called delta streams.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro#types-of-streams",
           "evidence": "A standard (i.e. delta) stream tracks all DML changes to the source object, including inserts, updates, and deletes (including table truncates)."
         }
       ]
@@ -2213,7 +2213,7 @@
       "level": 1,
       "domain": 3,
       "stem": "What does a stream actually store?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro#offset-storage",
       "evidence": "A stream only stores an offset for the source object and returns CDC records by leveraging the versioning history for the source object.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -2255,7 +2255,7 @@
       "level": 2,
       "domain": 3,
       "stem": "When does a stream become stale?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro#data-retention-period-and-staleness",
       "evidence": "Data retention period and staleness¶ A stream becomes stale when its offset falls outside of the data retention period for its source table (or underlying tables for a source view).",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -2297,7 +2297,7 @@
       "level": 2,
       "domain": 3,
       "stem": "What advances a stream's offset?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro#table-versioning",
       "evidence": "A stream advances the offset only when it is used in a DML transaction.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -2339,7 +2339,7 @@
       "level": 2,
       "domain": 3,
       "stem": "A stream captures new orders. A transformation should run only when the stream has data, not on a fixed clock. What goes in the gap?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro#run-a-task-whenever-a-stream-has-new-data",
       "evidence": "Run a task whenever a stream has new data¶ To run tasks whenever a defined stream has new data, use Triggered tasks.",
       "verified_on": "2026-12-21",
       "nodes": [
@@ -2386,7 +2386,7 @@
       "level": 2,
       "domain": 3,
       "stem": "A team created a task with a schedule, but it never runs. What did they most likely miss?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro#define-schedules-or-triggers",
       "evidence": "Run a task on a fixed schedule Run a task whenever a stream has new data When a task is created, it starts as suspended.",
       "verified_on": "2026-12-21",
       "options": [
@@ -2429,7 +2429,7 @@
       "level": 2,
       "domain": 3,
       "stem": "Sort each statement to the task compute model.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro#serverless-tasks",
       "evidence": "Serverless tasks¶ With this model, you set when you want the task to run, and Snowflake predicts and assigns compute resources needed to complete the task in that time.",
       "verified_on": "2026-12-21",
       "duel": {
@@ -2441,28 +2441,28 @@
           "text": "Snowflake predicts and assigns the compute it needs",
           "answer": "left",
           "explanation": "Serverless tasks get compute assigned by Snowflake.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro#serverless-tasks",
           "evidence": "Serverless tasks¶ With this model, you set when you want the task to run, and Snowflake predicts and assigns compute resources needed to complete the task in that time."
         },
         {
           "text": "Created with the WAREHOUSE parameter",
           "answer": "right",
           "explanation": "User-managed tasks name a warehouse.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro#create-a-task-using-the-user-managed-compute-model",
           "evidence": "Create a task using the user-managed compute model¶ Use CREATE TASK, and include the WAREHOUSE parameter."
         },
         {
           "text": "Capped at the equivalent of an XXLARGE warehouse",
           "answer": "left",
           "explanation": "Serverless task compute is limited to XXLARGE equivalent.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro#limitations",
           "evidence": "Limitations¶ The maximum compute size for a serverless task is equivalent to an XXLARGE virtual warehouse."
         },
         {
           "text": "Best for workloads that must not fail, on a dedicated warehouse",
           "answer": "right",
           "explanation": "For must-not-fail workloads, use user-managed tasks with a dedicated warehouse.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro#recommendations-for-choosing-a-compute-model",
           "evidence": "For workloads that must not fail, use user-managed tasks with a dedicated warehouse."
         }
       ]
@@ -2516,7 +2516,7 @@
       "level": 2,
       "domain": 3,
       "stem": "A heavy task needs more compute than an XXLARGE warehouse. What should the team do?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro#recommendations-for-choosing-a-compute-model",
       "evidence": "If a task workload requires a larger warehouse, create a user-managed task with a warehouse of the required size.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -2558,7 +2558,7 @@
       "level": 1,
       "domain": 3,
       "stem": "What state is a task in right after CREATE TASK?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro#define-schedules-or-triggers",
       "evidence": "Run a task on a fixed schedule Run a task whenever a stream has new data When a task is created, it starts as suspended.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -2900,7 +2900,7 @@
       "level": 2,
       "domain": 3,
       "stem": "A team wants stored procedures in Snowflake to use handler code from their GitHub repository. What do they need?",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-api-integration",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-api-integration#for-git-repository",
       "evidence": "API_PROVIDER = git_https_api Specifies that this integration is used with CREATE GIT REPOSITORY to create an integration with a remote Git repository.",
       "verified_on": "2026-12-21",
       "options": [
@@ -2976,7 +2976,7 @@
           "text": "If disabled, external functions relying on it stop working",
           "answer": "right",
           "explanation": "Disabling an API integration breaks external functions that rely on it.",
-          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-api-integration",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-api-integration#for-amazon-api-gateway",
           "evidence": "If the API integration is disabled, any external function that relies on it will not work."
         }
       ]
@@ -2988,7 +2988,7 @@
       "level": 1,
       "domain": 3,
       "stem": "By default, which role can create integrations?",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-storage-integration",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-storage-integration#access-control-requirements",
       "evidence": "Privilege Object Notes CREATE INTEGRATION Account Only the ACCOUNTADMIN role has this privilege by default.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -3030,7 +3030,7 @@
       "level": 2,
       "domain": 3,
       "stem": "Can you commit and push changes through a Git repository clone created with CREATE GIT REPOSITORY?",
-      "source_url": "https://docs.snowflake.com/en/developer-guide/git/git-overview",
+      "source_url": "https://docs.snowflake.com/en/developer-guide/git/git-overview#how-a-git-repository-clone-works",
       "evidence": "The clone is read-only: you can’t create, edit, commit, or push files through it.",
       "verified_on": "2026-12-21",
       "pool": "session",

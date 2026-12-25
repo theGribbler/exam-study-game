@@ -7,7 +7,7 @@
       "level": 1,
       "domain": 5,
       "stem": "Someone dropped the ORDERS table an hour ago. The retention period is 1 day. What brings it back?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-time-travel",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-time-travel#time-travel-sql-extensions",
       "evidence": "TIMESTAMP OFFSET (time difference in seconds from the present time) STATEMENT (query ID for statement) UNDROP <object> command for tables, schemas, databases, accounts, external volumes, and tags.",
       "verified_on": "2026-12-21",
       "nodes": [
@@ -53,7 +53,7 @@
       "level": 2,
       "domain": 5,
       "stem": "A bad UPDATE ran with query ID 01a2-... and corrupted a table. The team wants the table exactly as it was just before that statement. What fits best?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-time-travel",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-time-travel#querying-historical-data",
       "evidence": "The specified point can be time-based (for example, a timestamp or time offset from the present) or it can be the ID for a completed statement (for example, SELECT or INSERT).",
       "verified_on": "2026-12-21",
       "options": [
@@ -96,7 +96,7 @@
       "level": 2,
       "domain": 5,
       "stem": "Sort each retention setting as allowed or not.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-time-travel",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-time-travel#data-retention-period",
       "evidence": "For Snowflake Enterprise Edition (and higher), transient databases, schemas, and tables (and temporary tables) can also be set to 0 (or unset back to the default of 1 day), while permanent databases, schemas, and tables can be set to any value from 0 up to 90 days.",
       "verified_on": "2026-12-21",
       "duel": {
@@ -108,28 +108,28 @@
           "text": "A permanent table on Enterprise with 60 days",
           "answer": "left",
           "explanation": "Permanent objects on Enterprise can be set from 0 up to 90 days.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-time-travel",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-time-travel#data-retention-period",
           "evidence": "For Snowflake Enterprise Edition (and higher), transient databases, schemas, and tables (and temporary tables) can also be set to 0 (or unset back to the default of 1 day), while permanent databases, schemas, and tables can be set to any value from 0 up to 90 days."
         },
         {
           "text": "A transient table with 30 days",
           "answer": "right",
           "explanation": "Transient tables can only be 0 or 1 day.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-time-travel",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-time-travel#data-retention-period",
           "evidence": "For Snowflake Enterprise Edition (and higher), transient databases, schemas, and tables (and temporary tables) can also be set to 0 (or unset back to the default of 1 day), while permanent databases, schemas, and tables can be set to any value from 0 up to 90 days."
         },
         {
           "text": "Any table with 0 days, turning Time Travel off",
           "answer": "left",
           "explanation": "A retention of 0 days deactivates Time Travel for the object.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-time-travel",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-time-travel#data-retention-period",
           "evidence": "Note A retention period of 0 days for an object effectively deactivates Time Travel for the object."
         },
         {
           "text": "A Standard Edition table with 45 days",
           "answer": "right",
           "explanation": "Longer retention up to 90 days needs Enterprise Edition.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-time-travel",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-time-travel#enabling-and-deactivating-time-travel",
           "evidence": "However, you may want to upgrade to Snowflake Enterprise Edition to enable configuring longer data retention periods of up to 90 days for databases, schemas, and tables."
         }
       ]
@@ -141,7 +141,7 @@
       "level": 1,
       "domain": 5,
       "stem": "What is the standard Time Travel retention period, enabled for every account?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-time-travel",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-time-travel#data-retention-period",
       "evidence": "The standard retention period is 1 day (24 hours) and is automatically enabled for all Snowflake accounts:",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -183,7 +183,7 @@
       "level": 2,
       "domain": 5,
       "stem": "What happens to historical data once its Time Travel retention period ends?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-time-travel",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-time-travel#introduction-to-time-travel",
       "evidence": "After the defined period of time has elapsed, the data is moved into Snowflake Fail-safe and these actions can no longer be performed.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -225,7 +225,7 @@
       "level": 2,
       "domain": 5,
       "stem": "Which role can set the account-wide default retention period with DATA_RETENTION_TIME_IN_DAYS?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-time-travel",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-time-travel#data-retention-period",
       "evidence": "The DATA_RETENTION_TIME_IN_DAYS object parameter can be used by users with the ACCOUNTADMIN role to set the default retention period for your account.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -267,7 +267,7 @@
       "level": 2,
       "domain": 5,
       "stem": "A permanent table's data passed its Time Travel retention period three days ago. A disaster wiped the current data. What is the last-resort recovery path?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-failsafe",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-failsafe#what-is-fail-safe",
       "evidence": "To recover data from Fail-safe, open a case with Snowflake Support.",
       "verified_on": "2026-12-21",
       "nodes": [
@@ -313,7 +313,7 @@
       "level": 2,
       "domain": 5,
       "stem": "A large, high-churn staging table is rebuilt daily and racks up Fail-safe storage costs. The data can be recreated anytime. What should the team do?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/tables-storage-considerations",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tables-storage-considerations#transient-tables",
       "evidence": "In keeping with temporary tables, transient tables have no Fail-safe and have a Time Travel retention period of only 0 or 1 day.",
       "verified_on": "2026-12-21",
       "options": [
@@ -356,7 +356,7 @@
       "level": 2,
       "domain": 5,
       "stem": "Sort each statement to the feature it describes.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-failsafe",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-failsafe#what-is-fail-safe",
       "evidence": "What is Fail-safe?¶ Fail-safe provides a (non-configurable) 7-day period during which historical data may be recoverable by Snowflake.",
       "verified_on": "2026-12-21",
       "duel": {
@@ -368,28 +368,28 @@
           "text": "You query past data yourself with AT or BEFORE",
           "answer": "left",
           "explanation": "Time Travel lets you query data that has since changed.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-time-travel",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-time-travel#introduction-to-time-travel",
           "evidence": "Query data in the past that has since been updated or deleted."
         },
         {
           "text": "A non-configurable 7-day period",
           "answer": "right",
           "explanation": "Fail-safe is a non-configurable 7-day period.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-failsafe",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-failsafe#what-is-fail-safe",
           "evidence": "What is Fail-safe?¶ Fail-safe provides a (non-configurable) 7-day period during which historical data may be recoverable by Snowflake."
         },
         {
           "text": "Only Snowflake recovers the data, after extreme failures",
           "answer": "right",
           "explanation": "Fail-safe is for Snowflake's use after extreme operational failures.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-failsafe",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-failsafe#what-is-fail-safe",
           "evidence": "It is for use only by Snowflake to recover data that may have been lost or damaged due to extreme operational failures."
         },
         {
           "text": "Retention can be set from 0 up to 90 days on Enterprise",
           "answer": "left",
           "explanation": "Time Travel retention is configurable.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-time-travel",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-time-travel#data-retention-period",
           "evidence": "For Snowflake Enterprise Edition (and higher), transient databases, schemas, and tables (and temporary tables) can also be set to 0 (or unset back to the default of 1 day), while permanent databases, schemas, and tables can be set to any value from 0 up to 90 days."
         }
       ]
@@ -401,7 +401,7 @@
       "level": 1,
       "domain": 5,
       "stem": "How long is the Fail-safe period?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-failsafe",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-failsafe#what-is-fail-safe",
       "evidence": "What is Fail-safe?¶ Fail-safe provides a (non-configurable) 7-day period during which historical data may be recoverable by Snowflake.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -443,7 +443,7 @@
       "level": 2,
       "domain": 5,
       "stem": "Is Fail-safe a way to access historical data after Time Travel ends?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-failsafe",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-failsafe#what-is-fail-safe",
       "evidence": "Fail-safe is not provided as a means for accessing historical data after the Time Travel retention period has ended.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -485,7 +485,7 @@
       "level": 2,
       "domain": 5,
       "stem": "Which statement about Fail-safe recovery is correct?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-failsafe",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-failsafe#what-is-fail-safe",
       "evidence": "Data recovery through Fail-safe may take from several hours to several days to complete.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -527,7 +527,7 @@
       "level": 2,
       "domain": 5,
       "stem": "QA needs a full copy of the 5 TB production database to test against, today, without doubling storage. What fills the gap?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/tables-storage-considerations",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tables-storage-considerations#cloned-table-schema-and-database-storage",
       "evidence": "Cloned table, schema, and database storage¶ Snowflake’s zero-copy cloning feature provides a convenient way to quickly take a “snapshot” of any table, schema, or database and create a derived copy of that object which initially shares the underlying storage.",
       "verified_on": "2026-12-21",
       "nodes": [
@@ -573,7 +573,7 @@
       "level": 2,
       "domain": 5,
       "stem": "After CREATE DATABASE db1_clone CLONE db1, an analyst can read tables in the clone's schemas but can't use the database itself. Why?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/object-clone",
+      "source_url": "https://docs.snowflake.com/en/user-guide/object-clone#access-control-privileges-for-cloned-objects",
       "evidence": "The role doesn’t have the USAGE privilege on db1_clone itself, because privileges on the source container aren’t inherited.",
       "verified_on": "2026-12-21",
       "options": [
@@ -616,7 +616,7 @@
       "level": 2,
       "domain": 5,
       "stem": "Sort each statement as true or false about clones.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/tables-storage-considerations",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tables-storage-considerations#cloned-table-schema-and-database-storage",
       "evidence": "For example, when a clone is created of a table, the clone utilizes no data storage because it shares all the existing micro-partitions of the original table at the time it was cloned; however, rows can then be added, deleted, or updated in the clone independently from the original table.",
       "verified_on": "2026-12-21",
       "duel": {
@@ -628,28 +628,28 @@
           "text": "A new clone uses no extra data storage",
           "answer": "left",
           "explanation": "It shares all existing micro-partitions of the original.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/tables-storage-considerations",
+          "source_url": "https://docs.snowflake.com/en/user-guide/tables-storage-considerations#cloned-table-schema-and-database-storage",
           "evidence": "For example, when a clone is created of a table, the clone utilizes no data storage because it shares all the existing micro-partitions of the original table at the time it was cloned; however, rows can then be added, deleted, or updated in the clone independently from the original table."
         },
         {
           "text": "Updating the clone also updates the source",
           "answer": "right",
           "explanation": "Changes to the clone are independent and create micro-partitions owned by the clone.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/tables-storage-considerations",
+          "source_url": "https://docs.snowflake.com/en/user-guide/tables-storage-considerations#cloned-table-schema-and-database-storage",
           "evidence": "Each change to the clone results in new micro-partitions that are owned exclusively by the clone and are protected through CDP."
         },
         {
           "text": "You can clone a clone of a clone",
           "answer": "left",
           "explanation": "There's no limit on clones of clones.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/tables-storage-considerations",
+          "source_url": "https://docs.snowflake.com/en/user-guide/tables-storage-considerations#cloned-table-schema-and-database-storage",
           "evidence": "In addition, clones can be cloned, with no limitations on the number or iterations of clones that can be created (e.g. you can create a clone of a clone of a clone, and so on), which results in an n-level hierarchy of cloned objects, each with their own portion of shared and independent data storage."
         },
         {
           "text": "Internal named stages are always cloned with a database",
           "answer": "right",
           "explanation": "They're cloned only with INCLUDE INTERNAL STAGES.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/object-clone",
+          "source_url": "https://docs.snowflake.com/en/user-guide/object-clone#cloning-and-stages",
           "evidence": "Internal named stages are cloned if you use the INCLUDE INTERNAL STAGES clause."
         }
       ]
@@ -661,7 +661,7 @@
       "level": 1,
       "domain": 5,
       "stem": "How much data storage does a newly created table clone use?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/tables-storage-considerations",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tables-storage-considerations#cloned-table-schema-and-database-storage",
       "evidence": "For example, when a clone is created of a table, the clone utilizes no data storage because it shares all the existing micro-partitions of the original table at the time it was cloned; however, rows can then be added, deleted, or updated in the clone independently from the original table.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -703,7 +703,7 @@
       "level": 2,
       "domain": 5,
       "stem": "How can CREATE TABLE ... CLONE keep the source table's grants?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/object-clone",
+      "source_url": "https://docs.snowflake.com/en/user-guide/object-clone#access-control-privileges-for-cloned-objects",
       "evidence": "For example, the CREATE TABLE … CLONE command syntax supports the COPY GRANTS parameter.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -745,7 +745,7 @@
       "level": 2,
       "domain": 5,
       "stem": "When you clone a schema, what happens to privileges granted on its tables?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/object-clone",
+      "source_url": "https://docs.snowflake.com/en/user-guide/object-clone#access-control-privileges-for-cloned-objects",
       "evidence": "Access control privileges for cloned objects¶ If the source object is a database or schema, the clone inherits all granted privileges on the clones of all child objects contained in the source object:",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -787,7 +787,7 @@
       "level": 2,
       "domain": 5,
       "stem": "A provider wants a partner's Snowflake account in the same region to query live sales tables without copying data. What fills the gap?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro#how-does-secure-data-sharing-work",
       "evidence": "With Secure Data Sharing, no actual data is copied or transferred between accounts.",
       "verified_on": "2026-12-21",
       "nodes": [
@@ -834,7 +834,7 @@
       "level": 2,
       "domain": 5,
       "stem": "A consumer imported a shared database and wants to fix a typo in one of the shared rows. What happens?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro#faqs",
       "evidence": "Consumers can’t modify or delete shared objects or change the data in shared tables.",
       "verified_on": "2026-12-21",
       "options": [
@@ -889,28 +889,28 @@
           "text": "Creates the share and grants access to specific objects",
           "answer": "left",
           "explanation": "The provider creates the share and grants access.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro#how-does-secure-data-sharing-work",
           "evidence": "The provider creates a share of a database in their account and grants access to specific objects in the database."
         },
         {
           "text": "Creates a read-only database from the share",
           "answer": "right",
           "explanation": "On the consumer side, a read-only database is created from the share.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro#how-does-secure-data-sharing-work",
           "evidence": "On the consumer side, a read-only database is created from the share."
         },
         {
           "text": "Pays only for warehouse compute used to query",
           "answer": "right",
           "explanation": "Consumers are charged only for compute used to query.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro#how-does-secure-data-sharing-work",
           "evidence": "The only charges to consumers are for the compute resources (i.e. virtual warehouses) used to query the imported data."
         },
         {
           "text": "Can share from several databases in the same account",
           "answer": "left",
           "explanation": "Providers can share from multiple databases in the same account.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro#how-does-secure-data-sharing-work",
           "evidence": "The provider can also share data from multiple databases, as long as these databases belong to the same account."
         }
       ]
@@ -922,7 +922,7 @@
       "level": 1,
       "domain": 5,
       "stem": "Does shared data count toward the consumer's storage bill?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro#how-does-secure-data-sharing-work",
       "evidence": "Shared data does not take up any storage in a consumer account and therefore does not contribute to the consumer’s monthly data storage charges.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -964,7 +964,7 @@
       "level": 2,
       "domain": 5,
       "stem": "Can a direct share reach an account in a different region?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro#faqs",
       "evidence": "A direct share works only with accounts in the same region.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -1006,7 +1006,7 @@
       "level": 1,
       "domain": 5,
       "stem": "With Secure Data Sharing, how is data moved between accounts?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro#how-does-secure-data-sharing-work",
       "evidence": "With Secure Data Sharing, no actual data is copied or transferred between accounts.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -1094,7 +1094,7 @@
       "level": 2,
       "domain": 5,
       "stem": "A supplier using a reader account asks to load its own forecast files and join them with the shared data. What's the issue?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro#reader-accounts-for-third-party-access",
       "evidence": "Users in a reader account can query data that has been imported with the reader account, but cannot perform any of the DML tasks that are allowed in a full account, such as data loading, insert, update, and similar data manipulation operations.",
       "verified_on": "2026-12-21",
       "options": [
@@ -1137,7 +1137,7 @@
       "level": 2,
       "domain": 5,
       "stem": "Sort each statement as true or false about reader accounts.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-reader-create",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-reader-create#overview",
       "evidence": "The reader account is created, owned, and managed by the provider account, which assumes all responsibility for credit charges incurred by users in the reader account.",
       "verified_on": "2026-12-21",
       "duel": {
@@ -1149,28 +1149,28 @@
           "text": "The provider pays the credits the reader account uses",
           "answer": "left",
           "explanation": "The provider is responsible for all credit charges in the reader account.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-reader-create",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-reader-create#overview",
           "evidence": "The reader account is created, owned, and managed by the provider account, which assumes all responsibility for credit charges incurred by users in the reader account."
         },
         {
           "text": "A reader account can consume shares from any provider",
           "answer": "right",
           "explanation": "It can only consume data from the provider that created it.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-reader-create",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-reader-create#overview",
           "evidence": "Similar to standard consumer accounts, the provider account uses shares to share databases with reader accounts; however, a reader account can only consume data from the provider account that created it."
         },
         {
           "text": "A provider can create 75 reader accounts by default",
           "answer": "left",
           "explanation": "The default limit is 75.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-reader-create",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-reader-create#using-snowsight",
           "evidence": "Note By default, the total number of reader accounts a provider can create is 75."
         },
         {
           "text": "Reader account warehouses are capped at a free monthly quota",
           "answer": "right",
           "explanation": "They can consume unlimited credits, charged to the provider.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-reader-create",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-reader-create#overview",
           "evidence": "Note Warehouses in a reader account can consume an unlimited number of credits each month, which will be charged to your provider account."
         }
       ]
@@ -1182,7 +1182,7 @@
       "level": 1,
       "domain": 5,
       "stem": "Who owns and manages a reader account?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-reader-create",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-reader-create#overview",
       "evidence": "The reader account is created, owned, and managed by the provider account, which assumes all responsibility for credit charges incurred by users in the reader account.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -1224,7 +1224,7 @@
       "level": 2,
       "domain": 5,
       "stem": "What does the consumer pay to use a reader account?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-reader-create",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-reader-create#overview",
       "evidence": "Overview¶ A reader account enables data consumers to access and query data shared by the provider of the account, with no setup or usage costs for the consumer, and no requirements for the consumer to sign a licensing agreement with Snowflake.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -1266,7 +1266,7 @@
       "level": 2,
       "domain": 5,
       "stem": "Whose data can a reader account consume?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-reader-create",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-reader-create#overview",
       "evidence": "Similar to standard consumer accounts, the provider account uses shares to share databases with reader accounts; however, a reader account can only consume data from the provider account that created it.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -1308,7 +1308,7 @@
       "level": 3,
       "domain": 5,
       "stem": "An advertiser and a publisher want to measure audience overlap, but the publisher won't let the advertiser query its tables freely. Only approved queries on approved data may run. What fills the gap?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/cleanrooms/overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/cleanrooms/overview#basic-clean-room-collaboration-workflow",
       "evidence": "Analysis runners can then run any templates shared with them in the collaboration, using any data offerings shared with them in the collaboration.",
       "verified_on": "2026-12-21",
       "nodes": [
@@ -1354,7 +1354,7 @@
       "level": 2,
       "domain": 5,
       "stem": "A company on Standard Edition wants to provide data into a clean room with policy enforcement. What's the constraint?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/cleanrooms/overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/cleanrooms/overview#requirements",
       "evidence": "Data Providers must use Snowflake Enterprise Edition.",
       "verified_on": "2026-12-21",
       "options": [
@@ -1397,7 +1397,7 @@
       "level": 2,
       "domain": 5,
       "stem": "Sort each responsibility to the clean room role.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/cleanrooms/overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/cleanrooms/overview#collaboration-roles",
       "evidence": "The owner defines, creates, and owns the collaboration, and defines which collaborators are invited and their collaboration roles.",
       "verified_on": "2026-12-21",
       "duel": {
@@ -1409,28 +1409,28 @@
           "text": "Creates the clean room and assigns collaboration roles",
           "answer": "left",
           "explanation": "The owner creates the clean room and assigns roles.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/cleanrooms/overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/cleanrooms/overview#collaboration-roles",
           "evidence": "The owner’s main abilities are to create the clean room, assign collaboration roles, determine who can share data with whom, and tear down the clean room."
         },
         {
           "text": "Offers tables and views and picks which analysis runners can use them",
           "answer": "right",
           "explanation": "Data providers offer data and specify which runners can use it.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/cleanrooms/overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/cleanrooms/overview#collaboration-roles",
           "evidence": "Provides data offerings, such as tables and views, to a collaboration, and specifies which analysis runners can use them."
         },
         {
           "text": "Tears down the clean room",
           "answer": "left",
           "explanation": "Tearing down is an owner ability.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/cleanrooms/overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/cleanrooms/overview#collaboration-roles",
           "evidence": "The owner’s main abilities are to create the clean room, assign collaboration roles, determine who can share data with whom, and tear down the clean room."
         },
         {
           "text": "Must use Enterprise Edition",
           "answer": "right",
           "explanation": "Data providers must use Enterprise Edition.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/cleanrooms/overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/cleanrooms/overview#requirements",
           "evidence": "Data Providers must use Snowflake Enterprise Edition."
         }
       ]
@@ -1442,7 +1442,7 @@
       "level": 1,
       "domain": 5,
       "stem": "In a clean room, what is a data offering?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/cleanrooms/overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/cleanrooms/overview#collaboration-resources",
       "evidence": "A data offering is a live view of the source data, not a snapshot, and its specification controls which columns are exposed and what policies apply.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -1484,7 +1484,7 @@
       "level": 2,
       "domain": 5,
       "stem": "Is the clean room owner automatically allowed to run analyses?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/cleanrooms/overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/cleanrooms/overview#collaboration-roles",
       "evidence": "An owner isn’t automatically an analysis runner or a data provider, and doesn’t have any elevated run privileges.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -1526,7 +1526,7 @@
       "level": 2,
       "domain": 5,
       "stem": "How is a Snowflake Data Clean Room's initial setup defined?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/cleanrooms/overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/cleanrooms/overview#creating-a-collaboration",
       "evidence": "A clean room is defined using a YAML specification that determines all the collaborators and their relative roles in the collaboration, as well as any resources present in the initial configuration of the collaboration. (The resource owners must join before the resources can be used.) Resources can be added or removed after the collaboration is created.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -1568,7 +1568,7 @@
       "level": 2,
       "domain": 5,
       "stem": "A weather-data company wants many unknown Snowflake customers to discover and pay for its dataset, without managing a share per customer. What fills the gap?",
-      "source_url": "https://docs.snowflake.com/en/collaboration/collaboration-marketplace-about",
+      "source_url": "https://docs.snowflake.com/en/collaboration/collaboration-marketplace-about#cortex-prompts-heading",
       "evidence": "As a data provider, you can use listings on the Snowflake Marketplace to share curated data offerings with many consumers simultaneously, rather than maintain sharing relationships with each individual consumer.",
       "verified_on": "2026-12-21",
       "nodes": [
@@ -1614,7 +1614,7 @@
       "level": 2,
       "domain": 5,
       "stem": "A company wants to give two named partners its data, in another region, with usage metrics, but not publish it publicly. What fits?",
-      "source_url": "https://docs.snowflake.com/en/collaboration/collaboration-listings-about",
+      "source_url": "https://docs.snowflake.com/en/collaboration/collaboration-listings-about#listing-availability-options",
       "evidence": "Private listings let you take advantage of the capabilities of listings to share data and other information directly with other Snowflake accounts in any Snowflake region.",
       "verified_on": "2026-12-21",
       "options": [
@@ -1657,7 +1657,7 @@
       "level": 2,
       "domain": 5,
       "stem": "Sort each capability as something listings add or not.",
-      "source_url": "https://docs.snowflake.com/en/collaboration/collaboration-listings-about",
+      "source_url": "https://docs.snowflake.com/en/collaboration/collaboration-listings-about#what-is-a-listing",
       "evidence": "Listings add capabilities to Secure Data Sharing such as the following:",
       "verified_on": "2026-12-21",
       "duel": {
@@ -1669,28 +1669,28 @@
           "text": "Charge consumers for access",
           "answer": "left",
           "explanation": "Listings can charge consumers.",
-          "source_url": "https://docs.snowflake.com/en/collaboration/collaboration-listings-about",
+          "source_url": "https://docs.snowflake.com/en/collaboration/collaboration-listings-about#what-is-a-listing",
           "evidence": "Charge consumers for access to the data in the share."
         },
         {
           "text": "Monitor interest and usage of the shared data",
           "answer": "left",
           "explanation": "Listings add monitoring.",
-          "source_url": "https://docs.snowflake.com/en/collaboration/collaboration-listings-about",
+          "source_url": "https://docs.snowflake.com/en/collaboration/collaboration-listings-about#what-is-a-listing",
           "evidence": "Monitor interest in your listing and usage of the data in the share."
         },
         {
           "text": "Let consumers edit the provider's tables",
           "answer": "right",
           "explanation": "Shared objects stay read-only for consumers.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro#faqs",
           "evidence": "Consumers can’t modify or delete shared objects or change the data in shared tables."
         },
         {
           "text": "Offer a share publicly on the Marketplace",
           "answer": "left",
           "explanation": "Listings can offer a share publicly.",
-          "source_url": "https://docs.snowflake.com/en/collaboration/collaboration-listings-about",
+          "source_url": "https://docs.snowflake.com/en/collaboration/collaboration-listings-about#what-is-a-listing",
           "evidence": "Offer a share publicly on the Snowflake Marketplace."
         }
       ]
@@ -1702,7 +1702,7 @@
       "level": 1,
       "domain": 5,
       "stem": "What is a listing?",
-      "source_url": "https://docs.snowflake.com/en/collaboration/collaboration-listings-about",
+      "source_url": "https://docs.snowflake.com/en/collaboration/collaboration-listings-about#what-is-a-listing",
       "evidence": "What is a listing?¶ A listing is an enhanced method of Secure Data Sharing and uses the same provider and consumer model.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -1744,7 +1744,7 @@
       "level": 2,
       "domain": 5,
       "stem": "In a listing, what is the data product?",
-      "source_url": "https://docs.snowflake.com/en/collaboration/collaboration-listings-about",
+      "source_url": "https://docs.snowflake.com/en/collaboration/collaboration-listings-about#what-is-a-listing",
       "evidence": "A data product is the share or the app attached to your listing.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -1786,7 +1786,7 @@
       "level": 1,
       "domain": 5,
       "stem": "What can a provider share through a listing?",
-      "source_url": "https://docs.snowflake.com/en/collaboration/collaboration-listings-about",
+      "source_url": "https://docs.snowflake.com/en/collaboration/collaboration-listings-about#what-is-a-listing",
       "evidence": "As a provider, you can share a Snowflake Native App or data in your Snowflake account by creating and publishing a listing to specific Snowflake accounts or on the Snowflake Marketplace.",
       "verified_on": "2026-12-21",
       "pool": "mock",
@@ -1828,7 +1828,7 @@
       "level": 2,
       "domain": 5,
       "stem": "A provider wants to ship a Streamlit app, stored procedures and reference data together so consumers install it in their own accounts. What does the provider build?",
-      "source_url": "https://docs.snowflake.com/en/developer-guide/native-apps/native-apps-about",
+      "source_url": "https://docs.snowflake.com/en/developer-guide/native-apps/native-apps-about#develop-and-test-an-application-package",
       "evidence": "Application package An application package encapsulates the data content, application logic, metadata, and setup script required by an application.",
       "verified_on": "2026-12-21",
       "nodes": [
@@ -1875,7 +1875,7 @@
       "level": 2,
       "domain": 5,
       "stem": "A team's application package fails to build. Which two files does every application package require?",
-      "source_url": "https://docs.snowflake.com/en/developer-guide/native-apps/native-apps-about",
+      "source_url": "https://docs.snowflake.com/en/developer-guide/native-apps/native-apps-about#develop-and-test-an-application-package",
       "evidence": "An application package requires a manifest file and a setup script.",
       "verified_on": "2026-12-21",
       "options": [
@@ -1918,7 +1918,7 @@
       "level": 2,
       "domain": 5,
       "stem": "Sort each description to the part of an app it belongs to.",
-      "source_url": "https://docs.snowflake.com/en/developer-guide/native-apps/native-apps-about",
+      "source_url": "https://docs.snowflake.com/en/developer-guide/native-apps/native-apps-about#develop-and-test-an-application-package",
       "evidence": "Manifest file Defines the configuration and setup properties required by the application, including the location of the setup script, versions, etc.",
       "verified_on": "2026-12-21",
       "duel": {
@@ -1930,21 +1930,21 @@
           "text": "Defines configuration, including the setup script's location",
           "answer": "left",
           "explanation": "The manifest defines configuration and setup properties.",
-          "source_url": "https://docs.snowflake.com/en/developer-guide/native-apps/native-apps-about",
+          "source_url": "https://docs.snowflake.com/en/developer-guide/native-apps/native-apps-about#develop-and-test-an-application-package",
           "evidence": "Manifest file Defines the configuration and setup properties required by the application, including the location of the setup script, versions, etc."
         },
         {
           "text": "Encapsulates data content, logic, metadata and setup script",
           "answer": "right",
           "explanation": "The application package encapsulates everything the app needs.",
-          "source_url": "https://docs.snowflake.com/en/developer-guide/native-apps/native-apps-about",
+          "source_url": "https://docs.snowflake.com/en/developer-guide/native-apps/native-apps-about#develop-and-test-an-application-package",
           "evidence": "Application package An application package encapsulates the data content, application logic, metadata, and setup script required by an application."
         },
         {
           "text": "Holds the versions and patch levels of the app",
           "answer": "right",
           "explanation": "The package contains version and patch information.",
-          "source_url": "https://docs.snowflake.com/en/developer-guide/native-apps/native-apps-about",
+          "source_url": "https://docs.snowflake.com/en/developer-guide/native-apps/native-apps-about#develop-and-test-an-application-package",
           "evidence": "An application package also contains information about versions and patch levels defined for the application."
         }
       ]
@@ -1956,7 +1956,7 @@
       "level": 1,
       "domain": 5,
       "stem": "How are Native Apps distributed to consumers?",
-      "source_url": "https://docs.snowflake.com/en/developer-guide/native-apps/native-apps-about",
+      "source_url": "https://docs.snowflake.com/en/developer-guide/native-apps/native-apps-about#introduction-to-the-snowflake-native-app-framework",
       "evidence": "You can distribute and monetize your apps in the Snowflake Marketplace or distribute them to specific consumers using private listings.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -1998,7 +1998,7 @@
       "level": 2,
       "domain": 5,
       "stem": "What can a Native App's business logic include?",
-      "source_url": "https://docs.snowflake.com/en/developer-guide/native-apps/native-apps-about",
+      "source_url": "https://docs.snowflake.com/en/developer-guide/native-apps/native-apps-about#introduction-to-the-snowflake-native-app-framework",
       "evidence": "The business logic of an application can include a Streamlit app, stored procedures, and functions written using Snowpark API, JavaScript, and SQL.",
       "verified_on": "2026-12-21",
       "pool": "session",
@@ -2040,7 +2040,7 @@
       "level": 2,
       "domain": 5,
       "stem": "What does the Snowflake Native App Framework let providers do?",
-      "source_url": "https://docs.snowflake.com/en/developer-guide/native-apps/native-apps-about",
+      "source_url": "https://docs.snowflake.com/en/developer-guide/native-apps/native-apps-about#introduction-to-the-snowflake-native-app-framework",
       "evidence": "Expand the capabilities of other Snowflake features by sharing data and related business logic with other Snowflake accounts.",
       "verified_on": "2026-12-21",
       "pool": "mock",

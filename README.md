@@ -113,6 +113,12 @@ python3 tools/verify_evidence.py --track aws
 python3 tools/verify_evidence.py --track snowpro
 ```
 
+Snowflake's docs site scrolls back to the top after loading unless the link names a section, so SnowPro source links end in the id of the heading above their quote. After adding or changing SnowPro questions, refresh those anchors, then verify again:
+
+```
+python3 tools/add_section_anchors.py --track snowpro
+```
+
 ### How it works
 
 `start.command` / `start.bat` run a small helper (`server/serve.py`, Python standard library only). It listens only on `127.0.0.1`, serves the game from `app/` and the questions from `content/`, and saves each exam's progress to the folder named in `content/tracks.json`. It accepts requests only from the game itself, so other websites open in your browser can't read or change your progress. If the game is open in two tabs, the older tab's save is rejected and it reloads the newer progress.

@@ -7,7 +7,7 @@
       "level": 1,
       "domain": 2,
       "stem": "An analyst needs to read a table. In Snowflake's model, privileges on the table are not given to the analyst directly. What sits between the table's privileges and the analyst?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#access-control-framework",
       "evidence": "Access privileges are assigned to roles, which are in turn assigned to users.",
       "verified_on": "2026-12-18",
       "nodes": [
@@ -53,7 +53,7 @@
       "level": 2,
       "domain": 2,
       "stem": "A data engineer's role created a table, and now a colleague needs SELECT on it. No administrator is available. Which statement explains who can grant that access?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#access-control-framework",
       "evidence": "Each object has an owner, who can in turn grant access to that object.",
       "verified_on": "2026-12-18",
       "options": [
@@ -96,7 +96,7 @@
       "level": 1,
       "domain": 2,
       "stem": "Sort each statement to the access control model it describes.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#access-control-framework",
       "evidence": "Usually, you use RBAC to manage access to securable objects in Snowflake.",
       "verified_on": "2026-12-18",
       "duel": {
@@ -108,28 +108,28 @@
           "text": "Privileges are assigned to roles, which are then assigned to users",
           "answer": "left",
           "explanation": "That is the definition of RBAC.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#access-control-framework",
           "evidence": "Access privileges are assigned to roles, which are in turn assigned to users."
         },
         {
           "text": "Each object has an owner who can grant access to it",
           "answer": "right",
           "explanation": "That is the definition of DAC.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#access-control-framework",
           "evidence": "Each object has an owner, who can in turn grant access to that object."
         },
         {
           "text": "The role that created a table can hand out SELECT on it",
           "answer": "right",
           "explanation": "The creating role owns the object by default, and owners can grant access: DAC.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#securable-objects",
           "evidence": "Each securable object is owned by a single role, which by default is the role used to create the object."
         },
         {
           "text": "Give the analyst team one role and grant table privileges to that role",
           "answer": "left",
           "explanation": "Granting privileges to a role that users share is RBAC.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#access-control-framework",
           "evidence": "Access privileges are assigned to roles, which are in turn assigned to users."
         }
       ]
@@ -141,7 +141,7 @@
       "level": 1,
       "domain": 2,
       "stem": "Tables, views and stages live inside which container in Snowflake's securable object hierarchy?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#securable-objects",
       "evidence": "Securable objects such as tables, views, functions, and stages are contained in a schema object, which are in turn contained in a database.",
       "verified_on": "2026-12-18",
       "pool": "session",
@@ -183,7 +183,7 @@
       "level": 2,
       "domain": 2,
       "stem": "A team lead's role owns another role. Does the owning role automatically get the privileges of the role it owns?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#roles",
       "evidence": "Note A role owner (the role that has the OWNERSHIP privilege on the role) does not inherit the privileges of the owned role.",
       "verified_on": "2026-12-18",
       "pool": "session",
@@ -225,7 +225,7 @@
       "level": 1,
       "domain": 2,
       "stem": "By default, which role owns a newly created table?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#securable-objects",
       "evidence": "Each securable object is owned by a single role, which by default is the role used to create the object.",
       "verified_on": "2026-12-18",
       "pool": "mock",
@@ -267,7 +267,7 @@
       "level": 2,
       "domain": 2,
       "stem": "An administrator is designing the role hierarchy. Custom roles own the data objects, and system administrators must be able to manage every object those roles own. Where should the top-most custom role be granted?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#custom-roles",
       "evidence": "When creating roles that will serve as the owners of securable objects in the system, Snowflake recommends creating a hierarchy of custom roles, with the top-most custom role assigned to the system role SYSADMIN.",
       "verified_on": "2026-12-18",
       "nodes": [
@@ -314,7 +314,7 @@
       "level": 2,
       "domain": 2,
       "stem": "A new hire must create users and roles but nothing else: no warehouses, databases or global grant management. Which role fits with the least privilege?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#system-defined-roles",
       "evidence": "USERADMIN: (aka User and Role Administrator) Role that is dedicated to user and role management only.",
       "verified_on": "2026-12-18",
       "options": [
@@ -357,7 +357,7 @@
       "level": 2,
       "domain": 2,
       "stem": "Sort each task to the system-defined role built for it.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#system-defined-roles",
       "evidence": "SYSADMIN: (aka System Administrator) Role that has privileges to create warehouses and databases (and other objects) in an account.",
       "verified_on": "2026-12-18",
       "duel": {
@@ -369,28 +369,28 @@
           "text": "Create a new warehouse and database for a project",
           "answer": "left",
           "explanation": "SYSADMIN has privileges to create warehouses and databases.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#system-defined-roles",
           "evidence": "SYSADMIN: (aka System Administrator) Role that has privileges to create warehouses and databases (and other objects) in an account."
         },
         {
           "text": "Manage any object grant across the account",
           "answer": "right",
           "explanation": "SECURITYADMIN can manage any object grant globally.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#system-defined-roles",
           "evidence": "SECURITYADMIN: (aka Security Administrator) Role that can manage any object grant globally, as well as create, monitor, and manage users and roles."
         },
         {
           "text": "Own the top of the custom role hierarchy for data objects",
           "answer": "left",
           "explanation": "The top-most custom role is assigned to SYSADMIN.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#custom-roles",
           "evidence": "When creating roles that will serve as the owners of securable objects in the system, Snowflake recommends creating a hierarchy of custom roles, with the top-most custom role assigned to the system role SYSADMIN."
         },
         {
           "text": "Create, monitor and manage users and roles, and inherit USERADMIN",
           "answer": "right",
           "explanation": "SECURITYADMIN inherits USERADMIN through the system role hierarchy.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#system-defined-roles",
           "evidence": "Inherits the privileges of the USERADMIN role via the system role hierarchy (that is, USERADMIN role is granted to SECURITYADMIN)."
         }
       ]
@@ -402,7 +402,7 @@
       "level": 1,
       "domain": 2,
       "stem": "Which system-defined role encapsulates SYSADMIN and SECURITYADMIN?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#system-defined-roles",
       "evidence": "ACCOUNTADMIN: (aka Account Administrator) Role that encapsulates the SYSADMIN and SECURITYADMIN system-defined roles.",
       "verified_on": "2026-12-18",
       "pool": "session",
@@ -444,7 +444,7 @@
       "level": 2,
       "domain": 2,
       "stem": "Snowflake's best practices say account administrators should not use ACCOUNTADMIN for day-to-day object creation. What do they recommend to prevent it?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-considerations",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-considerations#avoid-using-the-accountadmin-role-to-create-objects",
       "evidence": "Tip To help prevent account administrators from inadvertently using the ACCOUNTADMIN role to create objects, assign these users additional roles and designate one of these roles as their default (do not make ACCOUNTADMIN the default role for any users in the system).",
       "verified_on": "2026-12-18",
       "pool": "session",
@@ -486,7 +486,7 @@
       "level": 1,
       "domain": 2,
       "stem": "Which role is dedicated to user and role management only?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#system-defined-roles",
       "evidence": "USERADMIN: (aka User and Role Administrator) Role that is dedicated to user and role management only.",
       "verified_on": "2026-12-18",
       "pool": "mock",
@@ -528,7 +528,7 @@
       "level": 2,
       "domain": 2,
       "stem": "Privileges for one database are bundled into a database role. A user must be able to use them in a session, but database roles can't be activated directly. What fills the gap?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#types-of-roles",
       "evidence": "Grant database roles to account roles, which can be activated in a session.",
       "verified_on": "2026-12-18",
       "nodes": [
@@ -574,7 +574,7 @@
       "level": 2,
       "domain": 2,
       "stem": "An analyst has a primary role for reporting and needs, in the same session, to also read tables granted only to a second role they hold. What is the simplest fix?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#authorization-through-primary-role-and-secondary-roles",
       "evidence": "A user can perform SQL actions on objects in a session using the aggregate privileges granted to the primary and secondary roles.",
       "verified_on": "2026-12-18",
       "options": [
@@ -617,7 +617,7 @@
       "level": 2,
       "domain": 2,
       "stem": "Sort each statement to the role feature it describes.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#types-of-roles",
       "evidence": "To limit SQL actions to a single database, as well as any object in the database, grant privileges on the object to a database role in the same database.",
       "verified_on": "2026-12-18",
       "duel": {
@@ -629,28 +629,28 @@
           "text": "Limits SQL actions to a single database",
           "answer": "left",
           "explanation": "Database roles scope privileges to one database.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#types-of-roles",
           "evidence": "To limit SQL actions to a single database, as well as any object in the database, grant privileges on the object to a database role in the same database."
         },
         {
           "text": "Any number can be active alongside the one primary role",
           "answer": "right",
           "explanation": "A session has one primary role but can activate any number of secondary roles.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#authorization-through-primary-role-and-secondary-roles",
           "evidence": "Note that while a session must have exactly one active primary role at a time, a session can activate any number of secondary roles at the same time."
         },
         {
           "text": "Cannot be activated directly in a session",
           "answer": "left",
           "explanation": "Database roles must be granted to account roles to be used.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#types-of-roles",
           "evidence": "Note that database roles cannot be activated directly in a session."
         },
         {
           "text": "Activated with USE SECONDARY ROLES",
           "answer": "right",
           "explanation": "USE SECONDARY ROLES activates different secondary roles.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#active-roles",
           "evidence": "Executing a USE ROLE or USE SECONDARY ROLES statement activates a different primary role or secondary roles, respectively."
         }
       ]
@@ -662,7 +662,7 @@
       "level": 1,
       "domain": 2,
       "stem": "How many primary roles can be active in a session at one time?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#authorization-through-primary-role-and-secondary-roles",
       "evidence": "Note that while a session must have exactly one active primary role at a time, a session can activate any number of secondary roles at the same time.",
       "verified_on": "2026-12-18",
       "pool": "session",
@@ -704,7 +704,7 @@
       "level": 2,
       "domain": 2,
       "stem": "When a user's session starts, which roles are activated by default?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#active-roles",
       "evidence": "When a session is first established, the user’s default role and default secondary roles are activated as the session primary and secondary roles, respectively.",
       "verified_on": "2026-12-18",
       "pool": "session",
@@ -746,7 +746,7 @@
       "level": 2,
       "domain": 2,
       "stem": "A team wants privileges that apply only within the SALES database and its objects. What should they grant the privileges to?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#types-of-roles",
       "evidence": "To limit SQL actions to a single database, as well as any object in the database, grant privileges on the object to a database role in the same database.",
       "verified_on": "2026-12-18",
       "pool": "mock",
@@ -788,7 +788,7 @@
       "level": 2,
       "domain": 2,
       "stem": "Security wants only the office IP range to reach Snowflake. They create network rules with the office range, add them to a network policy's allowed list, and then nothing changes. What step is missing?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/network-policies",
+      "source_url": "https://docs.snowflake.com/en/user-guide/network-policies#workflow",
       "evidence": "A network policy doesn’t restrict network traffic until it is activated.",
       "verified_on": "2026-12-18",
       "nodes": [
@@ -835,7 +835,7 @@
       "level": 3,
       "domain": 2,
       "stem": "The account has a network policy allowing the corporate range. One service user must also connect from a partner's range, and nothing else should change. What's the best approach?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/network-policies",
+      "source_url": "https://docs.snowflake.com/en/user-guide/network-policies#network-policy-precedence",
       "evidence": "Network policies applied to a user override network policies applied to the account, but are overridden by a network policy applied to a security integration.",
       "verified_on": "2026-12-18",
       "options": [
@@ -878,7 +878,7 @@
       "level": 2,
       "domain": 2,
       "stem": "Sort each statement to the network policy list it describes.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/network-policies",
+      "source_url": "https://docs.snowflake.com/en/user-guide/network-policies#about-network-policies",
       "evidence": "The allowed list of the network policy controls which requests are allowed to access the Snowflake service or internal stage, while the blocked list controls which requests should be explicitly blocked.",
       "verified_on": "2026-12-18",
       "duel": {
@@ -890,28 +890,28 @@
           "text": "Controls which requests can access the Snowflake service or internal stage",
           "answer": "left",
           "explanation": "The allowed list controls which requests are allowed.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/network-policies",
+          "source_url": "https://docs.snowflake.com/en/user-guide/network-policies#about-network-policies",
           "evidence": "The allowed list of the network policy controls which requests are allowed to access the Snowflake service or internal stage, while the blocked list controls which requests should be explicitly blocked."
         },
         {
           "text": "Explicitly rejects specific requests",
           "answer": "right",
           "explanation": "The blocked list controls which requests are explicitly blocked.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/network-policies",
+          "source_url": "https://docs.snowflake.com/en/user-guide/network-policies#about-network-policies",
           "evidence": "The allowed list of the network policy controls which requests are allowed to access the Snowflake service or internal stage, while the blocked list controls which requests should be explicitly blocked."
         },
         {
           "text": "Wins when the same IP appears in both lists",
           "answer": "right",
           "explanation": "Blocked values always take precedence.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/network-policies",
+          "source_url": "https://docs.snowflake.com/en/user-guide/network-policies#interaction-between-allowed-lists-and-blocked-lists",
           "evidence": "If a network policy has the same IP address values in both the ALLOWED_IP_LIST and the BLOCKED_IP_LIST parameters, the blocked values always take precedence:"
         },
         {
           "text": "Once used, every unlisted identifier of that type is shut out",
           "answer": "left",
           "explanation": "Only the allowed identifiers have access, so you don't need to block the rest.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/network-policies",
+          "source_url": "https://docs.snowflake.com/en/user-guide/network-policies#interaction-between-allowed-lists-and-blocked-lists",
           "evidence": "Interaction between allowed lists and blocked lists¶ When you add a network rule to the allowed list of a network policy, you do not have to use the blocked list to explicitly block other identifiers of the same type; only the allowed identifiers have access."
         }
       ]
@@ -923,7 +923,7 @@
       "level": 1,
       "domain": 2,
       "stem": "With no network policy in place, where can users connect to Snowflake from?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/network-policies",
+      "source_url": "https://docs.snowflake.com/en/user-guide/network-policies#about-network-policies",
       "evidence": "About network policies¶ By default, Snowflake allows users to connect to the service and internal stage from any computer or device.",
       "verified_on": "2026-12-18",
       "pool": "session",
@@ -965,7 +965,7 @@
       "level": 2,
       "domain": 2,
       "stem": "How should new network policies specify the IP addresses they allow or block?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/network-policies",
+      "source_url": "https://docs.snowflake.com/en/user-guide/network-policies#about-network-policies",
       "evidence": "However, all new network policies should use network rules, not the ALLOWED_IP_LIST and BLOCKED_IP_LIST parameters, to control access from IP addresses.",
       "verified_on": "2026-12-18",
       "pool": "session",
@@ -1007,7 +1007,7 @@
       "level": 2,
       "domain": 2,
       "stem": "A network policy is activated on the account and another on a security integration. For requests through that integration, which applies?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/network-policies",
+      "source_url": "https://docs.snowflake.com/en/user-guide/network-policies#network-policy-precedence",
       "evidence": "Network policies applied to a user override network policies applied to the account, but are overridden by a network policy applied to a security integration.",
       "verified_on": "2026-12-18",
       "pool": "mock",
@@ -1049,7 +1049,7 @@
       "level": 2,
       "domain": 2,
       "stem": "A nightly ETL service must connect to Snowflake without a password. The team generates a private-public key pair with OpenSSL and keeps the private key on the server. What goes in the gap?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/key-pair-auth",
+      "source_url": "https://docs.snowflake.com/en/user-guide/key-pair-auth#overview",
       "evidence": "The public key is assigned to the Snowflake user who uses the Snowflake client to connect and authenticate to Snowflake.",
       "verified_on": "2026-12-18",
       "nodes": [
@@ -1095,7 +1095,7 @@
       "level": 2,
       "domain": 2,
       "stem": "The company already signs employees into everything through Okta and wants them to reach Snowflake the same way, without a separate Snowflake password. What fits?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/admin-security-fed-auth-overview",
+      "source_url": "https://docs.snowflake.com/en/user-guide/admin-security-fed-auth-overview#what-is-a-federated-environment",
       "evidence": "Snowflake supports federated authentication through SAML 2.0 and OpenID Connect (OIDC) security integrations.",
       "verified_on": "2026-12-18",
       "options": [
@@ -1157,7 +1157,7 @@
           "text": "Needs at least a 2048-bit RSA key pair",
           "answer": "right",
           "explanation": "Key-pair authentication requires, at minimum, a 2048-bit RSA key pair.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/key-pair-auth",
+          "source_url": "https://docs.snowflake.com/en/user-guide/key-pair-auth#overview",
           "evidence": "This authentication method requires, as a minimum, a 2048-bit RSA key pair."
         },
         {
@@ -1171,7 +1171,7 @@
           "text": "Supports rotating public keys for stronger governance",
           "answer": "right",
           "explanation": "Snowflake supports rotating public keys.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/key-pair-auth",
+          "source_url": "https://docs.snowflake.com/en/user-guide/key-pair-auth#overview",
           "evidence": "Snowflake also supports rotating public keys in an effort to allow compliance with more robust security and governance postures."
         }
       ]
@@ -1183,7 +1183,7 @@
       "level": 1,
       "domain": 2,
       "stem": "What is the minimum key size for Snowflake key-pair authentication?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/key-pair-auth",
+      "source_url": "https://docs.snowflake.com/en/user-guide/key-pair-auth#overview",
       "evidence": "This authentication method requires, as a minimum, a 2048-bit RSA key pair.",
       "verified_on": "2026-12-18",
       "pool": "session",
@@ -1225,7 +1225,7 @@
       "level": 2,
       "domain": 2,
       "stem": "By default, does Snowflake require MFA for users who sign in with single sign-on?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-mfa",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-mfa#requiring-mfa-for-single-sign-on-authentication",
       "evidence": "Requiring MFA for single sign-on authentication¶ By default, Snowflake doesn’t require MFA for users who authenticate with single sign-on (SSO).",
       "verified_on": "2026-12-18",
       "pool": "session",
@@ -1267,7 +1267,7 @@
       "level": 2,
       "domain": 2,
       "stem": "For accounts created after the 2024_08 behavior change bundle, which users must enroll in MFA by default?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-mfa",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-mfa#requiring-users-to-enroll-in-mfa",
       "evidence": "If the account was created after the 2024_08 bundle was enabled, then all human users who authenticate with a password must enroll in MFA by default.",
       "verified_on": "2026-12-18",
       "pool": "mock",
@@ -1309,7 +1309,7 @@
       "level": 2,
       "domain": 2,
       "stem": "Support agents may query the customers table, but should see each customer's email masked unless they use the PII_ADMIN role. The stored data must stay unchanged. What fills the gap?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-column-ddm-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-column-ddm-intro#what-is-dynamic-data-masking",
       "evidence": "What is Dynamic Data Masking?¶ Dynamic Data Masking is a Column-level Security feature that uses masking policies to selectively mask plain-text data in table and view columns at query time.",
       "verified_on": "2026-12-18",
       "nodes": [
@@ -1355,7 +1355,7 @@
       "level": 2,
       "domain": 2,
       "stem": "Regional managers should query the same sales table but only see rows for their own region. What should the team use?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-row-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-row-intro#what-is-row-level-security",
       "evidence": "What is Row-level Security?¶ Snowflake supports row-level security through the use of row access policies to determine which rows to return in the query result.",
       "verified_on": "2026-12-18",
       "options": [
@@ -1398,7 +1398,7 @@
       "level": 2,
       "domain": 2,
       "stem": "Sort each need to the policy that meets it.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-row-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-row-intro#what-is-row-level-security",
       "evidence": "A row access policy is a schema-level object that determines whether a given row in a table or view can be viewed from the following types of statements:",
       "verified_on": "2026-12-18",
       "duel": {
@@ -1410,28 +1410,28 @@
           "text": "Show a partially masked phone number to most roles",
           "answer": "left",
           "explanation": "Masking policies can return plain text, partially masked or fully masked values.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-column-ddm-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-column-ddm-intro#what-is-dynamic-data-masking",
           "evidence": "Depending on the masking policy conditions, the SQL execution context, and role hierarchy, Snowflake query operators may see the plain-text value, a partially masked value, or a fully masked value."
         },
         {
           "text": "Return only the rows for the user's own department",
           "answer": "right",
           "explanation": "Row access policies determine which rows return.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-row-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-row-intro#what-is-row-level-security",
           "evidence": "What is Row-level Security?¶ Snowflake supports row-level security through the use of row access policies to determine which rows to return in the query result."
         },
         {
           "text": "Use a mapping table to decide which records a role sees",
           "answer": "right",
           "explanation": "A row access policy can include a mapping table.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-row-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-row-intro#what-is-row-level-security",
           "evidence": "The row access policy can be relatively simple to allow one particular role to view rows, or be more complex to include a mapping table in the policy definition to determine access to rows in the query result."
         },
         {
           "text": "Applied to the column wherever it appears in a query",
           "answer": "left",
           "explanation": "At runtime, the masking policy applies at every location the column appears.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-column-ddm-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-column-ddm-intro#what-is-dynamic-data-masking",
           "evidence": "At query runtime, the masking policy is applied to the column at every location where the column appears."
         }
       ]
@@ -1443,7 +1443,7 @@
       "level": 1,
       "domain": 2,
       "stem": "A table has a row access policy and a masking policy. Which does Snowflake evaluate first?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-row-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-row-intro#apply-a-row-access-policy-to-a-table-or-view",
       "evidence": "Copy code -- table ALTER TABLE t1 ADD ROW ACCESS POLICY rap_t1 ON (empl_id); -- view ALTER VIEW v1 ADD ROW ACCESS POLICY rap_v1 ON (empl_id); Masking policies¶ When a database object has both a row access policy and one or more masking policies, Snowflake evaluates the row access policy first.",
       "verified_on": "2026-12-18",
       "pool": "session",
@@ -1485,7 +1485,7 @@
       "level": 2,
       "domain": 2,
       "stem": "A team wants to stop a role from inserting new rows into a table. Will a row access policy do this?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-row-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-row-intro#what-is-row-level-security",
       "evidence": "Row access policies do not currently prevent rows from being inserted, or prevent visible rows from being updated or deleted.",
       "verified_on": "2026-12-18",
       "pool": "session",
@@ -1527,7 +1527,7 @@
       "level": 1,
       "domain": 2,
       "stem": "What kind of object is a masking policy in Snowflake?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-column-ddm-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-column-ddm-intro#what-is-dynamic-data-masking",
       "evidence": "In Snowflake, masking policies are schema-level objects, which means a database and schema must exist in Snowflake before a masking policy can be applied to a column.",
       "verified_on": "2026-12-18",
       "pool": "mock",
@@ -1569,7 +1569,7 @@
       "level": 3,
       "domain": 2,
       "stem": "Hundreds of columns across many tables hold PII, and new ones keep arriving. Governance wants every PII column masked without attaching a policy column by column. Which step fills the gap?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/object-tagging/introduction",
+      "source_url": "https://docs.snowflake.com/en/user-guide/object-tagging/introduction#using-tags-for-data-protection",
       "evidence": "With this approach, you assign a masking policy to a tag, then assign that tag to a table or column.",
       "verified_on": "2026-12-18",
       "nodes": [
@@ -1616,7 +1616,7 @@
       "level": 2,
       "domain": 2,
       "stem": "Finance wants warehouse credit usage broken down by cost center so each department sees its spend. What's the most direct approach?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/object-tagging/introduction",
+      "source_url": "https://docs.snowflake.com/en/user-guide/object-tagging/introduction#using-tags-to-monitor-resource-usage",
       "evidence": "Using tags to monitor resource usage¶ Assigning tags to warehouses enables accurate resource usage monitoring.",
       "verified_on": "2026-12-18",
       "options": [
@@ -1659,7 +1659,7 @@
       "level": 2,
       "domain": 2,
       "stem": "Sort each statement as true or false about Snowflake tags.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/object-tagging/introduction",
+      "source_url": "https://docs.snowflake.com/en/user-guide/object-tagging/introduction#what-is-a-tag",
       "evidence": "Snowflake stores the tag and its string value as a key-value pair.",
       "verified_on": "2026-12-18",
       "duel": {
@@ -1671,28 +1671,28 @@
           "text": "A tag set on a table is inherited by all its columns",
           "answer": "left",
           "explanation": "Tags are inherited down the hierarchy, so a table's tag applies to its columns.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/object-tagging/introduction",
+          "source_url": "https://docs.snowflake.com/en/user-guide/object-tagging/introduction#highlights",
           "evidence": "For example, if a tag is set on a table, the tag will be inherited by all columns in that table."
         },
         {
           "text": "A tag's value can be a number or a date",
           "answer": "right",
           "explanation": "The tag value is always a string.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/object-tagging/introduction",
+          "source_url": "https://docs.snowflake.com/en/user-guide/object-tagging/introduction#what-is-a-tag",
           "evidence": "The tag must be unique for your schema, and the tag value is always a string."
         },
         {
           "text": "Many tables can share the same tag with the same value",
           "answer": "left",
           "explanation": "Tag values can be duplicated, for example cost_center = sales on many tables.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/object-tagging/introduction",
+          "source_url": "https://docs.snowflake.com/en/user-guide/object-tagging/introduction#what-is-a-tag",
           "evidence": "For example, multiple tables can be assigned the cost_center tag and the tag can always have the string value sales."
         },
         {
           "text": "An object can carry an unlimited number of tags",
           "answer": "right",
           "explanation": "There's a maximum of 50 tags on a single object.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/object-tagging/introduction",
+          "source_url": "https://docs.snowflake.com/en/user-guide/object-tagging/introduction#determine-how-a-tag-was-associated-with-an-object",
           "evidence": "Copy code SELECT tag_name, tag_value, apply_method, level, domain FROM TABLE(my_db.INFORMATION_SCHEMA.TAG_REFERENCES('my_table', 'TABLE')); Tag quotas¶ You can set a maximum of 50 tags on a single object, including tables and views."
         }
       ]
@@ -1704,7 +1704,7 @@
       "level": 1,
       "domain": 2,
       "stem": "How does Snowflake store a tag and its value?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/object-tagging/introduction",
+      "source_url": "https://docs.snowflake.com/en/user-guide/object-tagging/introduction#what-is-a-tag",
       "evidence": "Snowflake stores the tag and its string value as a key-value pair.",
       "verified_on": "2026-12-18",
       "pool": "session",
@@ -1746,7 +1746,7 @@
       "level": 2,
       "domain": 2,
       "stem": "Governance sets a tag on an account. Without further action, does a warehouse in that account carry the tag?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/object-tagging/introduction",
+      "source_url": "https://docs.snowflake.com/en/user-guide/object-tagging/introduction#how-a-tag-gets-associated-with-an-object",
       "evidence": "For example, a warehouse in an account inherits tags set on the account.",
       "verified_on": "2026-12-18",
       "pool": "session",
@@ -1788,7 +1788,7 @@
       "level": 2,
       "domain": 2,
       "stem": "What is the maximum number of tags you can set on a single table?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/object-tagging/introduction",
+      "source_url": "https://docs.snowflake.com/en/user-guide/object-tagging/introduction#determine-how-a-tag-was-associated-with-an-object",
       "evidence": "Copy code SELECT tag_name, tag_value, apply_method, level, domain FROM TABLE(my_db.INFORMATION_SCHEMA.TAG_REFERENCES('my_table', 'TABLE')); Tag quotas¶ You can set a maximum of 50 tags on a single object, including tables and views.",
       "verified_on": "2026-12-18",
       "pool": "mock",
@@ -1830,7 +1830,7 @@
       "level": 2,
       "domain": 2,
       "stem": "Snowflake's key hierarchy runs from a root key down to the keys that encrypt data files. Which level fills the gap?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-encryption-manage",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-encryption-manage#hierarchical-key-model",
       "evidence": "The root key Account master keys Table master keys File keys Each customer account has a separate key hierarchy of account-level, table-level, and file-level keys, as shown in the following image:",
       "verified_on": "2026-12-18",
       "nodes": [
@@ -1877,7 +1877,7 @@
       "level": 3,
       "domain": 2,
       "stem": "A bank must be able to cut off Snowflake's ability to decrypt its data by revoking a key the bank controls in its cloud provider. What meets this?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-encryption-tss",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-encryption-tss#tri-secret-secure-overview",
       "evidence": "If the customer-managed key (CMK) in the composite master key hierarchy is revoked, your data can no longer be decrypted by Snowflake.",
       "verified_on": "2026-12-18",
       "options": [
@@ -1920,7 +1920,7 @@
       "level": 2,
       "domain": 2,
       "stem": "Sort each statement to the feature it describes.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-encryption-manage",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-encryption-manage#encryption-key-rotation",
       "evidence": "Encryption key rotation¶ Keys in the Snowflake-managed key hierarchy are automatically rotated by Snowflake when they are more than 30 days old.",
       "verified_on": "2026-12-18",
       "duel": {
@@ -1932,28 +1932,28 @@
           "text": "Keys older than 30 days are replaced automatically",
           "answer": "left",
           "explanation": "Snowflake rotates keys when they're more than 30 days old.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-encryption-manage",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-encryption-manage#encryption-key-rotation",
           "evidence": "Encryption key rotation¶ Keys in the Snowflake-managed key hierarchy are automatically rotated by Snowflake when they are more than 30 days old."
         },
         {
           "text": "Requires Enterprise Edition or higher",
           "answer": "right",
           "explanation": "Periodic rekeying is an Enterprise Edition feature.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-encryption-manage",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-encryption-manage#periodic-rekeying",
           "evidence": "Periodic rekeying¶ Enterprise Edition Feature Periodic rekeying requires Enterprise Edition (or higher)."
         },
         {
           "text": "Retired keys are used only to decrypt existing data",
           "answer": "left",
           "explanation": "Rotation retires active keys; retired keys only decrypt.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-encryption-manage",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-encryption-manage#encryption-key-rotation",
           "evidence": "When retired, the key is used solely to decrypt customer data and is only available for accessing the data."
         },
         {
           "text": "Customer data is re-encrypted with new keys",
           "answer": "right",
           "explanation": "Rekeying re-encrypts customer data.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/security-encryption-manage",
+          "source_url": "https://docs.snowflake.com/en/user-guide/security-encryption-manage#snowflake-managed-keys",
           "evidence": "Keys are automatically rotated on a regular basis by the Snowflake service, and customer data can be automatically re-encrypted (“rekeyed”) on a regular basis."
         }
       ]
@@ -1965,7 +1965,7 @@
       "level": 1,
       "domain": 2,
       "stem": "How does Snowflake protect customer data at rest and in transit?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-encryption-end-to-end",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-encryption-end-to-end#overview",
       "evidence": "In Snowflake, all customer data at rest is encrypted and encrypted with TLS in transit to/from the Snowflake service.",
       "verified_on": "2026-12-18",
       "pool": "session",
@@ -2007,7 +2007,7 @@
       "level": 2,
       "domain": 2,
       "stem": "A team loads unencrypted files from an external stage. What happens to the data's encryption?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-encryption-end-to-end",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-encryption-end-to-end#overview",
       "evidence": "We recommend client-side encryption for data files in external stages; but if the data is not encrypted, Snowflake immediately encrypts the data when it is loaded into a table within Snowflake.",
       "verified_on": "2026-12-18",
       "pool": "session",
@@ -2049,7 +2049,7 @@
       "level": 2,
       "domain": 2,
       "stem": "After how long does Snowflake automatically rotate keys in its managed key hierarchy?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/security-encryption-manage",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-encryption-manage#encryption-key-rotation",
       "evidence": "Encryption key rotation¶ Keys in the Snowflake-managed key hierarchy are automatically rotated by Snowflake when they are more than 30 days old.",
       "verified_on": "2026-12-18",
       "pool": "mock",
@@ -2091,7 +2091,7 @@
       "level": 2,
       "domain": 2,
       "stem": "A company keeps a copy of its databases in a second region. The primary region goes down, and the copy must start accepting writes. Which object makes that switch possible?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/account-replication-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/account-replication-intro#replication-groups-and-failover-groups",
       "evidence": "When a secondary failover group is promoted to become the primary failover group, read-write access is available.",
       "verified_on": "2026-12-18",
       "nodes": [
@@ -2138,7 +2138,7 @@
       "level": 2,
       "domain": 2,
       "stem": "Analysts in another region need a read-only copy of a database, kept in sync. Failover is not needed and the account is Standard Edition. What fits?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/account-replication-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/account-replication-intro#replicated-objects",
       "evidence": "Replication group replication is available to all accounts.",
       "verified_on": "2026-12-18",
       "options": [
@@ -2181,7 +2181,7 @@
       "level": 2,
       "domain": 2,
       "stem": "Sort each statement to the group type it describes.",
-      "source_url": "https://docs.snowflake.com/en/user-guide/account-replication-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/account-replication-intro#replication-groups-and-failover-groups",
       "evidence": "A failover group is a replication group that can also fail over.",
       "verified_on": "2026-12-18",
       "duel": {
@@ -2193,28 +2193,28 @@
           "text": "Replicated objects are read-only, and that's all it does",
           "answer": "left",
           "explanation": "Replication groups provide read-only access.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/account-replication-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/account-replication-intro#replication-groups-and-failover-groups",
           "evidence": "Replication groups provide read-only access for the replicated objects."
         },
         {
           "text": "Its secondary can be promoted for read-write access",
           "answer": "right",
           "explanation": "Promoting a secondary failover group gives read-write access.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/account-replication-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/account-replication-intro#replication-groups-and-failover-groups",
           "evidence": "When a secondary failover group is promoted to become the primary failover group, read-write access is available."
         },
         {
           "text": "Available to every account, any edition",
           "answer": "left",
           "explanation": "Replication group replication is available to all accounts.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/account-replication-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/account-replication-intro#replicated-objects",
           "evidence": "Replication group replication is available to all accounts."
         },
         {
           "text": "Requires Business Critical Edition or higher",
           "answer": "right",
           "explanation": "Failover requires Business Critical or higher.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/account-replication-intro",
+          "source_url": "https://docs.snowflake.com/en/user-guide/account-replication-intro#replicated-objects",
           "evidence": "External volumes ✔ Failover group replication requires Business Critical Edition or higher."
         }
       ]
@@ -2268,7 +2268,7 @@
       "level": 2,
       "domain": 2,
       "stem": "What consistency do replication and failover groups give for objects on the target account?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/account-replication-intro",
+      "source_url": "https://docs.snowflake.com/en/user-guide/account-replication-intro#replication-groups-and-failover-groups",
       "evidence": "Replication and failover groups provide point-in-time consistency for the objects on the target account.",
       "verified_on": "2026-12-18",
       "pool": "session",
@@ -2352,7 +2352,7 @@
       "level": 2,
       "domain": 2,
       "stem": "A monthly credit quota should email admins at 80% and stop the warehouses at 100% without killing queries already running. Which action fills the gap?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/resource-monitors",
+      "source_url": "https://docs.snowflake.com/en/user-guide/resource-monitors#actions",
       "evidence": "Send a notification and suspend all assigned standard warehouses after all statements being executed by the warehouse(s) have completed.",
       "verified_on": "2026-12-18",
       "nodes": [
@@ -2460,21 +2460,21 @@
           "text": "A warehouse can be assigned to several resource monitors",
           "answer": "right",
           "explanation": "Each warehouse can only be assigned to one resource monitor.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/resource-monitors",
+          "source_url": "https://docs.snowflake.com/en/user-guide/resource-monitors#monitor-type",
           "evidence": "A warehouse monitor can have one or more warehouses assigned to it, but each warehouse can only be assigned to one resource monitor."
         },
         {
           "text": "Used credits reset monthly by default",
           "answer": "left",
           "explanation": "By default, used credits reset to 0 at the start of each calendar month.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/resource-monitors",
+          "source_url": "https://docs.snowflake.com/en/user-guide/resource-monitors#schedule",
           "evidence": "Schedule¶ The default schedule for a resource monitor specifies that it starts monitoring credit usage immediately and the used credits reset to 0 at the beginning of each calendar month (i.e. the start of the standard Snowflake billing cycle)."
         },
         {
           "text": "A monitor with no actions still suspends at 100%",
           "answer": "right",
           "explanation": "With no actions defined, nothing happens when the threshold is reached.",
-          "source_url": "https://docs.snowflake.com/en/user-guide/resource-monitors",
+          "source_url": "https://docs.snowflake.com/en/user-guide/resource-monitors#actions",
           "evidence": "Note A resource monitor must have at least one action defined; if no actions have been defined, nothing happens when the used credits reach the threshold."
         }
       ]
@@ -2528,7 +2528,7 @@
       "level": 2,
       "domain": 2,
       "stem": "Which resource monitor action cancels statements running on the warehouses when the threshold is hit?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/resource-monitors",
+      "source_url": "https://docs.snowflake.com/en/user-guide/resource-monitors#actions",
       "evidence": "Send a notification and suspend all assigned standard warehouses immediately, which cancels any statements being executed by the warehouses at the time.",
       "verified_on": "2026-12-18",
       "pool": "session",
@@ -2570,7 +2570,7 @@
       "level": 2,
       "domain": 2,
       "stem": "Do resource monitor limits include the daily 10% cloud services adjustment?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/resource-monitors",
+      "source_url": "https://docs.snowflake.com/en/user-guide/resource-monitors#credit-quota",
       "evidence": "Note Resource monitor limits do not take into account the daily 10% adjustment for cloud services.",
       "verified_on": "2026-12-18",
       "pool": "mock",
@@ -2612,7 +2612,7 @@
       "level": 2,
       "domain": 2,
       "stem": "A cost analyst needs warehouse credit usage for the past eight months, including warehouses that were since dropped. Which source fills the gap?",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/account-usage",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/account-usage#differences-between-account-usage-and-information-schema",
       "evidence": "Difference Account Usage Information Schema Includes dropped objects Yes No Latency of data From 45 minutes to 3 hours (varies by view) None Retention of historical data 1 year From 7 days to 6 months (varies by view/table function) Expand Show lessSee more For more details, see the following sections.",
       "verified_on": "2026-12-18",
       "nodes": [
@@ -2658,7 +2658,7 @@
       "level": 3,
       "domain": 2,
       "stem": "A job resumes an X-Small warehouse, runs a 20-second query, and suspends it; this repeats 30 times an hour. Costs look higher than 20 seconds per run. Why?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/cost-understanding-compute",
+      "source_url": "https://docs.snowflake.com/en/user-guide/cost-understanding-compute#virtual-warehouse-credit-usage",
       "evidence": "Each time a warehouse is started or resumed, the warehouse is billed for 1 minute’s worth of usage based on the hourly rate in the Snowflake Service Consumption Table.",
       "verified_on": "2026-12-18",
       "options": [
@@ -2701,7 +2701,7 @@
       "level": 2,
       "domain": 2,
       "stem": "Sort each property to the source it describes.",
-      "source_url": "https://docs.snowflake.com/en/sql-reference/account-usage",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/account-usage#data-latency",
       "evidence": "In contrast, views/table functions in the Snowflake Information Schema do not have any latency.",
       "verified_on": "2026-12-18",
       "duel": {
@@ -2713,28 +2713,28 @@
           "text": "Keeps historical usage data for 1 year",
           "answer": "left",
           "explanation": "Account Usage retention is 1 year (365 days).",
-          "source_url": "https://docs.snowflake.com/en/sql-reference/account-usage",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/account-usage#historical-data-retention",
           "evidence": "The retention period for these views is 1 year (365 days)."
         },
         {
           "text": "No latency: data is current when queried",
           "answer": "right",
           "explanation": "Information Schema views and table functions have no latency.",
-          "source_url": "https://docs.snowflake.com/en/sql-reference/account-usage",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/account-usage#data-latency",
           "evidence": "In contrast, views/table functions in the Snowflake Information Schema do not have any latency."
         },
         {
           "text": "Includes records for dropped objects",
           "answer": "left",
           "explanation": "Account usage views include records for dropped objects.",
-          "source_url": "https://docs.snowflake.com/en/sql-reference/account-usage",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/account-usage#dropped-object-records",
           "evidence": "Dropped object records¶ Account usage views include records for all objects that have been dropped."
         },
         {
           "text": "Retention of 7 days to 6 months, depending on the view",
           "answer": "right",
           "explanation": "Information Schema retention is much shorter.",
-          "source_url": "https://docs.snowflake.com/en/sql-reference/account-usage",
+          "source_url": "https://docs.snowflake.com/en/sql-reference/account-usage#historical-data-retention",
           "evidence": "In contrast, the corresponding views and table functions in the Snowflake Information Schema have much shorter retention periods, ranging from 7 days to 6 months, depending on the view."
         }
       ]
@@ -2746,7 +2746,7 @@
       "level": 1,
       "domain": 2,
       "stem": "A warehouse is resized from Small (2 credits/hour) to Medium (4 credits/hour). What is billed for the resize itself?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/cost-understanding-compute",
+      "source_url": "https://docs.snowflake.com/en/user-guide/cost-understanding-compute#virtual-warehouse-credit-usage",
       "evidence": "For example, if Small uses 2 credits/hour and Medium uses 4 credits/hour, resizing from Small to Medium results in billing charges for 1 minute’s worth of 2 additional credits.",
       "verified_on": "2026-12-18",
       "pool": "session",
@@ -2788,7 +2788,7 @@
       "level": 2,
       "domain": 2,
       "stem": "When is cloud services usage actually charged?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/cost-understanding-compute",
+      "source_url": "https://docs.snowflake.com/en/user-guide/cost-understanding-compute#understanding-billing-for-cloud-services-usage",
       "evidence": "Understanding billing for cloud services usage¶ Usage for cloud services is charged only if the daily consumption of cloud services exceeds 10% of the daily usage of virtual warehouses.",
       "verified_on": "2026-12-18",
       "pool": "session",
@@ -2830,7 +2830,7 @@
       "level": 1,
       "domain": 2,
       "stem": "How much more compute and credits per hour does each step up in warehouse size give?",
-      "source_url": "https://docs.snowflake.com/en/user-guide/cost-understanding-compute",
+      "source_url": "https://docs.snowflake.com/en/user-guide/cost-understanding-compute#virtual-warehouse-credit-usage",
       "evidence": "Each increase in size to the next larger warehouse approximately doubles the computing power and the number of credits billed per full hour that the warehouse runs.",
       "verified_on": "2026-12-18",
       "pool": "mock",

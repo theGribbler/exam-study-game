@@ -91,6 +91,7 @@ def main(argv=None, fetch=fetch_page):
     for item in load_items(content, set(args.stage), set(args.item)):
         for location, url, quote in quote_pairs(item):
             quotes += 1
+            url = url.split("#")[0] if url else url  # one download per page, whatever the anchor
             if url not in pages:
                 try:
                     raw = fetch(url)
