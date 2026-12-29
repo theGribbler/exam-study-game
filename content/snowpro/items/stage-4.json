@@ -261,6 +261,90 @@
       ]
     },
     {
+      "id": "s4-sf-query-profile-pressure-03",
+      "concept": "sf-query-profile",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 4,
+      "stem": "After enabling the query acceleration service, an admin sees small nonzero bytes_spilled_to_remote_storage on many queries in QUERY_HISTORY. What should they do?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-memory#recommendations",
+      "evidence": "don’t be concerned by a nonzero value for bytes_spilled_to_remote_storage in the QUERY_HISTORY view when QAS is enabled",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing; with QAS on, Snowflake writes a little data to remote storage for each eligible query",
+          "correct": true,
+          "explanation": "QAS writes a small amount to remote storage for each eligible query, so a nonzero value isn't a concern."
+        },
+        {
+          "id": "b",
+          "text": "Resize the warehouse up at once",
+          "correct": false,
+          "explanation": "That's for real memory spilling, not this.",
+          "ref": "Spilling"
+        },
+        {
+          "id": "c",
+          "text": "Disable QAS; it causes spilling",
+          "correct": false,
+          "explanation": "This is expected behavior, not harmful spilling.",
+          "ref": "Query acceleration service"
+        },
+        {
+          "id": "d",
+          "text": "Add a clustering key",
+          "correct": false,
+          "explanation": "Clustering affects pruning, not this value.",
+          "ref": "Clustering keys"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-query-profile-pressure-04",
+      "concept": "sf-query-profile",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 4,
+      "stem": "Query Profile shows a UnionAll followed by an Aggregate that removes duplicates, but the two inputs can never overlap. What should change?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity#union-without-all",
+      "evidence": "A common mistake is to use UNION when the UNION ALL semantics are sufficient.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use UNION ALL instead of UNION",
+          "correct": true,
+          "explanation": "UNION adds duplicate elimination; when UNION ALL is enough, it avoids that extra work."
+        },
+        {
+          "id": "b",
+          "text": "Use a larger warehouse",
+          "correct": false,
+          "explanation": "That pays for work the query doesn't need.",
+          "ref": "Virtual warehouse"
+        },
+        {
+          "id": "c",
+          "text": "Add DISTINCT to each input",
+          "correct": false,
+          "explanation": "That adds more deduplication.",
+          "ref": "DISTINCT"
+        },
+        {
+          "id": "d",
+          "text": "Turn on search optimization",
+          "correct": false,
+          "explanation": "That helps selective lookups, not deduplication.",
+          "ref": "Search optimization"
+        }
+      ]
+    },
+    {
       "id": "s4-sf-query-history-attribution-gap-01",
       "concept": "sf-query-history-attribution",
       "round_type": "architecture_gap",
@@ -511,6 +595,90 @@
           "correct": false,
           "explanation": "Streams track table changes.",
           "ref": "Stream"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-query-history-attribution-pressure-03",
+      "concept": "sf-query-history-attribution",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 4,
+      "stem": "The sales department uses warehouses in four accounts in the organization. The team wants one cost_center tag for chargeback in all four. How should the tag be set up?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/cost-attributing#setting-up-object-tags-for-cost-attribution",
+      "evidence": "and you make those tags available in other accounts through replication",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Create it in a key account (such as the organization account) and replicate it",
+          "correct": true,
+          "explanation": "For resources across accounts, create the tags in a key account and make them available through replication."
+        },
+        {
+          "id": "b",
+          "text": "Create a separate tag in each account",
+          "correct": false,
+          "explanation": "That splits one tag into four.",
+          "ref": "Object tagging"
+        },
+        {
+          "id": "c",
+          "text": "Use query tags instead",
+          "correct": false,
+          "explanation": "Query tags are for one shared app serving many teams.",
+          "ref": "Query tags"
+        },
+        {
+          "id": "d",
+          "text": "Tags can't span accounts, so use spreadsheets",
+          "correct": false,
+          "explanation": "Replication makes them available across accounts.",
+          "ref": "Replication"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-query-history-attribution-pressure-04",
+      "concept": "sf-query-history-attribution",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 4,
+      "stem": "Users from finance and sales run their own queries on one shared warehouse, with no shared application in between. How should cost be split by department?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/cost-attributing#types-of-cost-attribution-scenarios",
+      "evidence": "In this case, you use object tags to associate each user with a department.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tag each user with their department",
+          "correct": true,
+          "explanation": "For a warehouse shared by users, tag the users; query costs are attributed to them."
+        },
+        {
+          "id": "b",
+          "text": "Tag the warehouse with both departments",
+          "correct": false,
+          "explanation": "One warehouse tag can't split shared usage.",
+          "ref": "Object tagging"
+        },
+        {
+          "id": "c",
+          "text": "Set a query tag in the application",
+          "correct": false,
+          "explanation": "There's no shared app; users run their own queries.",
+          "ref": "Query tags"
+        },
+        {
+          "id": "d",
+          "text": "Split the bill 50/50",
+          "correct": false,
+          "explanation": "Usage-based attribution is possible.",
+          "ref": "Cost attribution"
         }
       ]
     },
@@ -2316,6 +2484,132 @@
           "correct": false,
           "explanation": "Any running warehouse has a cache.",
           "ref": "Warehouse cache"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-warehouse-metadata-cache-pressure-03",
+      "concept": "sf-warehouse-metadata-cache",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 4,
+      "stem": "A warehouse runs one report query every 30 minutes, and auto-suspend is 10 minutes to keep the cache warm. What's the problem?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-cache#cost-considerations",
+      "evidence": "if a warehouse executes a query every 30 minutes, it does not make sense to set the auto-suspend setting to 10 minutes",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "It idles and burns credits but suspends before the next query, so the cache is lost anyway",
+          "correct": true,
+          "explanation": "With queries every 30 minutes, a 10-minute auto-suspend costs idle credits without keeping the cache."
+        },
+        {
+          "id": "b",
+          "text": "Nothing; 10 minutes is the BI recommendation",
+          "correct": false,
+          "explanation": "That guideline is for frequent, similar queries.",
+          "ref": "Auto-suspend"
+        },
+        {
+          "id": "c",
+          "text": "Auto-suspend should be immediate for BI",
+          "correct": false,
+          "explanation": "Immediate suspension is recommended for tasks.",
+          "ref": "Auto-suspend"
+        },
+        {
+          "id": "d",
+          "text": "The cache survives suspension, so no harm",
+          "correct": false,
+          "explanation": "The cache is dropped when the warehouse suspends.",
+          "ref": "Warehouse cache"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-warehouse-metadata-cache-pressure-04",
+      "concept": "sf-warehouse-metadata-cache",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 4,
+      "stem": "A warehouse runs only scheduled tasks. What auto-suspend does Snowflake recommend?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-cache#about-the-cache-and-auto-suspension",
+      "evidence": "For tasks, Snowflake recommends immediate suspension.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Immediate suspension",
+          "correct": true,
+          "explanation": "For tasks, Snowflake recommends immediate suspension."
+        },
+        {
+          "id": "b",
+          "text": "About 5 minutes",
+          "correct": false,
+          "explanation": "That's for ad hoc DevOps, DataOps and data science work.",
+          "ref": "Auto-suspend"
+        },
+        {
+          "id": "c",
+          "text": "At least 10 minutes",
+          "correct": false,
+          "explanation": "That's for BI query warehouses.",
+          "ref": "Auto-suspend"
+        },
+        {
+          "id": "d",
+          "text": "Never suspend",
+          "correct": false,
+          "explanation": "That burns credits between task runs.",
+          "ref": "Auto-suspend"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-warehouse-metadata-cache-pressure-05",
+      "concept": "sf-warehouse-metadata-cache",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 4,
+      "stem": "A BI warehouse runs frequent, similar queries, but percentage_scanned_from_cache is low. What does Snowflake suggest?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-cache#finding-data-scanned-from-cache",
+      "evidence": "If you have queries that can benefit from scanning data from the cache (e.g. frequent, similar queries) and the percentage of data scanned from cache is low, you might see a performance boost by optimizing the cache.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Optimize the cache, for example a longer auto-suspend so it isn't dropped",
+          "correct": true,
+          "explanation": "When similar queries scan little from cache, optimizing the cache, such as keeping the warehouse up longer, can help."
+        },
+        {
+          "id": "b",
+          "text": "Turn off the result cache",
+          "correct": false,
+          "explanation": "That's a different cache and wouldn't help.",
+          "ref": "Result cache"
+        },
+        {
+          "id": "c",
+          "text": "Use a smaller warehouse",
+          "correct": false,
+          "explanation": "Size isn't why the cache is cold.",
+          "ref": "Virtual warehouse"
+        },
+        {
+          "id": "d",
+          "text": "Add a clustering key",
+          "correct": false,
+          "explanation": "Clustering affects pruning, not cache hits.",
+          "ref": "Clustering keys"
         }
       ]
     },

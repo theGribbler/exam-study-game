@@ -304,6 +304,132 @@
       ]
     },
     {
+      "id": "s1-sf-architecture-layers-pressure-03",
+      "concept": "sf-architecture-layers",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 1,
+      "stem": "A company keeps a data lake in its own S3 buckets that other engines also read. It wants Snowflake table performance and SQL semantics without moving the data into Snowflake storage. What fits?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts#apache-iceberg-tables",
+      "evidence": "Apache Iceberg™ tables for Snowflake combine the performance and query semantics of typical Snowflake tables with external cloud storage that you manage.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Apache Iceberg tables",
+          "correct": true,
+          "explanation": "Iceberg tables combine Snowflake table performance and semantics with external cloud storage that you manage."
+        },
+        {
+          "id": "b",
+          "text": "Standard Snowflake tables",
+          "correct": false,
+          "explanation": "Their data lives in Snowflake-managed storage.",
+          "ref": "Snowflake tables"
+        },
+        {
+          "id": "c",
+          "text": "Hybrid tables",
+          "correct": false,
+          "explanation": "Those are for low-latency row operations, stored in Snowflake.",
+          "ref": "Hybrid tables"
+        },
+        {
+          "id": "d",
+          "text": "A larger virtual warehouse",
+          "correct": false,
+          "explanation": "Compute doesn't change where data is stored.",
+          "ref": "Virtual warehouse"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-architecture-layers-pressure-04",
+      "concept": "sf-architecture-layers",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 1,
+      "stem": "An application needs fast single-row reads and writes with row locking and enforced unique constraints, inside Snowflake. Which table type fits?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts#hybrid-tables",
+      "evidence": "Hybrid tables are optimized for low latency and high throughput by using index-based random reads and writes.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hybrid tables",
+          "correct": true,
+          "explanation": "Hybrid tables use index-based random reads and writes for low latency, with row locking and enforced constraints."
+        },
+        {
+          "id": "b",
+          "text": "Standard tables with a clustering key",
+          "correct": false,
+          "explanation": "Clustering helps large scans, not single-row operations.",
+          "ref": "Clustering keys"
+        },
+        {
+          "id": "c",
+          "text": "Iceberg tables",
+          "correct": false,
+          "explanation": "Those keep data in external storage for lake use cases.",
+          "ref": "Iceberg tables"
+        },
+        {
+          "id": "d",
+          "text": "Transient tables",
+          "correct": false,
+          "explanation": "Transient affects Fail-safe, not row-level latency.",
+          "ref": "Transient tables"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-architecture-layers-pressure-05",
+      "concept": "sf-architecture-layers",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 1,
+      "stem": "A regulator asks whether the company can run Snowflake on servers in its own data center. What is the answer?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts#data-platform-as-a-self-managed-service",
+      "evidence": "You can’t install and run Snowflake locally or on private cloud infrastructures, whether on-premises or hosted.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No; Snowflake runs only on public cloud infrastructure",
+          "correct": true,
+          "explanation": "Snowflake can't be installed locally or on private infrastructure, on-premises or hosted."
+        },
+        {
+          "id": "b",
+          "text": "Yes, with the Business Critical edition",
+          "correct": false,
+          "explanation": "No edition runs on-premises.",
+          "ref": "Snowflake editions"
+        },
+        {
+          "id": "c",
+          "text": "Yes, as a virtual private cloud install",
+          "correct": false,
+          "explanation": "Private cloud infrastructure isn't supported either.",
+          "ref": "Virtual Private Snowflake"
+        },
+        {
+          "id": "d",
+          "text": "Yes, but only the compute layer",
+          "correct": false,
+          "explanation": "No layer runs on your own servers.",
+          "ref": "Snowflake architecture"
+        }
+      ]
+    },
+    {
       "id": "s1-sf-editions-gap-01",
       "concept": "sf-editions",
       "round_type": "architecture_gap",
@@ -1048,6 +1174,132 @@
           "correct": false,
           "explanation": "Snowsight is the full web interface for working with data.",
           "ref": "Snowsight"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-interfaces-pressure-03",
+      "concept": "sf-interfaces",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 1,
+      "stem": "A GitHub Actions job must run Snowflake CLI deployments, and security forbids storing a Snowflake password or private key in the pipeline. The job can get an OIDC token. What should it use?",
+      "source_url": "https://docs.snowflake.com/en/developer-guide/snowflake-cli#get-started",
+      "evidence": "In CI/CD or a script: Connect with OIDC and workload identity federation if your job can obtain an OIDC token.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "OIDC with workload identity federation",
+          "correct": true,
+          "explanation": "For CI/CD, Snowflake CLI connects with OIDC and workload identity federation when the job can obtain an OIDC token."
+        },
+        {
+          "id": "b",
+          "text": "A password saved as a repository secret",
+          "correct": false,
+          "explanation": "That still stores a password, which security forbids.",
+          "ref": "Password authentication"
+        },
+        {
+          "id": "c",
+          "text": "snow auth login in the pipeline",
+          "correct": false,
+          "explanation": "That interactive sign-in is for your terminal, not an unattended job.",
+          "ref": "Snowflake CLI"
+        },
+        {
+          "id": "d",
+          "text": "SnowSQL instead of Snowflake CLI",
+          "correct": false,
+          "explanation": "SnowSQL is legacy, and changing clients doesn't remove the stored credential.",
+          "ref": "SnowSQL"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-interfaces-pressure-04",
+      "concept": "sf-interfaces",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 1,
+      "stem": "A developer points the VS Code extension at their existing SnowSQL config file, which also sets custom output formatting. What does the extension take from that file?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/vscode-ext#use-the-vs-code-extension-with-snowsql-configuration-files",
+      "evidence": "Only connection configuration values are used. Other SnowSQL configuration values are ignored.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the connection settings; everything else is ignored",
+          "correct": true,
+          "explanation": "The extension uses only connection configuration values from a SnowSQL file and ignores the rest."
+        },
+        {
+          "id": "b",
+          "text": "Every setting, including output formatting",
+          "correct": false,
+          "explanation": "Non-connection values are ignored.",
+          "ref": "SnowSQL configuration"
+        },
+        {
+          "id": "c",
+          "text": "Nothing; the extension can't read SnowSQL files",
+          "correct": false,
+          "explanation": "It can load connections from SnowSQL configuration files.",
+          "ref": "VS Code extension"
+        },
+        {
+          "id": "d",
+          "text": "The settings, but only after converting the file to config.toml",
+          "correct": false,
+          "explanation": "It reads the SnowSQL file directly from the Snowsql Config Path setting.",
+          "ref": "Snowflake CLI config.toml"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-interfaces-pressure-05",
+      "concept": "sf-interfaces",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 1,
+      "stem": "A contractor sends a Snowflake CLI project folder and asks you to run its deploy command against production. Why should you review it first?",
+      "source_url": "https://docs.snowflake.com/en/developer-guide/snowflake-cli#security-considerations",
+      "evidence": "Some Snowflake CLI commands execute code from your project directory, including subdirectories, or fetch and execute content from remote URLs.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Some CLI commands run code from the project folder or fetch and run remote content",
+          "correct": true,
+          "explanation": "Snowflake CLI can execute code from the project directory or remote URLs, so only run projects you trust."
+        },
+        {
+          "id": "b",
+          "text": "The CLI uploads your credentials into the project folder",
+          "correct": false,
+          "explanation": "The risk is code it runs, not credentials it writes.",
+          "ref": "Snowflake CLI"
+        },
+        {
+          "id": "c",
+          "text": "Deploy commands can't run against production",
+          "correct": false,
+          "explanation": "They can; that's why trust matters.",
+          "ref": "Snowflake CLI"
+        },
+        {
+          "id": "d",
+          "text": "Projects only work in the account that created them",
+          "correct": false,
+          "explanation": "Projects aren't tied to one account.",
+          "ref": "Project templates"
         }
       ]
     },
@@ -3521,6 +3773,132 @@
       ]
     },
     {
+      "id": "s1-sf-micro-partitions-pressure-03",
+      "concept": "sf-micro-partitions",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 1,
+      "stem": "A query filters with WHERE order_date = (SELECT MAX(order_date) FROM orders) and scans almost every micro-partition. Why?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions#query-pruning",
+      "evidence": "Snowflake does not prune micro-partitions based on a predicate with a subquery, even if the subquery results in a constant.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Snowflake doesn't prune on a predicate with a subquery, even if it returns a constant",
+          "correct": true,
+          "explanation": "Pruning doesn't apply to subquery predicates, even constant ones, so the query scans more partitions."
+        },
+        {
+          "id": "b",
+          "text": "The table needs to be re-partitioned by date",
+          "correct": false,
+          "explanation": "Micro-partitions are automatic; you don't re-partition.",
+          "ref": "Micro-partitions"
+        },
+        {
+          "id": "c",
+          "text": "MAX can't use metadata",
+          "correct": false,
+          "explanation": "The issue is the subquery predicate, not MAX.",
+          "ref": "Pruning"
+        },
+        {
+          "id": "d",
+          "text": "The warehouse is too small to prune",
+          "correct": false,
+          "explanation": "Pruning doesn't depend on warehouse size.",
+          "ref": "Virtual warehouse"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-micro-partitions-pressure-04",
+      "concept": "sf-micro-partitions",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 1,
+      "stem": "A team drops a huge unused column to cut storage right away. What happens to that column's data at the time of the drop?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions#dropping-a-column-in-a-table",
+      "evidence": "When a column in a table is dropped, the micro-partitions that contain the data for the dropped column are not re-written when the drop statement is executed. The data in the dropped column remains in storage.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "It stays in storage; the micro-partitions aren't rewritten",
+          "correct": true,
+          "explanation": "Dropping a column doesn't rewrite micro-partitions, so its data remains in storage."
+        },
+        {
+          "id": "b",
+          "text": "It's removed immediately and storage drops",
+          "correct": false,
+          "explanation": "The partitions aren't rewritten when you drop it.",
+          "ref": "Micro-partitions"
+        },
+        {
+          "id": "c",
+          "text": "It moves to Fail-safe right away",
+          "correct": false,
+          "explanation": "The data stays in place in the partitions.",
+          "ref": "Fail-safe"
+        },
+        {
+          "id": "d",
+          "text": "The drop fails until the table is reclustered",
+          "correct": false,
+          "explanation": "The drop succeeds.",
+          "ref": "Clustering"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-micro-partitions-pressure-05",
+      "concept": "sf-micro-partitions",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 1,
+      "stem": "A large table's clustering depth looks high, but every query on it meets its targets. Should the team define a clustering key?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions#clustering-depth",
+      "evidence": "If queries on a table are performing as needed or expected, the table is likely well-clustered.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No; queries performing as expected suggest it's likely well-clustered",
+          "correct": true,
+          "explanation": "Query performance is the best indicator; if queries perform as needed, the table is likely well-clustered."
+        },
+        {
+          "id": "b",
+          "text": "Yes; depth above 1 always needs a clustering key",
+          "correct": false,
+          "explanation": "Depth isn't an absolute measure.",
+          "ref": "Clustering depth"
+        },
+        {
+          "id": "c",
+          "text": "Yes; reaching a constant state is required",
+          "correct": false,
+          "explanation": "A constant state is neither likely nor required.",
+          "ref": "Clustering depth"
+        },
+        {
+          "id": "d",
+          "text": "No; clustering keys only work on hybrid tables",
+          "correct": false,
+          "explanation": "Hybrid tables don't support clustering keys.",
+          "ref": "Hybrid tables"
+        }
+      ]
+    },
+    {
       "id": "s1-sf-table-types-gap-01",
       "concept": "sf-table-types",
       "round_type": "architecture_gap",
@@ -4669,6 +5047,132 @@
           "correct": false,
           "explanation": "Cortex Analyst answers business questions over structured data.",
           "ref": "Cortex Analyst"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-cortex-ai-pressure-03",
+      "concept": "sf-cortex-ai",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 1,
+      "stem": "A customer-facing app needs an LLM answer in real time for each user request, where latency matters. What does Snowflake recommend over calling AI functions in SQL?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql#performance-considerations",
+      "evidence": "For more interactive use cases where latency is important, use the REST API.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The REST API, such as the Complete API",
+          "correct": true,
+          "explanation": "AI Functions are optimized for throughput; for interactive, latency-sensitive use, Snowflake recommends the REST API."
+        },
+        {
+          "id": "b",
+          "text": "A batch job running AI_COMPLETE over a table every hour",
+          "correct": false,
+          "explanation": "Batch suits throughput, not real-time answers.",
+          "ref": "AI Functions"
+        },
+        {
+          "id": "c",
+          "text": "AI_AGG over the request log",
+          "correct": false,
+          "explanation": "AI_AGG aggregates rows; it isn't an interactive endpoint.",
+          "ref": "AI_AGG"
+        },
+        {
+          "id": "d",
+          "text": "Cortex Search",
+          "correct": false,
+          "explanation": "Search retrieves documents; it doesn't generate the answer.",
+          "ref": "Cortex Search"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-cortex-ai-pressure-04",
+      "concept": "sf-cortex-ai",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 1,
+      "stem": "An analyst's role gets a privilege error when calling AI_SENTIMENT. What does the role need?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql#available-functions",
+      "evidence": "your role needs the USE AI FUNCTIONS account-level privilege and one of the CORTEX_USER or AI_FUNCTIONS_USER database roles",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "USE AI FUNCTIONS on the account, plus CORTEX_USER or AI_FUNCTIONS_USER",
+          "correct": true,
+          "explanation": "Calling AI Functions needs the USE AI FUNCTIONS account privilege and one of those database roles."
+        },
+        {
+          "id": "b",
+          "text": "OWNERSHIP of the table being analyzed",
+          "correct": false,
+          "explanation": "SELECT on the data plus the AI privileges is enough.",
+          "ref": "OWNERSHIP privilege"
+        },
+        {
+          "id": "c",
+          "text": "ACCOUNTADMIN as the active role",
+          "correct": false,
+          "explanation": "A specific privilege and database role are what's needed.",
+          "ref": "ACCOUNTADMIN"
+        },
+        {
+          "id": "d",
+          "text": "A Cortex Search service",
+          "correct": false,
+          "explanation": "AI functions don't need a search service.",
+          "ref": "Cortex Search"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-cortex-ai-pressure-05",
+      "concept": "sf-cortex-ai",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 1,
+      "stem": "Product wants one set of themes across 200,000 support tickets in a column, far more text than any model's context window. Which function fits?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql#cortex-ai-functions",
+      "evidence": "Aggregates a text column and returns insights across multiple rows based on a user-defined prompt.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "AI_AGG",
+          "correct": true,
+          "explanation": "AI_AGG returns insights across many rows from a prompt, and isn't subject to context window limits."
+        },
+        {
+          "id": "b",
+          "text": "AI_SENTIMENT on each row",
+          "correct": false,
+          "explanation": "That scores rows one at a time without combined themes.",
+          "ref": "AI_SENTIMENT"
+        },
+        {
+          "id": "c",
+          "text": "AI_COMPLETE on all the text joined together",
+          "correct": false,
+          "explanation": "That would exceed the context window.",
+          "ref": "AI_COMPLETE"
+        },
+        {
+          "id": "d",
+          "text": "AI_CLASSIFY into fixed categories",
+          "correct": false,
+          "explanation": "Classifying needs categories set in advance and doesn't summarize themes.",
+          "ref": "AI_CLASSIFY"
         }
       ]
     },

@@ -261,6 +261,132 @@
       ]
     },
     {
+      "id": "s2-sf-access-control-model-pressure-03",
+      "concept": "sf-access-control-model",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 2,
+      "stem": "A team creates a custom role that owns its databases but never grants it to SYSADMIN. Later, system administrators can't manage those objects. Why?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#custom-roles",
+      "evidence": "Conversely, if a custom role is not assigned to SYSADMIN through a role hierarchy, the system administrators cannot manage the objects owned by the role.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The role isn't in SYSADMIN's hierarchy, so SYSADMIN doesn't inherit its privileges",
+          "correct": true,
+          "explanation": "If a custom role isn't assigned to SYSADMIN, system administrators can't manage objects that role owns."
+        },
+        {
+          "id": "b",
+          "text": "Custom roles can't own databases",
+          "correct": false,
+          "explanation": "They can; the issue is the hierarchy.",
+          "ref": "Custom roles"
+        },
+        {
+          "id": "c",
+          "text": "SYSADMIN can only manage warehouses",
+          "correct": false,
+          "explanation": "SYSADMIN manages objects owned by roles under it.",
+          "ref": "SYSADMIN"
+        },
+        {
+          "id": "d",
+          "text": "The objects need a managed access schema",
+          "correct": false,
+          "explanation": "That changes who grants, not SYSADMIN's reach.",
+          "ref": "Managed access schema"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-access-control-model-pressure-04",
+      "concept": "sf-access-control-model",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 2,
+      "stem": "A data owner creates a database role with SELECT on all tables in one database. A user tries USE ROLE with that database role and it fails. What should the admin do?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#types-of-roles",
+      "evidence": "Grant database roles to account roles, which can be activated in a session.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Grant the database role to an account role the user can activate",
+          "correct": true,
+          "explanation": "Database roles can't be activated in a session; grant them to account roles."
+        },
+        {
+          "id": "b",
+          "text": "Grant the database role directly to the user and retry",
+          "correct": false,
+          "explanation": "Database roles still can't be activated directly.",
+          "ref": "Database roles"
+        },
+        {
+          "id": "c",
+          "text": "Recreate it as a schema role",
+          "correct": false,
+          "explanation": "There's no schema role type.",
+          "ref": "Database roles"
+        },
+        {
+          "id": "d",
+          "text": "Use SECURITYADMIN to activate it",
+          "correct": false,
+          "explanation": "No role can activate a database role directly in a session.",
+          "ref": "SECURITYADMIN"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-access-control-model-pressure-05",
+      "concept": "sf-access-control-model",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 2,
+      "stem": "A user holds two account roles, each granting SELECT on a different table, and needs to join both tables in one query without switching roles. What allows this?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#active-roles",
+      "evidence": "Both the primary role and any secondary roles can be activated in a user session.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Activating the second role as a secondary role (USE SECONDARY ROLES)",
+          "correct": true,
+          "explanation": "Primary and secondary roles are active together, so privileges from both apply in one session."
+        },
+        {
+          "id": "b",
+          "text": "Running USE ROLE twice",
+          "correct": false,
+          "explanation": "Each USE ROLE replaces the primary role.",
+          "ref": "USE ROLE"
+        },
+        {
+          "id": "c",
+          "text": "Granting both tables to PUBLIC",
+          "correct": false,
+          "explanation": "That opens access to everyone.",
+          "ref": "PUBLIC role"
+        },
+        {
+          "id": "d",
+          "text": "It isn't possible; one role per session",
+          "correct": false,
+          "explanation": "Secondary roles allow more than one.",
+          "ref": "Secondary roles"
+        }
+      ]
+    },
+    {
       "id": "s2-sf-system-defined-roles-gap-01",
       "concept": "sf-system-defined-roles",
       "round_type": "architecture_gap",
@@ -1681,6 +1807,132 @@
       ]
     },
     {
+      "id": "s2-sf-authentication-pressure-03",
+      "concept": "sf-authentication",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 2,
+      "stem": "Security wants every account to use MFA, including a nightly ETL service user that currently has a password. What's right for the service user?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-mfa",
+      "evidence": "MFA is intended for human users who authenticate with a password. Service users must use another form of authentication.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Move it to another method, such as key-pair authentication",
+          "correct": true,
+          "explanation": "MFA is for human password users; service users must use another form of authentication."
+        },
+        {
+          "id": "b",
+          "text": "Enroll it in MFA with an authenticator app",
+          "correct": false,
+          "explanation": "MFA isn't meant for service users.",
+          "ref": "MFA"
+        },
+        {
+          "id": "c",
+          "text": "Enroll it in Duo push",
+          "correct": false,
+          "explanation": "No one can approve a push for a nightly job.",
+          "ref": "MFA methods"
+        },
+        {
+          "id": "d",
+          "text": "Keep the password and exempt it",
+          "correct": false,
+          "explanation": "Service users should move off passwords, not keep them.",
+          "ref": "Password authentication"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-authentication-pressure-04",
+      "concept": "sf-authentication",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 2,
+      "stem": "Employees sign in through SSO, and the IdP's MFA is considered weak. Security wants Snowflake MFA as well, after SSO. What should the admin do?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-mfa#requiring-mfa-for-single-sign-on-authentication",
+      "evidence": "you use an authentication policy to require SSO users to use Snowflake MFA",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Set an authentication policy that requires Snowflake MFA after SSO",
+          "correct": true,
+          "explanation": "An authentication policy can require SSO users to use Snowflake MFA after the IdP."
+        },
+        {
+          "id": "b",
+          "text": "Nothing; Snowflake already requires MFA after SSO",
+          "correct": false,
+          "explanation": "By default it relies on the IdP.",
+          "ref": "SSO"
+        },
+        {
+          "id": "c",
+          "text": "Turn off SSO and use passwords with MFA",
+          "correct": false,
+          "explanation": "SSO can stay; a policy adds MFA.",
+          "ref": "Federated authentication"
+        },
+        {
+          "id": "d",
+          "text": "Create a network policy",
+          "correct": false,
+          "explanation": "Network policies limit IP addresses, not authentication factors.",
+          "ref": "Network policies"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-authentication-pressure-05",
+      "concept": "sf-authentication",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 2,
+      "stem": "Security bans Duo as a second factor but allows passkeys and authenticator apps. How is this enforced?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-mfa#restricting-which-mfa-methods-are-available",
+      "evidence": "As an administrator, you can use an authentication policy to control which MFA methods can be",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "An authentication policy that allows only PASSKEY and TOTP",
+          "correct": true,
+          "explanation": "Authentication policies control which MFA methods users may use."
+        },
+        {
+          "id": "b",
+          "text": "A network policy blocking Duo's servers",
+          "correct": false,
+          "explanation": "MFA methods are controlled by authentication policy.",
+          "ref": "Network policies"
+        },
+        {
+          "id": "c",
+          "text": "Ask users to unenroll from Duo",
+          "correct": false,
+          "explanation": "A policy enforces it; users with Duo are re-prompted.",
+          "ref": "MFA"
+        },
+        {
+          "id": "d",
+          "text": "A password policy",
+          "correct": false,
+          "explanation": "Password policies govern passwords, not MFA methods.",
+          "ref": "Password policy"
+        }
+      ]
+    },
+    {
       "id": "s2-sf-masking-row-access-gap-01",
       "concept": "sf-masking-row-access",
       "round_type": "architecture_gap",
@@ -1937,6 +2189,132 @@
           "correct": false,
           "explanation": "Masking policies attach to columns, not users.",
           "ref": "User properties"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-masking-row-access-pressure-03",
+      "concept": "sf-masking-row-access",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 2,
+      "stem": "A row access policy looks up a mapping table. Analysts who query the protected table have no privileges on the mapping table. Does the policy still work?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-row-intro#how-does-a-row-access-policy-work",
+      "evidence": "Snowflake evaluates the policy expression by using the role of the policy owner",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes; the policy runs with the policy owner's role",
+          "correct": true,
+          "explanation": "Snowflake evaluates the policy with the policy owner's role, so analysts need no access to the mapping table."
+        },
+        {
+          "id": "b",
+          "text": "No; analysts need SELECT on the mapping table",
+          "correct": false,
+          "explanation": "The query operator doesn't need access to it.",
+          "ref": "Mapping table"
+        },
+        {
+          "id": "c",
+          "text": "No; mapping tables require a secure view",
+          "correct": false,
+          "explanation": "Policies reference mapping tables directly.",
+          "ref": "Secure views"
+        },
+        {
+          "id": "d",
+          "text": "Only if the mapping table is in the same schema",
+          "correct": false,
+          "explanation": "Location doesn't matter for this.",
+          "ref": "Row access policy"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-masking-row-access-pressure-04",
+      "concept": "sf-masking-row-access",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 2,
+      "stem": "A row access policy needs new logic, and the table must never be unprotected, not even for a moment. What's the approach?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-row-intro#how-does-a-row-access-policy-work",
+      "evidence": "a table or view that is protected by a row access policy remains protected while the policy expression is being updated",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Update the policy's expression in place",
+          "correct": true,
+          "explanation": "Changing the expression doesn't require dropping the policy, and the table stays protected."
+        },
+        {
+          "id": "b",
+          "text": "Drop the policy, create a new one, and reattach it",
+          "correct": false,
+          "explanation": "That leaves a gap with no protection.",
+          "ref": "Row access policy"
+        },
+        {
+          "id": "c",
+          "text": "Copy the table, protect the copy, and swap",
+          "correct": false,
+          "explanation": "Unnecessary, since the policy can be updated in place.",
+          "ref": "Cloning"
+        },
+        {
+          "id": "d",
+          "text": "Revoke all access during the change",
+          "correct": false,
+          "explanation": "Not needed, since the table stays protected.",
+          "ref": "Access control"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-masking-row-access-pressure-05",
+      "concept": "sf-masking-row-access",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 2,
+      "stem": "Governance wants account administrators to be unable to see customers' SSNs during routine work. Can a masking policy do this?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-column-ddm-intro#dynamic-data-masking-benefits",
+      "evidence": "can prohibit privileged users with the ACCOUNTADMIN or SECURITYADMIN role from unnecessarily viewing data",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes; masking can hide data even from ACCOUNTADMIN or SECURITYADMIN",
+          "correct": true,
+          "explanation": "Dynamic Data Masking can stop privileged roles from unnecessarily viewing data."
+        },
+        {
+          "id": "b",
+          "text": "No; ACCOUNTADMIN always sees plain text",
+          "correct": false,
+          "explanation": "Masking policies can apply to privileged roles too.",
+          "ref": "ACCOUNTADMIN"
+        },
+        {
+          "id": "c",
+          "text": "Only with a row access policy",
+          "correct": false,
+          "explanation": "Row policies hide rows, not column values.",
+          "ref": "Row access policy"
+        },
+        {
+          "id": "d",
+          "text": "Only by encrypting the column with a customer key",
+          "correct": false,
+          "explanation": "Masking does this at query time.",
+          "ref": "Tri-Secret Secure"
         }
       ]
     },
@@ -2972,6 +3350,132 @@
           "correct": false,
           "explanation": "Warehouses don't provide failover.",
           "ref": "Multi-cluster warehouse"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-replication-failover-pressure-03",
+      "concept": "sf-replication-failover",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 2,
+      "stem": "A Standard edition account wants to replicate users, roles and warehouses to another region and fail over during an outage. What's needed?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/account-replication-intro",
+      "evidence": "Replication of other account objects & failover/failback require Business Critical Edition (or higher).",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Business Critical Edition or higher",
+          "correct": true,
+          "explanation": "Replicating account objects beyond databases and shares, and failover/failback, require Business Critical or higher."
+        },
+        {
+          "id": "b",
+          "text": "Nothing; replication is available to all accounts",
+          "correct": false,
+          "explanation": "Only database and share replication is.",
+          "ref": "Database replication"
+        },
+        {
+          "id": "c",
+          "text": "Enterprise Edition",
+          "correct": false,
+          "explanation": "Business Critical is the minimum here.",
+          "ref": "Snowflake editions"
+        },
+        {
+          "id": "d",
+          "text": "A storage integration in the target account",
+          "correct": false,
+          "explanation": "Edition is the requirement, not an integration.",
+          "ref": "Storage integration"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-replication-failover-pressure-04",
+      "concept": "sf-replication-failover",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 2,
+      "stem": "A primary account consumes a provider's data through an inbound share. After failover to the secondary account, will that shared data be there?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/account-replication-intro#replicated-objects",
+      "evidence": "Replication of inbound shares (shares from providers) is not supported.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No; inbound shares from providers aren't replicated",
+          "correct": true,
+          "explanation": "Inbound shares aren't replicated, so the provider must share with the target account separately."
+        },
+        {
+          "id": "b",
+          "text": "Yes; shares replicate with the failover group",
+          "correct": false,
+          "explanation": "Outbound shares can, inbound can't.",
+          "ref": "Share replication"
+        },
+        {
+          "id": "c",
+          "text": "Yes, if the share's database is in a replication group",
+          "correct": false,
+          "explanation": "You can't replicate an inbound share.",
+          "ref": "Replication group"
+        },
+        {
+          "id": "d",
+          "text": "Only on Business Critical",
+          "correct": false,
+          "explanation": "Inbound shares aren't replicated on any edition.",
+          "ref": "Snowflake editions"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-replication-failover-pressure-05",
+      "concept": "sf-replication-failover",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 2,
+      "stem": "A database has 20 schemas, but only 2 hold data the disaster recovery plan covers. How can only those 2 be replicated?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/account-replication-intro#replicated-database-objects",
+      "evidence": "If you use failover groups, you can choose which schemas within a database are replicated.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use a failover group with schema-level replication",
+          "correct": true,
+          "explanation": "With failover groups, you can choose which schemas in a database are replicated."
+        },
+        {
+          "id": "b",
+          "text": "Use database replication with a schema filter",
+          "correct": false,
+          "explanation": "Schema choice is a failover group feature.",
+          "ref": "Database replication"
+        },
+        {
+          "id": "c",
+          "text": "Clone the 2 schemas to a new database and replicate it",
+          "correct": false,
+          "explanation": "Workable, but failover groups support it directly.",
+          "ref": "Cloning"
+        },
+        {
+          "id": "d",
+          "text": "It isn't possible; all schemas always replicate",
+          "correct": false,
+          "explanation": "That's only the default.",
+          "ref": "Replication"
         }
       ]
     },

@@ -261,6 +261,132 @@
       ]
     },
     {
+      "id": "s3-sf-file-formats-pressure-03",
+      "concept": "sf-file-formats",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 3,
+      "stem": "A team plans to load one 150 GB file in a single COPY. Apart from poor parallelism, what risk does Snowflake call out?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-considerations-prepare#general-file-sizing-recommendations",
+      "evidence": "if a data loading operation continues beyond the maximum allowed duration of 24 hours, it could be aborted without any portion of the file being committed",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "A load running past 24 hours can be aborted with nothing committed",
+          "correct": true,
+          "explanation": "Loads past the 24-hour maximum can be aborted without committing any of the file."
+        },
+        {
+          "id": "b",
+          "text": "Files over 100 GB are rejected at once",
+          "correct": false,
+          "explanation": "They're not recommended, but not rejected.",
+          "ref": "File sizing"
+        },
+        {
+          "id": "c",
+          "text": "The file is silently split and loaded twice",
+          "correct": false,
+          "explanation": "Snowflake doesn't split staged files for you.",
+          "ref": "File sizing"
+        },
+        {
+          "id": "d",
+          "text": "It loads, but only into a VARIANT column",
+          "correct": false,
+          "explanation": "File size doesn't change the target type.",
+          "ref": "VARIANT"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-file-formats-pressure-04",
+      "concept": "sf-file-formats",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 3,
+      "stem": "A team loads 2 GB uncompressed RFC 4180 CSV files with MULTI_LINE = FALSE, COMPRESSION = NONE and ON_ERROR = SKIP_FILE. Parallel scanning of each file isn't used. Which change enables it?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-considerations-prepare#general-file-sizing-recommendations",
+      "evidence": "Snowflake supports parallel scanning of these CSV files when MULTI_LINE is set to FALSE, COMPRESSION is set to NONE, and ON_ERROR is set to ABORT_STATEMENT or CONTINUE.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Set ON_ERROR to ABORT_STATEMENT or CONTINUE",
+          "correct": true,
+          "explanation": "Parallel scanning of large CSVs needs ON_ERROR ABORT_STATEMENT or CONTINUE, plus the other two settings they already have."
+        },
+        {
+          "id": "b",
+          "text": "Compress the files with gzip",
+          "correct": false,
+          "explanation": "Parallel scanning needs COMPRESSION = NONE.",
+          "ref": "COMPRESSION"
+        },
+        {
+          "id": "c",
+          "text": "Set MULTI_LINE = TRUE",
+          "correct": false,
+          "explanation": "It must be FALSE.",
+          "ref": "MULTI_LINE"
+        },
+        {
+          "id": "d",
+          "text": "Use a larger warehouse",
+          "correct": false,
+          "explanation": "The settings decide eligibility, not warehouse size.",
+          "ref": "Virtual warehouse"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-file-formats-pressure-05",
+      "concept": "sf-file-formats",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 3,
+      "stem": "An IoT feed lands thousands of 5 KB files per minute, and bulk loads spend most of their time on per-file overhead. What does Snowflake recommend?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-considerations-prepare#general-file-sizing-recommendations",
+      "evidence": "Aggregate smaller files to minimize the processing overhead for each file.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Combine the small files into larger ones before loading",
+          "correct": true,
+          "explanation": "Snowflake recommends aggregating smaller files to minimize per-file processing overhead."
+        },
+        {
+          "id": "b",
+          "text": "Split the files further",
+          "correct": false,
+          "explanation": "Splitting helps large files, not tiny ones.",
+          "ref": "File sizing"
+        },
+        {
+          "id": "c",
+          "text": "Load them as one file each with SINGLE = TRUE",
+          "correct": false,
+          "explanation": "SINGLE is an unload option.",
+          "ref": "SINGLE"
+        },
+        {
+          "id": "d",
+          "text": "Switch to Avro",
+          "correct": false,
+          "explanation": "Format doesn't fix per-file overhead.",
+          "ref": "Avro"
+        }
+      ]
+    },
+    {
       "id": "s3-sf-stages-gap-01",
       "concept": "sf-stages",
       "round_type": "architecture_gap",
@@ -1295,6 +1421,132 @@
       ]
     },
     {
+      "id": "s3-sf-copy-into-loading-pressure-03",
+      "concept": "sf-copy-into-loading",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 3,
+      "stem": "A team wants to check staged files for errors before loading. Their COPY INTO uses a SELECT to reorder and cast columns. They add VALIDATION_MODE = RETURN_ERRORS. What happens?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table#optional-parameters",
+      "evidence": "VALIDATION_MODE does not support COPY statements that transform data during a load. If the parameter is specified, the COPY statement returns an error.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The COPY statement returns an error",
+          "correct": true,
+          "explanation": "VALIDATION_MODE doesn't support COPY statements that transform data; specifying it returns an error."
+        },
+        {
+          "id": "b",
+          "text": "It validates the files and loads nothing",
+          "correct": false,
+          "explanation": "That's what happens without a transformation.",
+          "ref": "VALIDATION_MODE"
+        },
+        {
+          "id": "c",
+          "text": "It ignores the SELECT and validates the raw files",
+          "correct": false,
+          "explanation": "It doesn't drop the transformation; it fails.",
+          "ref": "COPY transformation"
+        },
+        {
+          "id": "d",
+          "text": "It loads the files and reports errors afterwards",
+          "correct": false,
+          "explanation": "VALIDATION_MODE never loads data.",
+          "ref": "VALIDATE function"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-copy-into-loading-pressure-04",
+      "concept": "sf-copy-into-loading",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 3,
+      "stem": "Loads use PURGE = TRUE, yet loaded files keep piling up in the stage and no COPY returned an error. What does Snowflake recommend?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table#copy-options-copyoptions",
+      "evidence": "If the purge operation fails for any reason, no error is returned currently. We recommend that you list staged files periodically (using LIST) and manually remove successfully loaded files, if any exist.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Periodically LIST the stage and remove loaded files by hand",
+          "correct": true,
+          "explanation": "A failed purge returns no error, so Snowflake recommends listing the stage and removing loaded files manually."
+        },
+        {
+          "id": "b",
+          "text": "Set FORCE = TRUE so the files are purged",
+          "correct": false,
+          "explanation": "FORCE reloads files; it doesn't remove them.",
+          "ref": "FORCE"
+        },
+        {
+          "id": "c",
+          "text": "Switch ON_ERROR to ABORT_STATEMENT to surface purge errors",
+          "correct": false,
+          "explanation": "Purge failures don't return errors under any ON_ERROR value.",
+          "ref": "ON_ERROR"
+        },
+        {
+          "id": "d",
+          "text": "Nothing; PURGE retries until it succeeds",
+          "correct": false,
+          "explanation": "There's no retry; the files stay.",
+          "ref": "PURGE"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-copy-into-loading-pressure-05",
+      "concept": "sf-copy-into-loading",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 3,
+      "stem": "A stage path holds many 10 MB files. Several COPY statements each set SIZE_LIMIT = 25000000 (25 MB). How many files does each statement load?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table#copy-options-copyoptions",
+      "evidence": "If multiple COPY statements set SIZE_LIMIT to 25000000 (25 MB), each would load 3 files.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "3",
+          "correct": true,
+          "explanation": "Loading continues until the limit is exceeded, so each statement loads 3 files (30 MB)."
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "correct": false,
+          "explanation": "COPY stops after the limit is exceeded, not before it would be.",
+          "ref": "SIZE_LIMIT"
+        },
+        {
+          "id": "c",
+          "text": "1",
+          "correct": false,
+          "explanation": "At least one file loads, but loading continues until the limit is passed.",
+          "ref": "SIZE_LIMIT"
+        },
+        {
+          "id": "d",
+          "text": "All of them",
+          "correct": false,
+          "explanation": "SIZE_LIMIT makes COPY stop loading files once exceeded.",
+          "ref": "SIZE_LIMIT"
+        }
+      ]
+    },
+    {
       "id": "s3-sf-copy-error-handling-gap-01",
       "concept": "sf-copy-error-handling",
       "round_type": "architecture_gap",
@@ -1928,6 +2180,132 @@
       ]
     },
     {
+      "id": "s3-sf-unloading-pressure-03",
+      "concept": "sf-unloading",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 3,
+      "stem": "A nightly job reruns the same COPY INTO <location> to one stage path, and duplicate files keep appearing even with OVERWRITE = TRUE. What does Snowflake recommend instead?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-location#copy-options-copyoptions",
+      "evidence": "To avoid data duplication in the target stage, we recommend setting the INCLUDE_QUERY_ID = TRUE copy option instead of OVERWRITE = TRUE and removing all data files in the target stage and path (or using a different path for each unload operation) between each unload job.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "INCLUDE_QUERY_ID = TRUE, and clear the path (or use a new path) between unloads",
+          "correct": true,
+          "explanation": "Snowflake recommends INCLUDE_QUERY_ID = TRUE plus removing old files or using a new path, instead of OVERWRITE."
+        },
+        {
+          "id": "b",
+          "text": "SINGLE = TRUE",
+          "correct": false,
+          "explanation": "That changes file count, not duplication across runs.",
+          "ref": "SINGLE"
+        },
+        {
+          "id": "c",
+          "text": "A larger MAX_FILE_SIZE",
+          "correct": false,
+          "explanation": "File size doesn't stop old files from staying.",
+          "ref": "MAX_FILE_SIZE"
+        },
+        {
+          "id": "d",
+          "text": "PURGE = TRUE",
+          "correct": false,
+          "explanation": "PURGE is a loading option that removes source files after a load.",
+          "ref": "PURGE"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-unloading-pressure-04",
+      "concept": "sf-unloading",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 3,
+      "stem": "The target system rejects any file over 5 GB. A team sets MAX_FILE_SIZE = 5368709120 (5 GB) and expects no file to go over. Is that safe?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-location#copy-options-copyoptions",
+      "evidence": "MAX_FILE_SIZE doesn’t enforce a hard cap.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No; MAX_FILE_SIZE isn't a hard cap, and a file can be slightly larger",
+          "correct": true,
+          "explanation": "MAX_FILE_SIZE doesn't enforce a hard cap; files can come out slightly larger, even at the 5 GB maximum."
+        },
+        {
+          "id": "b",
+          "text": "Yes; Snowflake never writes a file above MAX_FILE_SIZE",
+          "correct": false,
+          "explanation": "It's a target, not a cap.",
+          "ref": "MAX_FILE_SIZE"
+        },
+        {
+          "id": "c",
+          "text": "Yes, as long as SINGLE = TRUE",
+          "correct": false,
+          "explanation": "SINGLE doesn't make the size a hard cap.",
+          "ref": "SINGLE"
+        },
+        {
+          "id": "d",
+          "text": "No; the limit is ignored unless PARTITION BY is set",
+          "correct": false,
+          "explanation": "The option applies without PARTITION BY.",
+          "ref": "PARTITION BY"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-unloading-pressure-05",
+      "concept": "sf-unloading",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 3,
+      "stem": "A partner's pipeline reads every file that appears in an S3 path. A team unloads into that path while old files are still there, and gets no warning. What does Snowflake recommend?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-location#usage-notes",
+      "evidence": "This SQL command does not return a warning when unloading into a non-empty storage location.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only unload into empty storage locations",
+          "correct": true,
+          "explanation": "COPY INTO <location> gives no warning for a non-empty location, so Snowflake recommends writing only to empty ones."
+        },
+        {
+          "id": "b",
+          "text": "Rely on COPY to warn before mixing old and new files",
+          "correct": false,
+          "explanation": "It doesn't warn.",
+          "ref": "COPY INTO <location>"
+        },
+        {
+          "id": "c",
+          "text": "Set SINGLE = TRUE so old files are replaced",
+          "correct": false,
+          "explanation": "SINGLE controls file count, not cleanup.",
+          "ref": "SINGLE"
+        },
+        {
+          "id": "d",
+          "text": "Use GET to unload directly to S3",
+          "correct": false,
+          "explanation": "GET downloads from a Snowflake stage to a local machine.",
+          "ref": "GET"
+        }
+      ]
+    },
+    {
       "id": "s3-sf-snowpipe-gap-01",
       "concept": "sf-snowpipe",
       "round_type": "architecture_gap",
@@ -2185,6 +2563,132 @@
           "correct": false,
           "explanation": "Auto-ingest doesn't change this.",
           "ref": "AUTO_INGEST"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-snowpipe-pressure-03",
+      "concept": "sf-snowpipe",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 3,
+      "stem": "A pipe loaded a bad batch. The team truncates the target table and re-stages the same files with the same names, expecting the pipe to load them again. What happens?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro#load-metadata",
+      "evidence": "Truncating the target table doesn’t clear the pipe’s load metadata.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The pipe ignores them; truncating doesn't clear its load metadata",
+          "correct": true,
+          "explanation": "Truncating the table doesn't clear the pipe's load metadata, so files with the same path and name are skipped."
+        },
+        {
+          "id": "b",
+          "text": "The pipe reloads them because the table is empty",
+          "correct": false,
+          "explanation": "The pipe tracks files, not table contents.",
+          "ref": "Load metadata"
+        },
+        {
+          "id": "c",
+          "text": "The pipe reloads them because they were re-staged",
+          "correct": false,
+          "explanation": "Same path and name means it ignores them.",
+          "ref": "Load metadata"
+        },
+        {
+          "id": "d",
+          "text": "The pipe fails and pauses",
+          "correct": false,
+          "explanation": "It simply skips the files.",
+          "ref": "Snowpipe"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-snowpipe-pressure-04",
+      "concept": "sf-snowpipe",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 3,
+      "stem": "A bucket already holds three months of files when a team creates an auto-ingest pipe and sets up event notifications. What does the pipe load on its own?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
+      "evidence": "With automated loading, a new pipe loads only the files that arrive after you set up event notifications.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only files that arrive after notifications are set up",
+          "correct": true,
+          "explanation": "A new auto-ingest pipe loads only files arriving after event notifications are configured; older files need a separate backfill."
+        },
+        {
+          "id": "b",
+          "text": "Every file in the bucket, oldest first",
+          "correct": false,
+          "explanation": "Existing files aren't loaded automatically.",
+          "ref": "Automated loading"
+        },
+        {
+          "id": "c",
+          "text": "Files from the last 14 days",
+          "correct": false,
+          "explanation": "14 days is how long load metadata is kept, not a backfill window.",
+          "ref": "Load metadata"
+        },
+        {
+          "id": "d",
+          "text": "Files from the last 64 days",
+          "correct": false,
+          "explanation": "64 days is bulk loading's metadata window.",
+          "ref": "Bulk load metadata"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-snowpipe-pressure-05",
+      "concept": "sf-snowpipe",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 3,
+      "stem": "A team must add a column cast to a running pipe's COPY INTO statement. What does this involve?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro#pipes",
+      "evidence": "You can’t edit a pipe’s definition. To change it, you recreate the pipe, which drops its load metadata.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Recreating the pipe, which drops its load metadata",
+          "correct": true,
+          "explanation": "A pipe's definition can't be edited; recreating it drops the load metadata, so plan to avoid missing or duplicate files."
+        },
+        {
+          "id": "b",
+          "text": "ALTER PIPE ... SET COPY to edit it in place",
+          "correct": false,
+          "explanation": "A pipe's definition can't be edited.",
+          "ref": "ALTER PIPE"
+        },
+        {
+          "id": "c",
+          "text": "Editing the table, since the pipe reads its definition from there",
+          "correct": false,
+          "explanation": "The COPY statement lives in the pipe.",
+          "ref": "Pipe"
+        },
+        {
+          "id": "d",
+          "text": "Nothing special; the change applies to new files only",
+          "correct": false,
+          "explanation": "The pipe has to be recreated.",
+          "ref": "Pipe"
         }
       ]
     },
@@ -3603,6 +4107,132 @@
       ]
     },
     {
+      "id": "s3-sf-drivers-connectors-pressure-03",
+      "concept": "sf-drivers-connectors",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 3,
+      "stem": "An app reads a 40 MB VARIANT value and gets: \"The data length in result column ... is not supported by this version of the client.\" What's the fix?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-considerations-prepare#driver-versions-that-support-large-objects-in-the-result-set",
+      "evidence": "You might need to update your drivers to the versions that support larger objects.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Upgrade the driver to a version that supports large objects",
+          "correct": true,
+          "explanation": "Drivers support objects over 16 MB only from certain versions, so update the driver."
+        },
+        {
+          "id": "b",
+          "text": "Change the column to VARCHAR(16777216)",
+          "correct": false,
+          "explanation": "The data's already stored; the client can't read it.",
+          "ref": "VARCHAR"
+        },
+        {
+          "id": "c",
+          "text": "Use a larger warehouse",
+          "correct": false,
+          "explanation": "This is a client version limit.",
+          "ref": "Virtual warehouse"
+        },
+        {
+          "id": "d",
+          "text": "Turn off the result cache",
+          "correct": false,
+          "explanation": "Caching isn't the cause.",
+          "ref": "Result cache"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-drivers-connectors-pressure-04",
+      "concept": "sf-drivers-connectors",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 3,
+      "stem": "Events published to Apache Kafka topics must be queryable in Snowflake within seconds. What does Snowflake recommend?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro#when-to-use-snowpipe",
+      "evidence": "To ingest Apache Kafka topics, use the Snowflake Connector for Kafka, which is built on Snowpipe Streaming.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Snowflake Connector for Kafka, built on Snowpipe Streaming",
+          "correct": true,
+          "explanation": "For Kafka topics, Snowflake recommends the Kafka connector, which uses Snowpipe Streaming."
+        },
+        {
+          "id": "b",
+          "text": "Write Kafka events to S3 files and use Snowpipe",
+          "correct": false,
+          "explanation": "File-based loading usually takes about a minute, not seconds.",
+          "ref": "Snowpipe"
+        },
+        {
+          "id": "c",
+          "text": "Hourly COPY INTO from a task",
+          "correct": false,
+          "explanation": "Batch loads can't deliver within seconds.",
+          "ref": "COPY INTO"
+        },
+        {
+          "id": "d",
+          "text": "The Spark connector",
+          "correct": false,
+          "explanation": "That connects Spark, not Kafka.",
+          "ref": "Spark connector"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-drivers-connectors-pressure-05",
+      "concept": "sf-drivers-connectors",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 3,
+      "stem": "A Node.js web service must query Snowflake without blocking its event loop. Which driver fits best?",
+      "source_url": "https://docs.snowflake.com/en/developer-guide/drivers",
+      "evidence": "Connect to Snowflake with a native asynchronous Node.js interface.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Node.js driver, which has a native asynchronous interface",
+          "correct": true,
+          "explanation": "The Node.js driver provides a native asynchronous interface."
+        },
+        {
+          "id": "b",
+          "text": "The ODBC driver through a wrapper",
+          "correct": false,
+          "explanation": "A native async driver exists for Node.js.",
+          "ref": "ODBC driver"
+        },
+        {
+          "id": "c",
+          "text": "The JDBC driver",
+          "correct": false,
+          "explanation": "JDBC is for Java-based tools.",
+          "ref": "JDBC driver"
+        },
+        {
+          "id": "d",
+          "text": "SnowSQL called from a child process",
+          "correct": false,
+          "explanation": "SnowSQL is a legacy command-line client, not a driver.",
+          "ref": "SnowSQL"
+        }
+      ]
+    },
+    {
       "id": "s3-sf-integrations-gap-01",
       "concept": "sf-integrations",
       "round_type": "architecture_gap",
@@ -3860,6 +4490,132 @@
           "correct": false,
           "explanation": "Storage integrations are for external cloud storage.",
           "ref": "Internal stage"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-integrations-pressure-03",
+      "concept": "sf-integrations",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 3,
+      "stem": "A developer pushes a fix to GitHub, but a procedure that uses handler code from the Snowflake Git repository clone still runs the old code. Why?",
+      "source_url": "https://docs.snowflake.com/en/developer-guide/git/git-overview#how-a-git-repository-clone-works",
+      "evidence": "aren’t visible in Snowflake until you fetch",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The clone hasn't fetched since the push",
+          "correct": true,
+          "explanation": "Changes pushed after the last fetch aren't visible until you fetch the repository again."
+        },
+        {
+          "id": "b",
+          "text": "Procedures cache code for 24 hours",
+          "correct": false,
+          "explanation": "The clone shows the most recent fetch, whatever the age.",
+          "ref": "Git repository clone"
+        },
+        {
+          "id": "c",
+          "text": "The clone only syncs the main branch",
+          "correct": false,
+          "explanation": "It includes all branches, tags and commits.",
+          "ref": "Git repository clone"
+        },
+        {
+          "id": "d",
+          "text": "The API integration must be recreated",
+          "correct": false,
+          "explanation": "The integration is fine; the clone needs a fetch.",
+          "ref": "API integration"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-integrations-pressure-04",
+      "concept": "sf-integrations",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 3,
+      "stem": "A team wants to edit notebook files in Snowsight and push the changes back to their Git remote. What should they use?",
+      "source_url": "https://docs.snowflake.com/en/developer-guide/git/git-overview",
+      "evidence": "In a Git workspace, you can create and edit files, create and switch branches, pull changes, commit and push to the remote repository, and resolve conflicts.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "A Git workspace",
+          "correct": true,
+          "explanation": "A Git workspace lets you edit files, commit and push to the remote."
+        },
+        {
+          "id": "b",
+          "text": "The Git repository clone",
+          "correct": false,
+          "explanation": "The clone is read-only.",
+          "ref": "Git repository clone"
+        },
+        {
+          "id": "c",
+          "text": "A storage integration",
+          "correct": false,
+          "explanation": "That's for cloud storage, not Git.",
+          "ref": "Storage integration"
+        },
+        {
+          "id": "d",
+          "text": "An external stage on the repository",
+          "correct": false,
+          "explanation": "Stages don't commit to Git.",
+          "ref": "External stage"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-integrations-pressure-05",
+      "concept": "sf-integrations",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 3,
+      "stem": "A storage integration allows s3://acme/marketing/. A user creates an external stage on s3://acme/finance/ with that integration. What's wrong?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/create-storage-integration",
+      "evidence": "The URL in the stage definition must align with the storage location specified for the STORAGE_ALLOWED_LOCATIONS parameter.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The stage URL isn't in the integration's allowed locations",
+          "correct": true,
+          "explanation": "A stage's URL must align with the integration's STORAGE_ALLOWED_LOCATIONS."
+        },
+        {
+          "id": "b",
+          "text": "One integration can only serve one stage",
+          "correct": false,
+          "explanation": "A single storage integration can support multiple stages.",
+          "ref": "Storage integration"
+        },
+        {
+          "id": "c",
+          "text": "Stages can't use integrations in other schemas",
+          "correct": false,
+          "explanation": "Integrations are account-level objects.",
+          "ref": "Integrations"
+        },
+        {
+          "id": "d",
+          "text": "Nothing; integrations aren't checked for paths",
+          "correct": false,
+          "explanation": "Allowed and blocked locations are enforced.",
+          "ref": "STORAGE_ALLOWED_LOCATIONS"
         }
       ]
     }

@@ -5769,6 +5769,90 @@
       "verified_on": "2026-12-14"
     },
     {
+      "id": "s2-bedrock-multi-agent-collaboration-pressure-03",
+      "concept": "bedrock-multi-agent-collaboration",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 2,
+      "pool": "session",
+      "response": "single",
+      "stem": "Ridgeline is building a supervisor agent for its orders and trails agents. What must be done before collaborator agents can be associated with the supervisor?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Save the supervisor agent first",
+          "correct": true,
+          "explanation": "Multi-agent collaboration is enabled after the supervisor agent is saved; then you update it and associate collaborators."
+        },
+        {
+          "id": "b",
+          "text": "Delete the collaborators' action groups",
+          "correct": false,
+          "ref": "Action groups",
+          "explanation": "Collaborators keep their own tools."
+        },
+        {
+          "id": "c",
+          "text": "Merge all agents into one knowledge base",
+          "correct": false,
+          "ref": "Amazon Bedrock Knowledge Bases",
+          "explanation": "Each agent can keep its own knowledge sources."
+        },
+        {
+          "id": "d",
+          "text": "Deploy each collaborator to its own AWS account",
+          "correct": false,
+          "ref": "Agent collaborators",
+          "explanation": "Collaborators don't need separate accounts."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-multi-agent-collaboration.html",
+      "evidence": "After the supervisor agent has been saved, you can update the agent and associate additional collaborator",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "s2-bedrock-multi-agent-collaboration-pressure-04",
+      "concept": "bedrock-multi-agent-collaboration",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 2,
+      "pool": "session",
+      "response": "single",
+      "stem": "Ridgeline's supervisor keeps sending trail questions to the orders agent, because both agents' instructions mention trail permits. What does AWS advise so the team performs well?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clearly define each agent's role and minimize overlapping responsibilities",
+          "correct": true,
+          "explanation": "AWS says to clearly designate each agent's role and responsibilities and minimize overlap."
+        },
+        {
+          "id": "b",
+          "text": "Give every collaborator the same instructions",
+          "correct": false,
+          "ref": "Agent instructions",
+          "explanation": "That increases overlap."
+        },
+        {
+          "id": "c",
+          "text": "Add more collaborators covering trail permits",
+          "correct": false,
+          "ref": "Agent collaborators",
+          "explanation": "More overlap makes routing harder."
+        },
+        {
+          "id": "d",
+          "text": "Remove the supervisor and let users pick an agent",
+          "correct": false,
+          "ref": "Supervisor agent",
+          "explanation": "The supervisor is what routes questions."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-multi-agent-collaboration.html",
+      "evidence": "minimize overlapping responsibilities",
+      "verified_on": "2026-12-29"
+    },
+    {
       "id": "s2-custom-model-deployment-mock-01",
       "concept": "custom-model-deployment",
       "round_type": "pressure",
@@ -6087,6 +6171,90 @@
         }
       ],
       "verified_on": "2026-12-01"
+    },
+    {
+      "id": "s2-model-selection-evaluation-pressure-03",
+      "concept": "model-selection-evaluation",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "pool": "session",
+      "response": "single",
+      "stem": "Ridgeline wants people, not metrics, to rate two candidate models' answers about climbing gear. Who can the workers in a human-based model evaluation job be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Your own employees or subject-matter experts from your industry",
+          "correct": true,
+          "explanation": "Human evaluation workers can be your employees or a group of industry subject-matter experts."
+        },
+        {
+          "id": "b",
+          "text": "Only AWS-provided reviewers",
+          "correct": false,
+          "ref": "Human-based evaluation",
+          "explanation": "Your own employees can be the workers."
+        },
+        {
+          "id": "c",
+          "text": "Only the customers using the chatbot",
+          "correct": false,
+          "ref": "Human-based evaluation",
+          "explanation": "The workers are a team you choose, such as employees or experts."
+        },
+        {
+          "id": "d",
+          "text": "A second LLM",
+          "correct": false,
+          "ref": "LLM-as-a-judge",
+          "explanation": "That's a judge-model evaluation, not a human one."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
+      "evidence": "They can be employees of your company or a group of subject-matter experts from your industry.",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "s2-model-selection-evaluation-pressure-04",
+      "concept": "model-selection-evaluation",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "pool": "session",
+      "response": "single",
+      "stem": "In a Bedrock model evaluation job that uses a judge model, what does the judge model do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Scores each response from the evaluated model and explains the score",
+          "correct": true,
+          "explanation": "A second LLM scores each response and provides an explanation."
+        },
+        {
+          "id": "b",
+          "text": "Rewrites the evaluated model's answers",
+          "correct": false,
+          "ref": "LLM-as-a-judge",
+          "explanation": "It scores answers; it doesn't rewrite them."
+        },
+        {
+          "id": "c",
+          "text": "Fine-tunes the evaluated model",
+          "correct": false,
+          "ref": "Model customization",
+          "explanation": "Evaluation doesn't train the model."
+        },
+        {
+          "id": "d",
+          "text": "Recruits human reviewers",
+          "correct": false,
+          "ref": "Human-based evaluation",
+          "explanation": "Human evaluation is a separate job type."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
+      "evidence": "The second LLM scores the response and provides an explanation for each response.",
+      "verified_on": "2026-12-29"
     },
     {
       "id": "s2-model-customization-methods-mock-01",

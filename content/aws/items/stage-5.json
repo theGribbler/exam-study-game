@@ -1459,6 +1459,90 @@
       "verified_on": "2026-12-01"
     },
     {
+      "id": "s5-bedrock-batch-inference-pressure-04",
+      "concept": "bedrock-batch-inference",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 4,
+      "pool": "session",
+      "response": "single",
+      "stem": "Ridgeline's nightly batch job uses the Converse invocation type, and each record now adds a toolConfig so the model can call a product-lookup tool. The records fail with a 400 error. What should the engineer do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Create the job with the InvokeModel invocation type and write each modelInput in the model's native format",
+          "correct": true,
+          "explanation": "Batch inference doesn't support tool calling with the Converse type; use InvokeModel with the native request format."
+        },
+        {
+          "id": "b",
+          "text": "Switch the job to a provisioned model",
+          "correct": false,
+          "ref": "Provisioned Throughput",
+          "explanation": "Batch inference isn't supported for provisioned models."
+        },
+        {
+          "id": "c",
+          "text": "Drop recordId from each line",
+          "correct": false,
+          "ref": "recordId",
+          "explanation": "recordId is optional and unrelated to the error."
+        },
+        {
+          "id": "d",
+          "text": "Move the job to on-demand InvokeModel calls in a loop",
+          "correct": false,
+          "ref": "On-demand inference",
+          "explanation": "That loses batch pricing; batch can do it with the right invocation type."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html",
+      "evidence": "To use tool calling with batch inference, create the job with the InvokeModel invocation type and format each modelInput in the model's native request format.",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "s5-bedrock-batch-inference-pressure-05",
+      "concept": "bedrock-batch-inference",
+      "round_type": "pressure",
+      "level": 3,
+      "domain": 4,
+      "pool": "session",
+      "response": "single",
+      "stem": "Ridgeline batch-captions product videos with Amazon Nova. Each JSONL record points to an S3 URI under s3://rl-batch/videos/, and InputDataConfig is set to s3://rl-batch/input.jsonl. The job can't read the videos. What's the fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Point InputDataConfig at the folder s3://rl-batch that holds the JSONL file and the videos",
+          "correct": true,
+          "explanation": "With S3 URIs in prompts, InputDataConfig must specify the folder path containing all linked resources, not only the .jsonl file."
+        },
+        {
+          "id": "b",
+          "text": "Embed every video as bytes in the JSONL file",
+          "correct": false,
+          "ref": "Video input",
+          "explanation": "That's an option, but the S3 approach works once the folder is set."
+        },
+        {
+          "id": "c",
+          "text": "Put the videos in a different bucket from the JSONL",
+          "correct": false,
+          "ref": "S3 URIs",
+          "explanation": "All resources must be in the same bucket and folder."
+        },
+        {
+          "id": "d",
+          "text": "Switch to the Converse invocation type",
+          "correct": false,
+          "ref": "Converse invocation type",
+          "explanation": "The invocation type isn't the issue."
+        }
+      ],
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-data.html",
+      "evidence": "The InputDataConfig parameter must specify the folder path containing all linked resources (such as videos or images), not just an individual .jsonl file.",
+      "verified_on": "2026-12-29"
+    },
+    {
       "id": "s5-bedrock-prompt-caching-gap-01",
       "concept": "bedrock-prompt-caching",
       "round_type": "architecture_gap",

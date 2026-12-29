@@ -2,8 +2,8 @@
 
 A study game for two certification exams that you play in short sessions on your own computer:
 
-- **AWS Certified Generative AI Developer - Professional** (AIP-C01), about 490 questions
-- **Snowflake SnowPro Core** (COF-C03), about 340 questions
+- **AWS Certified Generative AI Developer - Professional** (AIP-C01), about 500 questions
+- **Snowflake SnowPro Core** (COF-C03), about 500 questions
 
 It runs entirely on your machine. There's no account and nothing to install besides Python, and your progress never leaves your computer.
 
