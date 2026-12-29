@@ -521,6 +521,132 @@
       ]
     },
     {
+      "id": "s5-sf-fail-safe-pressure-03",
+      "concept": "sf-fail-safe",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 5,
+      "stem": "When does a table's Fail-safe period start?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-failsafe#what-is-fail-safe",
+      "evidence": "This period starts immediately after the Time Travel retention period ends.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right after its Time Travel retention period ends",
+          "correct": true,
+          "explanation": "Fail-safe starts immediately after Time Travel retention ends."
+        },
+        {
+          "id": "b",
+          "text": "When the table is created",
+          "correct": false,
+          "explanation": "It follows Time Travel.",
+          "ref": "Fail-safe"
+        },
+        {
+          "id": "c",
+          "text": "When someone opens a Support case",
+          "correct": false,
+          "explanation": "A case asks for recovery; it doesn't start the period.",
+          "ref": "Snowflake Support"
+        },
+        {
+          "id": "d",
+          "text": "7 days after Time Travel ends",
+          "correct": false,
+          "explanation": "The 7 days is its length, and it starts immediately.",
+          "ref": "Fail-safe"
+        }
+      ]
+    },
+    {
+      "id": "s5-sf-fail-safe-pressure-04",
+      "concept": "sf-fail-safe",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 5,
+      "stem": "What compute does a Fail-safe recovery use?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-failsafe#billing-for-fail-safe",
+      "evidence": "Data recovery through Fail-safe uses Snowflake-managed serverless compute.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Snowflake-managed serverless compute",
+          "correct": true,
+          "explanation": "Fail-safe recovery uses Snowflake-managed serverless compute."
+        },
+        {
+          "id": "b",
+          "text": "Your default warehouse",
+          "correct": false,
+          "explanation": "It doesn't run on your warehouses.",
+          "ref": "Virtual warehouse"
+        },
+        {
+          "id": "c",
+          "text": "None; it's free",
+          "correct": false,
+          "explanation": "Standard serverless compute billing applies.",
+          "ref": "Serverless compute"
+        },
+        {
+          "id": "d",
+          "text": "A warehouse you name in the Support case",
+          "correct": false,
+          "explanation": "Snowflake manages the compute.",
+          "ref": "Serverless compute"
+        }
+      ]
+    },
+    {
+      "id": "s5-sf-fail-safe-pressure-05",
+      "concept": "sf-fail-safe",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 5,
+      "stem": "Which role do you need to view how much data, including Fail-safe, is stored in Snowflake?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-failsafe#view-fail-safe-storage-for-your-account",
+      "evidence": "You must use the ACCOUNTADMIN role to view the amount of data that is stored in Snowflake.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "ACCOUNTADMIN",
+          "correct": true,
+          "explanation": "You must use ACCOUNTADMIN to view the amount of stored data."
+        },
+        {
+          "id": "b",
+          "text": "SYSADMIN",
+          "correct": false,
+          "explanation": "SYSADMIN manages objects, not account-wide storage views here.",
+          "ref": "SYSADMIN"
+        },
+        {
+          "id": "c",
+          "text": "SECURITYADMIN",
+          "correct": false,
+          "explanation": "SECURITYADMIN manages grants.",
+          "ref": "SECURITYADMIN"
+        },
+        {
+          "id": "d",
+          "text": "PUBLIC",
+          "correct": false,
+          "explanation": "Every user has PUBLIC; it can't see this.",
+          "ref": "PUBLIC role"
+        }
+      ]
+    },
+    {
       "id": "s5-sf-cloning-gap-01",
       "concept": "sf-cloning",
       "round_type": "architecture_gap",
@@ -1042,6 +1168,132 @@
       ]
     },
     {
+      "id": "s5-sf-secure-data-sharing-pressure-03",
+      "concept": "sf-secure-data-sharing",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 5,
+      "stem": "How many databases can a consumer create from a single share?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro#about-consumers",
+      "evidence": "You can consume as many shares as you want from data providers, but you can only create one database per share.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "One",
+          "correct": true,
+          "explanation": "A consumer can create only one database per share."
+        },
+        {
+          "id": "b",
+          "text": "One per role that needs access",
+          "correct": false,
+          "explanation": "Access is managed with roles on the single database.",
+          "ref": "Role-based access control"
+        },
+        {
+          "id": "c",
+          "text": "As many as they want",
+          "correct": false,
+          "explanation": "Consumers can take many shares, but only one database per share.",
+          "ref": "Consuming shares"
+        },
+        {
+          "id": "d",
+          "text": "One per provider database in the share",
+          "correct": false,
+          "explanation": "It's one database per share, however many provider databases it draws on.",
+          "ref": "Consuming shares"
+        }
+      ]
+    },
+    {
+      "id": "s5-sf-secure-data-sharing-pressure-04",
+      "concept": "sf-secure-data-sharing",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 5,
+      "stem": "A provider adds a new table to an existing share. When can consumers see it?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro#what-is-a-share",
+      "evidence": "New objects added to a share become immediately available to all consumers, providing real-time access to imported data.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Immediately",
+          "correct": true,
+          "explanation": "New objects added to a share become immediately available to all consumers."
+        },
+        {
+          "id": "b",
+          "text": "After the consumer recreates the database",
+          "correct": false,
+          "explanation": "No re-import is needed.",
+          "ref": "Imported database"
+        },
+        {
+          "id": "c",
+          "text": "After the next nightly replication",
+          "correct": false,
+          "explanation": "Sharing copies nothing, so there's nothing to replicate.",
+          "ref": "Database replication"
+        },
+        {
+          "id": "d",
+          "text": "Only after the consumer accepts the change",
+          "correct": false,
+          "explanation": "The provider controls the share; changes apply right away.",
+          "ref": "Shares"
+        }
+      ]
+    },
+    {
+      "id": "s5-sf-secure-data-sharing-pressure-05",
+      "concept": "sf-secure-data-sharing",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 5,
+      "stem": "Can one share include data from more than one database?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-intro#how-does-secure-data-sharing-work",
+      "evidence": "The provider can also share data from multiple databases, as long as these databases belong to the same account.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, if the databases belong to the same account",
+          "correct": true,
+          "explanation": "A provider can share data from multiple databases as long as they belong to the same account."
+        },
+        {
+          "id": "b",
+          "text": "No, a share always covers exactly one database",
+          "correct": false,
+          "explanation": "Multiple databases from the same account are allowed.",
+          "ref": "Shares"
+        },
+        {
+          "id": "c",
+          "text": "Yes, from any account in the organization",
+          "correct": false,
+          "explanation": "The databases must belong to the provider's own account.",
+          "ref": "Shares"
+        },
+        {
+          "id": "d",
+          "text": "Only through a reader account",
+          "correct": false,
+          "explanation": "Reader accounts are for consumers without Snowflake accounts.",
+          "ref": "Reader accounts"
+        }
+      ]
+    },
+    {
       "id": "s5-sf-reader-accounts-gap-01",
       "concept": "sf-reader-accounts",
       "round_type": "architecture_gap",
@@ -1297,6 +1549,132 @@
           "text": "Its own loaded data",
           "correct": false,
           "explanation": "Reader accounts can't load data.",
+          "ref": "Reader accounts"
+        }
+      ]
+    },
+    {
+      "id": "s5-sf-reader-accounts-pressure-03",
+      "concept": "sf-reader-accounts",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 5,
+      "stem": "A user in a reader account has a problem. Can they open a case with Snowflake Support?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-reader-create#who-provides-support-for-a-reader-account",
+      "evidence": "Because a reader account does not have a licensing agreement with Snowflake, support services are not available to the general users in the account.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No; the provider handles support for them",
+          "correct": true,
+          "explanation": "Reader accounts have no licensing agreement with Snowflake, so their users don't get support directly; the provider relays it."
+        },
+        {
+          "id": "b",
+          "text": "Yes, like any Snowflake customer",
+          "correct": false,
+          "explanation": "Reader account users aren't Snowflake customers.",
+          "ref": "Snowflake Support"
+        },
+        {
+          "id": "c",
+          "text": "Yes, after the provider grants them SUPPORT access",
+          "correct": false,
+          "explanation": "There's no such grant; support goes through the provider.",
+          "ref": "Reader accounts"
+        },
+        {
+          "id": "d",
+          "text": "Only for billing questions",
+          "correct": false,
+          "explanation": "Billing goes to the provider too.",
+          "ref": "Reader accounts"
+        }
+      ]
+    },
+    {
+      "id": "s5-sf-reader-accounts-pressure-04",
+      "concept": "sf-reader-accounts",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 5,
+      "stem": "Can you refresh a dynamic table inside a reader account?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-reader-create#what-is-restrictedallowed-in-a-reader-account",
+      "evidence": "Refreshes fail with the error Operation is not supported in reader account",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No; refreshes fail in a reader account",
+          "correct": true,
+          "explanation": "Dynamic table refreshes fail with 'Operation is not supported in reader account'."
+        },
+        {
+          "id": "b",
+          "text": "Yes, like in any account",
+          "correct": false,
+          "explanation": "Reader accounts don't support it.",
+          "ref": "Dynamic tables"
+        },
+        {
+          "id": "c",
+          "text": "Yes, if the provider owns the warehouse",
+          "correct": false,
+          "explanation": "It fails regardless.",
+          "ref": "Reader accounts"
+        },
+        {
+          "id": "d",
+          "text": "Only with INITIALIZE = ON_SCHEDULE",
+          "correct": false,
+          "explanation": "Refreshes still fail; use a standard consumer account.",
+          "ref": "Dynamic tables"
+        }
+      ]
+    },
+    {
+      "id": "s5-sf-reader-accounts-pressure-05",
+      "concept": "sf-reader-accounts",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 5,
+      "stem": "How many credits a month can warehouses in a reader account use, and who pays?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-sharing-reader-create#overview",
+      "evidence": "Warehouses in a reader account can consume an unlimited number of credits each month, which will be charged to your provider account.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Unlimited, charged to the provider",
+          "correct": true,
+          "explanation": "Reader account warehouses can use unlimited credits, charged to the provider account."
+        },
+        {
+          "id": "b",
+          "text": "Up to 100, charged to the reader",
+          "correct": false,
+          "explanation": "There's no built-in cap, and the provider pays.",
+          "ref": "Reader accounts"
+        },
+        {
+          "id": "c",
+          "text": "None; reader accounts can't run warehouses",
+          "correct": false,
+          "explanation": "They can, at the provider's expense.",
+          "ref": "Virtual warehouse"
+        },
+        {
+          "id": "d",
+          "text": "Unlimited, charged to the reader's card",
+          "correct": false,
+          "explanation": "The reader has no Snowflake contract; the provider pays.",
           "ref": "Reader accounts"
         }
       ]
@@ -1562,6 +1940,132 @@
       ]
     },
     {
+      "id": "s5-sf-data-clean-rooms-pressure-03",
+      "concept": "sf-data-clean-rooms",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 5,
+      "stem": "How many owners can a clean room collaboration have?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/cleanrooms/overview#collaboration-roles",
+      "evidence": "A collaboration can have only one owner.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "One",
+          "correct": true,
+          "explanation": "A collaboration can have only one owner."
+        },
+        {
+          "id": "b",
+          "text": "One per participating account",
+          "correct": false,
+          "explanation": "There's a single owner for the whole collaboration.",
+          "ref": "Owner role"
+        },
+        {
+          "id": "c",
+          "text": "Up to two, one per side",
+          "correct": false,
+          "explanation": "Only one owner is allowed.",
+          "ref": "Owner role"
+        },
+        {
+          "id": "d",
+          "text": "Any number",
+          "correct": false,
+          "explanation": "Other roles can be shared; the owner role can't.",
+          "ref": "Collaboration roles"
+        }
+      ]
+    },
+    {
+      "id": "s5-sf-data-clean-rooms-pressure-04",
+      "concept": "sf-data-clean-rooms",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 5,
+      "stem": "What is a clean room template?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/cleanrooms/overview#collaboration-resources",
+      "evidence": "Template: A JinjaSQL query that analysis runners can execute in the collaboration.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "A JinjaSQL query analysis runners can run",
+          "correct": true,
+          "explanation": "A template is a JinjaSQL query analysis runners can execute."
+        },
+        {
+          "id": "b",
+          "text": "A live view of a provider's tables",
+          "correct": false,
+          "explanation": "That's a data offering.",
+          "ref": "Data offering"
+        },
+        {
+          "id": "c",
+          "text": "A set of custom Python functions",
+          "correct": false,
+          "explanation": "That's a code spec.",
+          "ref": "Code spec"
+        },
+        {
+          "id": "d",
+          "text": "The YAML file that lists the collaborators",
+          "correct": false,
+          "explanation": "That's the collaboration specification.",
+          "ref": "Collaboration specification"
+        }
+      ]
+    },
+    {
+      "id": "s5-sf-data-clean-rooms-pressure-05",
+      "concept": "sf-data-clean-rooms",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 5,
+      "stem": "Which clean room resource lets templates call custom Python logic, such as a machine learning model?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/cleanrooms/overview#collaboration-resources",
+      "evidence": "Code spec: A set of custom Python functions or procedures that can be called by a template.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "A code spec",
+          "correct": true,
+          "explanation": "A code spec is a set of custom Python functions or procedures a template can call."
+        },
+        {
+          "id": "b",
+          "text": "A data offering",
+          "correct": false,
+          "explanation": "Data offerings package tables.",
+          "ref": "Data offering"
+        },
+        {
+          "id": "c",
+          "text": "A secure view",
+          "correct": false,
+          "explanation": "Views don't add Python logic to templates.",
+          "ref": "Secure view"
+        },
+        {
+          "id": "d",
+          "text": "An external function",
+          "correct": false,
+          "explanation": "Clean rooms use code specs for this.",
+          "ref": "Code spec"
+        }
+      ]
+    },
+    {
       "id": "s5-sf-listings-marketplace-gap-01",
       "concept": "sf-listings-marketplace",
       "round_type": "architecture_gap",
@@ -1822,6 +2326,132 @@
       ]
     },
     {
+      "id": "s5-sf-listings-marketplace-pressure-03",
+      "concept": "sf-listings-marketplace",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 5,
+      "stem": "What must you do before you can use listings and the Snowflake Marketplace?",
+      "source_url": "https://docs.snowflake.com/en/collaboration/collaboration-listings-about#what-is-a-listing",
+      "evidence": "To use listings and the Snowflake Marketplace, you need to agree to additional terms.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Agree to additional terms",
+          "correct": true,
+          "explanation": "Using listings and the Marketplace requires agreeing to additional terms."
+        },
+        {
+          "id": "b",
+          "text": "Upgrade to Business Critical Edition",
+          "correct": false,
+          "explanation": "The step the docs name is agreeing to the terms, not changing edition.",
+          "ref": "Snowflake editions"
+        },
+        {
+          "id": "c",
+          "text": "Create a reader account",
+          "correct": false,
+          "explanation": "Reader accounts are for consumers without Snowflake accounts.",
+          "ref": "Reader accounts"
+        },
+        {
+          "id": "d",
+          "text": "Open a case with Snowflake Support",
+          "correct": false,
+          "explanation": "You agree to the terms yourself.",
+          "ref": "Listings"
+        }
+      ]
+    },
+    {
+      "id": "s5-sf-listings-marketplace-pressure-04",
+      "concept": "sf-listings-marketplace",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 5,
+      "stem": "Where do you browse Snowflake Marketplace listings and providers?",
+      "source_url": "https://docs.snowflake.com/en/collaboration/collaboration-listings-about#what-is-a-listing",
+      "evidence": "You can explore listings and providers on the Snowflake Marketplace through Snowsight.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "In Snowsight",
+          "correct": true,
+          "explanation": "You explore Marketplace listings and providers through Snowsight."
+        },
+        {
+          "id": "b",
+          "text": "Only in SnowSQL",
+          "correct": false,
+          "explanation": "Snowsight is the place to explore them.",
+          "ref": "SnowSQL"
+        },
+        {
+          "id": "c",
+          "text": "In the Information Schema",
+          "correct": false,
+          "explanation": "That holds object metadata, not listings to browse.",
+          "ref": "Information Schema"
+        },
+        {
+          "id": "d",
+          "text": "Only through Snowflake Support",
+          "correct": false,
+          "explanation": "Listings are self-service in Snowsight.",
+          "ref": "Snowsight"
+        }
+      ]
+    },
+    {
+      "id": "s5-sf-listings-marketplace-pressure-05",
+      "concept": "sf-listings-marketplace",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 5,
+      "stem": "A listing is opened to external consumers using Apache Spark. What can they read?",
+      "source_url": "https://docs.snowflake.com/en/collaboration/collaboration-listings-about#make-listings-available-to-open-clients",
+      "evidence": "External consumers can read only the Snowflake-managed Iceberg tables in the share.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the share's Snowflake-managed Iceberg tables",
+          "correct": true,
+          "explanation": "External consumers can read only the Snowflake-managed Iceberg tables in the share."
+        },
+        {
+          "id": "b",
+          "text": "Everything in the share",
+          "correct": false,
+          "explanation": "Other objects stay visible only to Snowflake consumers.",
+          "ref": "Open sharing"
+        },
+        {
+          "id": "c",
+          "text": "Only secure views",
+          "correct": false,
+          "explanation": "They read Iceberg tables, not views.",
+          "ref": "Secure views"
+        },
+        {
+          "id": "d",
+          "text": "Nothing; listings are Snowflake-only",
+          "correct": false,
+          "explanation": "Open clients can read Snowflake-managed Iceberg tables.",
+          "ref": "Open sharing"
+        }
+      ]
+    },
+    {
       "id": "s5-sf-native-apps-gap-01",
       "concept": "sf-native-apps",
       "round_type": "architecture_gap",
@@ -2072,6 +2702,132 @@
           "correct": false,
           "explanation": "That's Snowpipe.",
           "ref": "Snowpipe"
+        }
+      ]
+    },
+    {
+      "id": "s5-sf-native-apps-pressure-03",
+      "concept": "sf-native-apps",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 5,
+      "stem": "When does an app's setup script run?",
+      "source_url": "https://docs.snowflake.com/en/developer-guide/native-apps/native-apps-about#develop-and-test-an-application-package",
+      "evidence": "Contains SQL statements that are run when the consumer installs or upgrades an application or when a provider installs or upgrades an application for testing.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "When the app is installed or upgraded",
+          "correct": true,
+          "explanation": "The setup script runs when a consumer installs or upgrades the app, or a provider does so for testing."
+        },
+        {
+          "id": "b",
+          "text": "Every time a consumer queries the app",
+          "correct": false,
+          "explanation": "It runs on install and upgrade, not on each query.",
+          "ref": "Setup script"
+        },
+        {
+          "id": "c",
+          "text": "Only when the provider publishes a listing",
+          "correct": false,
+          "explanation": "Publishing a listing doesn't run it; installing does.",
+          "ref": "Listing"
+        },
+        {
+          "id": "d",
+          "text": "On a schedule set in the manifest",
+          "correct": false,
+          "explanation": "The manifest says where the script is, not a schedule.",
+          "ref": "Manifest file"
+        }
+      ]
+    },
+    {
+      "id": "s5-sf-native-apps-pressure-04",
+      "concept": "sf-native-apps",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 5,
+      "stem": "What is a Snowflake Native App, from the consumer's side?",
+      "source_url": "https://docs.snowflake.com/en/developer-guide/native-apps/native-apps-about#install-and-manage-an-application",
+      "evidence": "A Snowflake Native App is the database object installed in the consumer account.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "A database object installed in the consumer's account",
+          "correct": true,
+          "explanation": "A Snowflake Native App is the database object installed in the consumer account."
+        },
+        {
+          "id": "b",
+          "text": "The application package in the provider's account",
+          "correct": false,
+          "explanation": "The package lives with the provider; the app is what the consumer installs.",
+          "ref": "Application package"
+        },
+        {
+          "id": "c",
+          "text": "A Marketplace listing",
+          "correct": false,
+          "explanation": "A listing is how the app is offered, not the installed object.",
+          "ref": "Listing"
+        },
+        {
+          "id": "d",
+          "text": "A read-only database created from a share",
+          "correct": false,
+          "explanation": "That's how a consumer uses a plain share, not an app.",
+          "ref": "Secure Data Sharing"
+        }
+      ]
+    },
+    {
+      "id": "s5-sf-native-apps-pressure-05",
+      "concept": "sf-native-apps",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 5,
+      "stem": "Where is the location of an app's setup script specified?",
+      "source_url": "https://docs.snowflake.com/en/developer-guide/native-apps/native-apps-about#develop-and-test-an-application-package",
+      "evidence": "The location of the setup script is specified in the manifest file.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "In the manifest file",
+          "correct": true,
+          "explanation": "The manifest file specifies where the setup script is."
+        },
+        {
+          "id": "b",
+          "text": "In the listing",
+          "correct": false,
+          "explanation": "The listing offers the app; it doesn't point to the setup script.",
+          "ref": "Listing"
+        },
+        {
+          "id": "c",
+          "text": "In a Streamlit file",
+          "correct": false,
+          "explanation": "Streamlit is for the app's interface.",
+          "ref": "Streamlit"
+        },
+        {
+          "id": "d",
+          "text": "In the consumer's account parameters",
+          "correct": false,
+          "explanation": "The provider defines it in the manifest, not the consumer.",
+          "ref": "Manifest file"
         }
       ]
     }

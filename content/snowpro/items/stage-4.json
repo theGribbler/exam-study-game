@@ -775,6 +775,132 @@
       ]
     },
     {
+      "id": "s4-sf-workload-management-pressure-03",
+      "concept": "sf-workload-management",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "A warehouse runs out of memory during a query. Where does the data spill first?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-memory",
+      "evidence": "Performance degrades drastically when a warehouse runs out of memory while executing a query because memory bytes must “spill” onto local disk storage.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Local disk storage",
+          "correct": true,
+          "explanation": "Out of memory, bytes spill onto local disk first."
+        },
+        {
+          "id": "b",
+          "text": "Remote cloud storage",
+          "correct": false,
+          "explanation": "That comes second, if even more memory is needed.",
+          "ref": "Remote spilling"
+        },
+        {
+          "id": "c",
+          "text": "The result cache",
+          "correct": false,
+          "explanation": "The result cache stores finished results.",
+          "ref": "Result cache"
+        },
+        {
+          "id": "d",
+          "text": "Another warehouse",
+          "correct": false,
+          "explanation": "Work doesn't move to another warehouse.",
+          "ref": "Virtual warehouse"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-workload-management-pressure-04",
+      "concept": "sf-workload-management",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "Which is worse for query performance: spilling to local storage or to remote storage?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-memory",
+      "evidence": "If the query requires even more memory, it spills onto remote cloud-provider storage, which results in even worse performance.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Remote storage",
+          "correct": true,
+          "explanation": "Spilling onto remote cloud-provider storage results in even worse performance."
+        },
+        {
+          "id": "b",
+          "text": "Local storage",
+          "correct": false,
+          "explanation": "Local is bad; remote is worse.",
+          "ref": "Local spilling"
+        },
+        {
+          "id": "c",
+          "text": "They're the same",
+          "correct": false,
+          "explanation": "Remote is worse.",
+          "ref": "Spilling"
+        },
+        {
+          "id": "d",
+          "text": "Neither affects performance",
+          "correct": false,
+          "explanation": "Spilling degrades performance drastically.",
+          "ref": "Spilling"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-workload-management-pressure-05",
+      "concept": "sf-workload-management",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "Which tool shows which operation nodes in a query are causing data to spill?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-memory#recommendations",
+      "evidence": "You can use the Query Profile to identify which operation nodes are causing data to spill to storage.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Query Profile",
+          "correct": true,
+          "explanation": "The Query Profile shows which operation nodes are causing spilling."
+        },
+        {
+          "id": "b",
+          "text": "The Warehouse Activity chart",
+          "correct": false,
+          "explanation": "That shows warehouse load, including queuing.",
+          "ref": "Warehouse Activity chart"
+        },
+        {
+          "id": "c",
+          "text": "SHOW PARAMETERS",
+          "correct": false,
+          "explanation": "That lists parameter values.",
+          "ref": "SHOW PARAMETERS"
+        },
+        {
+          "id": "d",
+          "text": "The LOAD_HISTORY view",
+          "correct": false,
+          "explanation": "That's about data loading history.",
+          "ref": "LOAD_HISTORY view"
+        }
+      ]
+    },
+    {
       "id": "s4-sf-query-acceleration-gap-01",
       "concept": "sf-query-acceleration",
       "round_type": "architecture_gap",
@@ -1036,6 +1162,132 @@
       ]
     },
     {
+      "id": "s4-sf-query-acceleration-pressure-03",
+      "concept": "sf-query-acceleration",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "Which Snowflake edition does the Query Acceleration Service require?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service",
+      "evidence": "This feature requires Enterprise Edition (or higher).",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Enterprise Edition or higher",
+          "correct": true,
+          "explanation": "QAS requires Enterprise Edition (or higher)."
+        },
+        {
+          "id": "b",
+          "text": "Standard Edition",
+          "correct": false,
+          "explanation": "Standard doesn't include QAS.",
+          "ref": "Standard Edition"
+        },
+        {
+          "id": "c",
+          "text": "Business Critical or higher",
+          "correct": false,
+          "explanation": "Enterprise is enough.",
+          "ref": "Business Critical Edition"
+        },
+        {
+          "id": "d",
+          "text": "Any edition, at extra cost",
+          "correct": false,
+          "explanation": "It needs Enterprise or higher.",
+          "ref": "Snowflake editions"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-query-acceleration-pressure-04",
+      "concept": "sf-query-acceleration",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "Which warehouses have the Query Acceleration Service enabled by default?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service#enabling-query-acceleration",
+      "evidence": "The Query Acceleration Service is also enabled by default in Snowflake Gen2 standard warehouses and multi-cluster warehouses.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gen2 standard warehouses and multi-cluster warehouses",
+          "correct": true,
+          "explanation": "QAS is enabled by default in Gen2 standard and multi-cluster warehouses."
+        },
+        {
+          "id": "b",
+          "text": "All warehouses",
+          "correct": false,
+          "explanation": "Single-cluster Gen1 warehouses don't have it on by default.",
+          "ref": "Gen1 warehouses"
+        },
+        {
+          "id": "c",
+          "text": "None; it's always off until enabled",
+          "correct": false,
+          "explanation": "Some warehouse types have it on by default.",
+          "ref": "ENABLE_QUERY_ACCELERATION"
+        },
+        {
+          "id": "d",
+          "text": "Only Snowpark-optimized warehouses",
+          "correct": false,
+          "explanation": "The defaults are Gen2 standard and multi-cluster.",
+          "ref": "Snowpark-optimized warehouses"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-query-acceleration-pressure-05",
+      "concept": "sf-query-acceleration",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "Why can QAS speedups vary from one run to the next?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/query-acceleration-service",
+      "evidence": "The query acceleration service depends on server availability. Therefore, performance improvements might fluctuate over time.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "They depend on server availability",
+          "correct": true,
+          "explanation": "QAS depends on server availability, so improvements might fluctuate."
+        },
+        {
+          "id": "b",
+          "text": "QAS only runs at night",
+          "correct": false,
+          "explanation": "It isn't scheduled.",
+          "ref": "Query acceleration"
+        },
+        {
+          "id": "c",
+          "text": "The scale factor resets each hour",
+          "correct": false,
+          "explanation": "The scale factor is a setting you choose.",
+          "ref": "QUERY_ACCELERATION_MAX_SCALE_FACTOR"
+        },
+        {
+          "id": "d",
+          "text": "The results cache is cleared between runs",
+          "correct": false,
+          "explanation": "That's a different feature.",
+          "ref": "Result cache"
+        }
+      ]
+    },
+    {
       "id": "s4-sf-search-optimization-gap-01",
       "concept": "sf-search-optimization",
       "round_type": "architecture_gap",
@@ -1292,6 +1544,132 @@
           "correct": false,
           "explanation": "That defines a clustering key.",
           "ref": "Clustering keys"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-search-optimization-pressure-03",
+      "concept": "sf-search-optimization",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "Which Snowflake edition does search optimization require?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/search-optimization-service",
+      "evidence": "This feature requires Enterprise Edition (or higher).",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Enterprise Edition or higher",
+          "correct": true,
+          "explanation": "Search optimization requires Enterprise Edition (or higher)."
+        },
+        {
+          "id": "b",
+          "text": "Standard Edition",
+          "correct": false,
+          "explanation": "Standard doesn't include it.",
+          "ref": "Standard Edition"
+        },
+        {
+          "id": "c",
+          "text": "Business Critical only",
+          "correct": false,
+          "explanation": "Enterprise is enough.",
+          "ref": "Business Critical Edition"
+        },
+        {
+          "id": "d",
+          "text": "Virtual Private Snowflake only",
+          "correct": false,
+          "explanation": "Enterprise is enough.",
+          "ref": "Virtual Private Snowflake"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-search-optimization-pressure-04",
+      "concept": "sf-search-optimization",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "Besides equality lookups, which kind of search can search optimization speed up?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/search-optimization-service",
+      "evidence": "Substring and regular expression searches (for example, LIKE, ILIKE, RLIKE, and so on).",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Substring and regular expression searches, such as LIKE and RLIKE",
+          "correct": true,
+          "explanation": "It can speed up substring and regular expression searches like LIKE, ILIKE and RLIKE."
+        },
+        {
+          "id": "b",
+          "text": "Full table scans with no filter",
+          "correct": false,
+          "explanation": "It helps selective filters, not unfiltered scans.",
+          "ref": "Search optimization"
+        },
+        {
+          "id": "c",
+          "text": "Large aggregations over every row",
+          "correct": false,
+          "explanation": "That's more a materialized view or warehouse sizing job.",
+          "ref": "Materialized view"
+        },
+        {
+          "id": "d",
+          "text": "ORDER BY on every column",
+          "correct": false,
+          "explanation": "Sorting isn't what it speeds up.",
+          "ref": "Search optimization"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-search-optimization-pressure-05",
+      "concept": "sf-search-optimization",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "Can search optimization speed up geospatial queries?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/search-optimization-service",
+      "evidence": "Queries that use selected geospatial functions with GEOGRAPHY values.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, selected geospatial functions on GEOGRAPHY values",
+          "correct": true,
+          "explanation": "Search optimization supports queries using selected geospatial functions with GEOGRAPHY values."
+        },
+        {
+          "id": "b",
+          "text": "No, only text columns",
+          "correct": false,
+          "explanation": "It covers more than text.",
+          "ref": "Search optimization"
+        },
+        {
+          "id": "c",
+          "text": "Only on GEOMETRY values",
+          "correct": false,
+          "explanation": "The docs name GEOGRAPHY values.",
+          "ref": "GEOGRAPHY data type"
+        },
+        {
+          "id": "d",
+          "text": "Only through the Query Acceleration Service",
+          "correct": false,
+          "explanation": "That's a separate feature.",
+          "ref": "Query Acceleration Service"
         }
       ]
     },
@@ -2329,6 +2707,132 @@
       ]
     },
     {
+      "id": "s4-sf-flatten-pressure-03",
+      "concept": "sf-flatten",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "When FLATTEN expands an array, which output column holds each element's position?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/functions/flatten#output",
+      "evidence": "The index of the element, if it is an array; otherwise NULL.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "INDEX",
+          "correct": true,
+          "explanation": "INDEX holds the element's index for arrays, and NULL otherwise."
+        },
+        {
+          "id": "b",
+          "text": "SEQ",
+          "correct": false,
+          "explanation": "SEQ is a sequence number for the input record, not the element's position.",
+          "ref": "SEQ column"
+        },
+        {
+          "id": "c",
+          "text": "KEY",
+          "correct": false,
+          "explanation": "KEY holds the key for objects, not the array position.",
+          "ref": "KEY column"
+        },
+        {
+          "id": "d",
+          "text": "THIS",
+          "correct": false,
+          "explanation": "THIS is the element being flattened, useful in recursive flattening.",
+          "ref": "THIS column"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-flatten-pressure-04",
+      "concept": "sf-flatten",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "When FLATTEN expands a JSON object, which output column holds each field's name?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/functions/flatten#output",
+      "evidence": "For maps or objects, this column contains the key to the exploded value.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "KEY",
+          "correct": true,
+          "explanation": "For maps or objects, KEY contains the key to the exploded value."
+        },
+        {
+          "id": "b",
+          "text": "INDEX",
+          "correct": false,
+          "explanation": "INDEX is the position in an array, and NULL for objects.",
+          "ref": "INDEX column"
+        },
+        {
+          "id": "c",
+          "text": "PATH",
+          "correct": false,
+          "explanation": "PATH is the path to the element, not just its name.",
+          "ref": "PATH column"
+        },
+        {
+          "id": "d",
+          "text": "VALUE",
+          "correct": false,
+          "explanation": "VALUE holds the element's value, not its key.",
+          "ref": "VALUE column"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-flatten-pressure-05",
+      "concept": "sf-flatten",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "One order row expands into three rows with LATERAL FLATTEN. What happens to the order's other columns?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/functions/flatten#output",
+      "evidence": "If a single row from the original table resulted in multiple rows in the flattened view, the values in this input row are replicated to match the number of rows produced by FLATTEN.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "They're repeated on each of the three rows",
+          "correct": true,
+          "explanation": "The input row's values are replicated to match the number of rows FLATTEN produces."
+        },
+        {
+          "id": "b",
+          "text": "They appear only on the first row",
+          "correct": false,
+          "explanation": "Every output row gets the input row's values.",
+          "ref": "Lateral view"
+        },
+        {
+          "id": "c",
+          "text": "They're dropped from the output",
+          "correct": false,
+          "explanation": "The source table's columns stay accessible.",
+          "ref": "Lateral view"
+        },
+        {
+          "id": "d",
+          "text": "They become NULL",
+          "correct": false,
+          "explanation": "The values are copied, not nulled.",
+          "ref": "Lateral view"
+        }
+      ]
+    },
+    {
       "id": "s4-sf-unstructured-files-gap-01",
       "concept": "sf-unstructured-files",
       "round_type": "architecture_gap",
@@ -2589,6 +3093,132 @@
       ]
     },
     {
+      "id": "s4-sf-unstructured-files-pressure-03",
+      "concept": "sf-unstructured-files",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "Which function returns a scoped URL for a staged file?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro#types-of-urls-available-to-access-files",
+      "evidence": "Query the BUILD_SCOPED_FILE_URL function.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "BUILD_SCOPED_FILE_URL",
+          "correct": true,
+          "explanation": "You get a scoped URL by querying BUILD_SCOPED_FILE_URL."
+        },
+        {
+          "id": "b",
+          "text": "BUILD_STAGE_FILE_URL",
+          "correct": false,
+          "explanation": "That returns a file URL, which is permanent.",
+          "ref": "File URL"
+        },
+        {
+          "id": "c",
+          "text": "GET_PRESIGNED_URL",
+          "correct": false,
+          "explanation": "That returns a pre-signed URL anyone can open.",
+          "ref": "Pre-signed URL"
+        },
+        {
+          "id": "d",
+          "text": "GET_ABSOLUTE_PATH",
+          "correct": false,
+          "explanation": "That returns a file's path on the stage, not a URL to share.",
+          "ref": "GET_ABSOLUTE_PATH"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-unstructured-files-pressure-04",
+      "concept": "sf-unstructured-files",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "Who can use a scoped URL to open the file?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro#types-of-urls-available-to-access-files",
+      "evidence": "Only the user who generates a scoped URL can use the URL to access the referenced file.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the user who generated it",
+          "correct": true,
+          "explanation": "Only the user who generates a scoped URL can use it."
+        },
+        {
+          "id": "b",
+          "text": "Anyone who has the URL",
+          "correct": false,
+          "explanation": "That describes a pre-signed URL.",
+          "ref": "Pre-signed URL"
+        },
+        {
+          "id": "c",
+          "text": "Any role with READ on the stage",
+          "correct": false,
+          "explanation": "That's the rule for file URLs.",
+          "ref": "File URL"
+        },
+        {
+          "id": "d",
+          "text": "Any user in the account",
+          "correct": false,
+          "explanation": "Scoped URLs are tied to the user who generated them.",
+          "ref": "Scoped URL"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-unstructured-files-pressure-05",
+      "concept": "sf-unstructured-files",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "How long does a pre-signed URL stay valid?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/unstructured-intro#types-of-urls-available-to-access-files",
+      "evidence": "Length of time specified in the expiration_time argument.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "As long as the expiration_time argument says",
+          "correct": true,
+          "explanation": "A pre-signed URL lasts for the time set in expiration_time."
+        },
+        {
+          "id": "b",
+          "text": "Until the results cache expires (24 hours)",
+          "correct": false,
+          "explanation": "That's when a scoped URL expires.",
+          "ref": "Scoped URL"
+        },
+        {
+          "id": "c",
+          "text": "Forever",
+          "correct": false,
+          "explanation": "That's a file URL, which is permanent.",
+          "ref": "File URL"
+        },
+        {
+          "id": "d",
+          "text": "Until the user's session ends",
+          "correct": false,
+          "explanation": "Its life is set by expiration_time, not the session.",
+          "ref": "Pre-signed URL"
+        }
+      ]
+    },
+    {
       "id": "s4-sf-window-aggregate-gap-01",
       "concept": "sf-window-aggregate",
       "round_type": "architecture_gap",
@@ -2845,6 +3475,132 @@
           "correct": false,
           "explanation": "OVER marks the window version.",
           "ref": "OVER clause"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-window-aggregate-pressure-03",
+      "concept": "sf-window-aggregate",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "What usually turns SUM or AVG into a window function?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/functions-window-using#introduction",
+      "evidence": "In many cases, the OVER clause distinguishes a window function from a regular SQL function with the same name (such as AVG or SUM).",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "An OVER clause",
+          "correct": true,
+          "explanation": "The OVER clause distinguishes a window function from the regular function with the same name."
+        },
+        {
+          "id": "b",
+          "text": "A GROUP BY clause",
+          "correct": false,
+          "explanation": "GROUP BY makes it an aggregate per group.",
+          "ref": "GROUP BY"
+        },
+        {
+          "id": "c",
+          "text": "A HAVING clause",
+          "correct": false,
+          "explanation": "HAVING filters groups after aggregation.",
+          "ref": "HAVING"
+        },
+        {
+          "id": "d",
+          "text": "Wrapping it in FLATTEN",
+          "correct": false,
+          "explanation": "FLATTEN expands semi-structured values.",
+          "ref": "FLATTEN"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-window-aggregate-pressure-04",
+      "concept": "sf-window-aggregate",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "Is a window function with an empty OVER() clause valid?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/functions-window-using#introduction",
+      "evidence": "a window function with an empty OVER clause is valid",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes",
+          "correct": true,
+          "explanation": "A window function with an empty OVER clause is valid."
+        },
+        {
+          "id": "b",
+          "text": "No, OVER needs PARTITION BY",
+          "correct": false,
+          "explanation": "All the components can be optional.",
+          "ref": "PARTITION BY"
+        },
+        {
+          "id": "c",
+          "text": "No, OVER needs ORDER BY",
+          "correct": false,
+          "explanation": "ORDER BY is optional in many cases.",
+          "ref": "ORDER BY"
+        },
+        {
+          "id": "d",
+          "text": "Only for ranking functions",
+          "correct": false,
+          "explanation": "It's valid in general, depending on the function.",
+          "ref": "Ranking functions"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-window-aggregate-pressure-05",
+      "concept": "sf-window-aggregate",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 4,
+      "stem": "What is a window frame?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/functions-window-using#introduction",
+      "evidence": "A window frame is a fixed or variable set of rows relative",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "A fixed or variable set of rows relative to the current row",
+          "correct": true,
+          "explanation": "A window frame is a fixed or variable set of rows relative to the current row."
+        },
+        {
+          "id": "b",
+          "text": "The whole table",
+          "correct": false,
+          "explanation": "A frame is a set of rows within a partition.",
+          "ref": "Partition"
+        },
+        {
+          "id": "c",
+          "text": "A cached query result",
+          "correct": false,
+          "explanation": "That's the result cache.",
+          "ref": "Result cache"
+        },
+        {
+          "id": "d",
+          "text": "A time range that must use dates",
+          "correct": false,
+          "explanation": "Frames are defined by rows or ranges, not only dates.",
+          "ref": "Window frame"
         }
       ]
     }

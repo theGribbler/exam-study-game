@@ -521,6 +521,132 @@
       ]
     },
     {
+      "id": "s3-sf-stages-pressure-03",
+      "concept": "sf-stages",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "How do you reference the table stage for a table named mytable?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-local-file-system-create-stage#table-stages",
+      "evidence": "A table stage has the same name as the table. For example, a table named mytable has a stage referenced as @%mytable.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "@%mytable",
+          "correct": true,
+          "explanation": "A table stage has the table's name and is referenced as @%mytable."
+        },
+        {
+          "id": "b",
+          "text": "@~mytable",
+          "correct": false,
+          "explanation": "@~ is your user stage.",
+          "ref": "User stage"
+        },
+        {
+          "id": "c",
+          "text": "@mytable",
+          "correct": false,
+          "explanation": "@name references a named stage, not a table stage.",
+          "ref": "Named stage"
+        },
+        {
+          "id": "d",
+          "text": "@%stage.mytable",
+          "correct": false,
+          "explanation": "The table stage takes the table's name directly.",
+          "ref": "Table stage"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-stages-pressure-04",
+      "concept": "sf-stages",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "Can you drop your user stage when you no longer need it?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-local-file-system-create-stage#user-stages",
+      "evidence": "Unlike named stages, user stages cannot be altered or dropped.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No; user stages can't be altered or dropped",
+          "correct": true,
+          "explanation": "Unlike named stages, user stages cannot be altered or dropped."
+        },
+        {
+          "id": "b",
+          "text": "Yes, with DROP STAGE @~",
+          "correct": false,
+          "explanation": "User stages can't be dropped.",
+          "ref": "User stage"
+        },
+        {
+          "id": "c",
+          "text": "Yes, but only as ACCOUNTADMIN",
+          "correct": false,
+          "explanation": "No role can drop a user stage.",
+          "ref": "User stage"
+        },
+        {
+          "id": "d",
+          "text": "It's dropped automatically when the session ends",
+          "correct": false,
+          "explanation": "User stages are allocated to each user and persist.",
+          "ref": "Temporary stage"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-stages-pressure-05",
+      "concept": "sf-stages",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "Can you transform data while loading it from a table stage, using a query as the COPY source?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-local-file-system-create-stage#table-stages",
+      "evidence": "Table stages don’t support transforming data while loading it (using a query as the source for the COPY command).",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No; table stages don't support transforming while loading",
+          "correct": true,
+          "explanation": "Table stages don't support using a query as the COPY source."
+        },
+        {
+          "id": "b",
+          "text": "Yes, with any file format",
+          "correct": false,
+          "explanation": "File format doesn't change this limit.",
+          "ref": "Table stage"
+        },
+        {
+          "id": "c",
+          "text": "Only for JSON files",
+          "correct": false,
+          "explanation": "No file type is an exception.",
+          "ref": "Table stage"
+        },
+        {
+          "id": "d",
+          "text": "Yes, if the table owner runs the COPY",
+          "correct": false,
+          "explanation": "It's a limit of table stages, not a privilege question.",
+          "ref": "Table stage"
+        }
+      ]
+    },
+    {
       "id": "s3-sf-directory-tables-gap-01",
       "concept": "sf-directory-tables",
       "round_type": "architecture_gap",
@@ -778,6 +904,132 @@
           "correct": false,
           "explanation": "They catalog files; they don't load rows.",
           "ref": "COPY INTO"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-directory-tables-pressure-03",
+      "concept": "sf-directory-tables",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "Which kinds of stage support directory tables?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables#about-directory-tables",
+      "evidence": "Both external (external cloud storage) and internal (Snowflake) stages support directory tables.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both internal and external stages",
+          "correct": true,
+          "explanation": "Both external (cloud storage) and internal (Snowflake) stages support directory tables."
+        },
+        {
+          "id": "b",
+          "text": "Only external stages",
+          "correct": false,
+          "explanation": "Internal stages support directory tables too.",
+          "ref": "Internal stage"
+        },
+        {
+          "id": "c",
+          "text": "Only internal named stages",
+          "correct": false,
+          "explanation": "External stages support directory tables too.",
+          "ref": "External stage"
+        },
+        {
+          "id": "d",
+          "text": "Only user stages",
+          "correct": false,
+          "explanation": "Directory tables are added to internal or external stages, not just user stages.",
+          "ref": "User stage"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-directory-tables-pressure-04",
+      "concept": "sf-directory-tables",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "How do you control who can query a directory table?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables#about-directory-tables",
+      "evidence": "A directory table has no grantable privileges of its own.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Through privileges on its stage",
+          "correct": true,
+          "explanation": "A directory table has no grantable privileges of its own; access comes from privileges on the stage."
+        },
+        {
+          "id": "b",
+          "text": "GRANT SELECT ON the directory table",
+          "correct": false,
+          "explanation": "There is no privilege to grant on the directory table itself.",
+          "ref": "Directory table privileges"
+        },
+        {
+          "id": "c",
+          "text": "Through a masking policy on the table",
+          "correct": false,
+          "explanation": "Masking policies protect column values; they aren't how access to a directory table is granted.",
+          "ref": "Masking policy"
+        },
+        {
+          "id": "d",
+          "text": "Only ACCOUNTADMIN can ever query it",
+          "correct": false,
+          "explanation": "Any role with the right stage privilege can query it.",
+          "ref": "Stage privileges"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-directory-tables-pressure-05",
+      "concept": "sf-directory-tables",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "Which privilege does a role need on an internal stage to run SELECT FROM DIRECTORY?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-dirtables#access-control-requirements-for-directory-tables",
+      "evidence": "Internal stage: An account role or database role with the READ privilege on the stage.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "READ",
+          "correct": true,
+          "explanation": "Querying an internal stage's directory table needs the READ privilege on the stage."
+        },
+        {
+          "id": "b",
+          "text": "WRITE",
+          "correct": false,
+          "explanation": "WRITE is needed to refresh the metadata, not to query it.",
+          "ref": "WRITE privilege"
+        },
+        {
+          "id": "c",
+          "text": "OWNERSHIP",
+          "correct": false,
+          "explanation": "Ownership isn't required; READ is enough.",
+          "ref": "OWNERSHIP privilege"
+        },
+        {
+          "id": "d",
+          "text": "MONITOR USAGE",
+          "correct": false,
+          "explanation": "MONITOR USAGE is for billing history, not for reading the file list.",
+          "ref": "MONITOR USAGE privilege"
         }
       ]
     },
@@ -1291,6 +1543,132 @@
           "text": "Only with ON_ERROR = CONTINUE",
           "correct": false,
           "explanation": "ON_ERROR doesn't enable it.",
+          "ref": "ON_ERROR"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-copy-error-handling-pressure-03",
+      "concept": "sf-copy-error-handling",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "Which ON_ERROR value is slower than the others because it buffers each entire file?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table#copy-options-copyoptions",
+      "evidence": "For this reason, SKIP_FILE is slower than either CONTINUE or ABORT_STATEMENT.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "SKIP_FILE",
+          "correct": true,
+          "explanation": "SKIP_FILE buffers an entire file, so it's slower than CONTINUE or ABORT_STATEMENT."
+        },
+        {
+          "id": "b",
+          "text": "CONTINUE",
+          "correct": false,
+          "explanation": "CONTINUE is faster than SKIP_FILE.",
+          "ref": "ON_ERROR = CONTINUE"
+        },
+        {
+          "id": "c",
+          "text": "ABORT_STATEMENT",
+          "correct": false,
+          "explanation": "ABORT_STATEMENT is faster than SKIP_FILE.",
+          "ref": "ON_ERROR = ABORT_STATEMENT"
+        },
+        {
+          "id": "d",
+          "text": "They all run at the same speed",
+          "correct": false,
+          "explanation": "SKIP_FILE is slower.",
+          "ref": "ON_ERROR"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-copy-error-handling-pressure-04",
+      "concept": "sf-copy-error-handling",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "A load finished yesterday with some rows rejected. Which table function shows the errors it hit?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table#optional-parameters",
+      "evidence": "Use the VALIDATE table function to view the errors encountered during a previous load.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "VALIDATE",
+          "correct": true,
+          "explanation": "The VALIDATE table function shows errors from a previous load."
+        },
+        {
+          "id": "b",
+          "text": "VALIDATION_MODE",
+          "correct": false,
+          "explanation": "That's a COPY parameter that checks files before loading.",
+          "ref": "VALIDATION_MODE"
+        },
+        {
+          "id": "c",
+          "text": "RESULT_SCAN",
+          "correct": false,
+          "explanation": "RESULT_SCAN returns a query's result set, not load errors.",
+          "ref": "RESULT_SCAN"
+        },
+        {
+          "id": "d",
+          "text": "FLATTEN",
+          "correct": false,
+          "explanation": "FLATTEN expands semi-structured values.",
+          "ref": "FLATTEN"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-copy-error-handling-pressure-05",
+      "concept": "sf-copy-error-handling",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "Can VALIDATION_MODE be used when loading into an Iceberg table?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table#optional-parameters",
+      "evidence": "VALIDATION_MODE isn’t supported for Iceberg tables.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No",
+          "correct": true,
+          "explanation": "VALIDATION_MODE isn't supported for Iceberg tables."
+        },
+        {
+          "id": "b",
+          "text": "Yes, with RETURN_ERRORS only",
+          "correct": false,
+          "explanation": "No VALIDATION_MODE value works for Iceberg tables.",
+          "ref": "VALIDATION_MODE"
+        },
+        {
+          "id": "c",
+          "text": "Yes, if the table is Snowflake-managed",
+          "correct": false,
+          "explanation": "Iceberg tables aren't supported either way.",
+          "ref": "Iceberg tables"
+        },
+        {
+          "id": "d",
+          "text": "Only with ON_ERROR = CONTINUE",
+          "correct": false,
+          "explanation": "ON_ERROR doesn't change this.",
           "ref": "ON_ERROR"
         }
       ]
@@ -2072,6 +2450,132 @@
       ]
     },
     {
+      "id": "s3-sf-snowpipe-streaming-pressure-03",
+      "concept": "sf-snowpipe-streaming",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "How is Snowpipe Streaming (high-performance architecture) billed?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/snowpipe-streaming/data-load-snowpipe-streaming-overview#why-use-snowpipe-streaming",
+      "evidence": "Transparent pricing: Throughput-based billing calculated by credits per uncompressed GB of data ingested.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Credits per uncompressed GB ingested",
+          "correct": true,
+          "explanation": "Billing is throughput-based: credits per uncompressed GB of data ingested."
+        },
+        {
+          "id": "b",
+          "text": "By the hour of the warehouse you choose",
+          "correct": false,
+          "explanation": "It doesn't run on your warehouse.",
+          "ref": "Virtual warehouse"
+        },
+        {
+          "id": "c",
+          "text": "Per file loaded",
+          "correct": false,
+          "explanation": "There are no files; rows stream in.",
+          "ref": "Snowpipe"
+        },
+        {
+          "id": "d",
+          "text": "Free; only storage is billed",
+          "correct": false,
+          "explanation": "Ingestion is billed by throughput.",
+          "ref": "Snowpipe Streaming"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-snowpipe-streaming-pressure-04",
+      "concept": "sf-snowpipe-streaming",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "Which Snowpipe Streaming channel type is the recommended starting point for most new applications?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/snowpipe-streaming/data-load-snowpipe-streaming-overview",
+      "evidence": "Elastic Channels are the recommended starting point for most new applications.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Elastic Channels",
+          "correct": true,
+          "explanation": "Elastic Channels are the recommended starting point for most new applications."
+        },
+        {
+          "id": "b",
+          "text": "Named Channels",
+          "correct": false,
+          "explanation": "Use those when you need strict ordering, such as Kafka partitions or CDC.",
+          "ref": "Named Channels"
+        },
+        {
+          "id": "c",
+          "text": "Classic Snowpipe channels",
+          "correct": false,
+          "explanation": "Classic Snowpipe loads files, not channels.",
+          "ref": "Snowpipe"
+        },
+        {
+          "id": "d",
+          "text": "External channels",
+          "correct": false,
+          "explanation": "Not a Snowpipe Streaming channel type.",
+          "ref": "Snowpipe Streaming"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-snowpipe-streaming-pressure-05",
+      "concept": "sf-snowpipe-streaming",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "How quickly can rows sent with Snowpipe Streaming become queryable in Snowflake?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/snowpipe-streaming/data-load-snowpipe-streaming-overview",
+      "evidence": "As low as 5 seconds ingest-to-queryable latency",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "In as little as about 5 seconds",
+          "correct": true,
+          "explanation": "Ingest-to-queryable latency can be as low as 5 seconds."
+        },
+        {
+          "id": "b",
+          "text": "About an hour",
+          "correct": false,
+          "explanation": "Streaming is near real time.",
+          "ref": "Snowpipe Streaming"
+        },
+        {
+          "id": "c",
+          "text": "After the next COPY INTO runs",
+          "correct": false,
+          "explanation": "No COPY is needed; rows go straight in.",
+          "ref": "COPY INTO"
+        },
+        {
+          "id": "d",
+          "text": "After the next file notification",
+          "correct": false,
+          "explanation": "That's how auto-ingest Snowpipe works.",
+          "ref": "Snowpipe"
+        }
+      ]
+    },
+    {
       "id": "s3-sf-streams-gap-01",
       "concept": "sf-streams",
       "round_type": "architecture_gap",
@@ -2590,6 +3094,132 @@
           "correct": false,
           "explanation": "New tasks start suspended.",
           "ref": "ALTER TASK RESUME"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-tasks-pressure-03",
+      "concept": "sf-tasks",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "How do you make a task use serverless compute?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro#create-a-task-using-the-serverless-compute-model",
+      "evidence": "Use CREATE TASK to define the task. Don’t include the WAREHOUSE parameter.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leave out the WAREHOUSE parameter in CREATE TASK",
+          "correct": true,
+          "explanation": "A task without the WAREHOUSE parameter uses the serverless model."
+        },
+        {
+          "id": "b",
+          "text": "Set WAREHOUSE = SERVERLESS",
+          "correct": false,
+          "explanation": "There's no such warehouse value; omit the parameter.",
+          "ref": "WAREHOUSE parameter"
+        },
+        {
+          "id": "c",
+          "text": "Create the task in a serverless schema",
+          "correct": false,
+          "explanation": "Schemas don't decide the compute model.",
+          "ref": "Serverless tasks"
+        },
+        {
+          "id": "d",
+          "text": "Grant the task the USAGE privilege on Snowpipe",
+          "correct": false,
+          "explanation": "Snowpipe isn't involved.",
+          "ref": "Snowpipe"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-tasks-pressure-04",
+      "concept": "sf-tasks",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "How does Snowflake decide how much compute a serverless task gets?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro#serverless-tasks",
+      "evidence": "The prediction is based on a dynamic analysis of the most recent runs of the same task.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "From an analysis of the task's recent runs",
+          "correct": true,
+          "explanation": "Snowflake predicts the size from a dynamic analysis of the task's most recent runs."
+        },
+        {
+          "id": "b",
+          "text": "It always uses an XSMALL warehouse",
+          "correct": false,
+          "explanation": "XSMALL is only the default minimum; size adapts.",
+          "ref": "SERVERLESS_TASK_MIN_STATEMENT_SIZE"
+        },
+        {
+          "id": "c",
+          "text": "From the WAREHOUSE parameter",
+          "correct": false,
+          "explanation": "Serverless tasks have no WAREHOUSE parameter.",
+          "ref": "WAREHOUSE parameter"
+        },
+        {
+          "id": "d",
+          "text": "From the account's default warehouse",
+          "correct": false,
+          "explanation": "Serverless compute is assigned by Snowflake, not borrowed.",
+          "ref": "User-managed tasks"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-tasks-pressure-05",
+      "concept": "sf-tasks",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 3,
+      "stem": "Which parameter caps the warehouse size a serverless task can scale to, to prevent unexpected costs?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tasks-intro#cost-and-performance-warehouse-sizes",
+      "evidence": "SERVERLESS_TASK_MAX_STATEMENT_SIZE: the maximum warehouse size to prevent unexpected costs (default: XXLARGE).",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "SERVERLESS_TASK_MAX_STATEMENT_SIZE",
+          "correct": true,
+          "explanation": "It sets the maximum warehouse size, XXLARGE by default."
+        },
+        {
+          "id": "b",
+          "text": "SERVERLESS_TASK_MIN_STATEMENT_SIZE",
+          "correct": false,
+          "explanation": "That sets the minimum size, for predictable performance.",
+          "ref": "SERVERLESS_TASK_MIN_STATEMENT_SIZE"
+        },
+        {
+          "id": "c",
+          "text": "USER_TASK_TIMEOUT_MS",
+          "correct": false,
+          "explanation": "That limits run time, not warehouse size.",
+          "ref": "USER_TASK_TIMEOUT_MS"
+        },
+        {
+          "id": "d",
+          "text": "MAX_CLUSTER_COUNT",
+          "correct": false,
+          "explanation": "That's a multi-cluster warehouse setting.",
+          "ref": "Multi-cluster warehouse"
         }
       ]
     },

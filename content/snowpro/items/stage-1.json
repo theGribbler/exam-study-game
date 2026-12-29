@@ -623,6 +623,132 @@
       ]
     },
     {
+      "id": "s1-sf-editions-pressure-03",
+      "concept": "sf-editions",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "stem": "Which edition is Snowflake's introductory offering?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions#standard-edition",
+      "evidence": "Standard Edition is our introductory level offering, providing full, unlimited access to all of Snowflake’s standard features.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Standard",
+          "correct": true,
+          "explanation": "Standard Edition is the introductory level offering."
+        },
+        {
+          "id": "b",
+          "text": "Enterprise",
+          "correct": false,
+          "explanation": "Enterprise adds features for large organizations.",
+          "ref": "Enterprise Edition"
+        },
+        {
+          "id": "c",
+          "text": "Business Critical",
+          "correct": false,
+          "explanation": "Business Critical adds security and data protection.",
+          "ref": "Business Critical Edition"
+        },
+        {
+          "id": "d",
+          "text": "Virtual Private Snowflake",
+          "correct": false,
+          "explanation": "VPS is the highest security level.",
+          "ref": "Virtual Private Snowflake"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-editions-pressure-04",
+      "concept": "sf-editions",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "stem": "Which edition adds features for large-scale enterprises on top of everything in Standard?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions#enterprise-edition",
+      "evidence": "Enterprise Edition provides all the features and services of Standard Edition, with additional features that are designed specifically for the needs of large-scale enterprises and organizations.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Enterprise",
+          "correct": true,
+          "explanation": "Enterprise has all of Standard plus features for large-scale enterprises."
+        },
+        {
+          "id": "b",
+          "text": "Business Critical",
+          "correct": false,
+          "explanation": "Business Critical builds on Enterprise, adding security.",
+          "ref": "Business Critical Edition"
+        },
+        {
+          "id": "c",
+          "text": "Virtual Private Snowflake",
+          "correct": false,
+          "explanation": "VPS builds on Business Critical.",
+          "ref": "Virtual Private Snowflake"
+        },
+        {
+          "id": "d",
+          "text": "Standard Plus",
+          "correct": false,
+          "explanation": "There's no Standard Plus edition.",
+          "ref": "Snowflake editions"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-editions-pressure-05",
+      "concept": "sf-editions",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "stem": "What was Business Critical Edition formerly called?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/intro-editions#business-critical-edition",
+      "evidence": "Business Critical Edition, formerly known as Enterprise for Sensitive Data (ESD), offers even higher levels of data protection",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Enterprise for Sensitive Data (ESD)",
+          "correct": true,
+          "explanation": "Business Critical was formerly Enterprise for Sensitive Data."
+        },
+        {
+          "id": "b",
+          "text": "Virtual Private Snowflake",
+          "correct": false,
+          "explanation": "VPS is a separate, higher edition.",
+          "ref": "Virtual Private Snowflake"
+        },
+        {
+          "id": "c",
+          "text": "Enterprise Plus",
+          "correct": false,
+          "explanation": "Not a former name.",
+          "ref": "Business Critical Edition"
+        },
+        {
+          "id": "d",
+          "text": "Premier",
+          "correct": false,
+          "explanation": "Premier is a support level, not an edition.",
+          "ref": "Snowflake support"
+        }
+      ]
+    },
+    {
       "id": "s1-sf-interfaces-gap-01",
       "concept": "sf-interfaces",
       "round_type": "architecture_gap",
@@ -1535,6 +1661,132 @@
       ]
     },
     {
+      "id": "s1-sf-parameters-pressure-03",
+      "concept": "sf-parameters",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "stem": "Which type are most Snowflake parameters?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/parameters#session-parameters",
+      "evidence": "Most parameters are session parameters",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Session parameters",
+          "correct": true,
+          "explanation": "Most parameters are session parameters."
+        },
+        {
+          "id": "b",
+          "text": "Account parameters",
+          "correct": false,
+          "explanation": "Account parameters are a smaller group set only at the account level.",
+          "ref": "Account parameters"
+        },
+        {
+          "id": "c",
+          "text": "Object parameters",
+          "correct": false,
+          "explanation": "Object parameters apply to objects such as warehouses and tables.",
+          "ref": "Object parameters"
+        },
+        {
+          "id": "d",
+          "text": "User parameters",
+          "correct": false,
+          "explanation": "There's no separate user parameter type.",
+          "ref": "Parameter types"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-parameters-pressure-04",
+      "concept": "sf-parameters",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "stem": "Which command can an account administrator use to set object parameters for objects across the account?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/parameters#object-parameters",
+      "evidence": "Account administrators can run the ALTER ACCOUNT command to set object parameters for objects",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "ALTER ACCOUNT",
+          "correct": true,
+          "explanation": "Account administrators run ALTER ACCOUNT to set object parameters account-wide."
+        },
+        {
+          "id": "b",
+          "text": "ALTER SESSION",
+          "correct": false,
+          "explanation": "That overrides session parameters for the current session.",
+          "ref": "ALTER SESSION"
+        },
+        {
+          "id": "c",
+          "text": "ALTER USER",
+          "correct": false,
+          "explanation": "That overrides session parameters for a user.",
+          "ref": "ALTER USER"
+        },
+        {
+          "id": "d",
+          "text": "SHOW PARAMETERS",
+          "correct": false,
+          "explanation": "That displays parameters; it doesn't set them.",
+          "ref": "SHOW PARAMETERS"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-parameters-pressure-05",
+      "concept": "sf-parameters",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "stem": "Do Snowflake parameters have default values?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/parameters",
+      "evidence": "All parameters have default values.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, all of them",
+          "correct": true,
+          "explanation": "All parameters have default values."
+        },
+        {
+          "id": "b",
+          "text": "Only account parameters",
+          "correct": false,
+          "explanation": "Every parameter has one.",
+          "ref": "Account parameters"
+        },
+        {
+          "id": "c",
+          "text": "Only session parameters",
+          "correct": false,
+          "explanation": "Every parameter has one.",
+          "ref": "Session parameters"
+        },
+        {
+          "id": "d",
+          "text": "No; each must be set before use",
+          "correct": false,
+          "explanation": "They all start from a default.",
+          "ref": "Parameters"
+        }
+      ]
+    },
+    {
       "id": "s1-sf-warehouse-types-gap-01",
       "concept": "sf-warehouse-types",
       "round_type": "architecture_gap",
@@ -1827,6 +2079,132 @@
           "correct": false,
           "explanation": "The conversion takes effect for new queries right away.",
           "ref": "Gen2 conversion"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-warehouse-types-pressure-03",
+      "concept": "sf-warehouse-types",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "stem": "How do creating and resuming a Snowpark-optimized warehouse compare with a standard warehouse?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-snowpark-optimized#when-to-use-a-snowpark-optimized-warehouse",
+      "evidence": "Initial creation and resumption of a Snowpark-optimized virtual warehouse might take longer than standard warehouses.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "They might take longer",
+          "correct": true,
+          "explanation": "Creating and resuming a Snowpark-optimized warehouse might take longer than a standard one."
+        },
+        {
+          "id": "b",
+          "text": "They're always faster",
+          "correct": false,
+          "explanation": "They might be slower.",
+          "ref": "Snowpark-optimized warehouse"
+        },
+        {
+          "id": "c",
+          "text": "They're exactly the same",
+          "correct": false,
+          "explanation": "They might take longer.",
+          "ref": "Snowpark-optimized warehouse"
+        },
+        {
+          "id": "d",
+          "text": "Snowpark-optimized warehouses can't be suspended",
+          "correct": false,
+          "explanation": "They can be suspended and resumed.",
+          "ref": "Auto-suspend"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-warehouse-types-pressure-04",
+      "concept": "sf-warehouse-types",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "stem": "A workload is plain SQL with no Snowpark code. Will a Snowpark-optimized warehouse help it?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-snowpark-optimized#when-to-use-a-snowpark-optimized-warehouse",
+      "evidence": "Workloads that don’t use Snowpark might not benefit from running on Snowpark-optimized warehouses.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Probably not",
+          "correct": true,
+          "explanation": "Workloads that don't use Snowpark might not benefit from Snowpark-optimized warehouses."
+        },
+        {
+          "id": "b",
+          "text": "Yes, always, because of the extra memory",
+          "correct": false,
+          "explanation": "Extra memory helps memory-heavy Snowpark code, not plain SQL by default.",
+          "ref": "Snowpark-optimized warehouse"
+        },
+        {
+          "id": "c",
+          "text": "Yes, it doubles SQL speed",
+          "correct": false,
+          "explanation": "There's no such promise.",
+          "ref": "Snowpark-optimized warehouse"
+        },
+        {
+          "id": "d",
+          "text": "It can't run SQL at all",
+          "correct": false,
+          "explanation": "It runs SQL; it just might not help.",
+          "ref": "Snowpark-optimized warehouse"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-warehouse-types-pressure-05",
+      "concept": "sf-warehouse-types",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "stem": "Does the Gen1/Gen2 generation setting apply to Snowpark-optimized warehouses?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-gen2",
+      "evidence": "This feature applies to standard warehouses. It doesn’t apply to Snowpark-optimized warehouses.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, only to standard warehouses",
+          "correct": true,
+          "explanation": "Generation applies to standard warehouses, not Snowpark-optimized ones."
+        },
+        {
+          "id": "b",
+          "text": "Yes, to every warehouse type",
+          "correct": false,
+          "explanation": "It's for standard warehouses only.",
+          "ref": "Gen2 warehouses"
+        },
+        {
+          "id": "c",
+          "text": "Only to Snowpark-optimized warehouses",
+          "correct": false,
+          "explanation": "It's the opposite.",
+          "ref": "Gen2 warehouses"
+        },
+        {
+          "id": "d",
+          "text": "Only to multi-cluster warehouses",
+          "correct": false,
+          "explanation": "It's about standard warehouses, single or multi-cluster.",
+          "ref": "Multi-cluster warehouse"
         }
       ]
     },
@@ -2150,6 +2528,132 @@
       ]
     },
     {
+      "id": "s1-sf-warehouse-scaling-pressure-03",
+      "concept": "sf-warehouse-scaling",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "stem": "How do you run a multi-cluster warehouse in auto-scale mode?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster#maximized-vs-auto-scale",
+      "evidence": "This mode is enabled by specifying different values for maximum and minimum number of clusters.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Set different minimum and maximum cluster counts",
+          "correct": true,
+          "explanation": "Auto-scale mode is enabled by giving minimum and maximum different values."
+        },
+        {
+          "id": "b",
+          "text": "Set the same minimum and maximum",
+          "correct": false,
+          "explanation": "That's maximized mode.",
+          "ref": "Maximized mode"
+        },
+        {
+          "id": "c",
+          "text": "Set SCALING_POLICY = AUTO",
+          "correct": false,
+          "explanation": "SCALING_POLICY is Standard or Economy; the cluster counts choose the mode.",
+          "ref": "SCALING_POLICY"
+        },
+        {
+          "id": "d",
+          "text": "Resize the warehouse to X-Large",
+          "correct": false,
+          "explanation": "Size and cluster count are separate settings.",
+          "ref": "Warehouse size"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-warehouse-scaling-pressure-04",
+      "concept": "sf-warehouse-scaling",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "stem": "Which property controls how an auto-scale multi-cluster warehouse starts and stops clusters, to help control credits?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster#maximized-vs-auto-scale",
+      "evidence": "To help control the usage of credits in Auto-scale mode, Snowflake provides a property, SCALING_POLICY, that determines the scaling policy",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "SCALING_POLICY",
+          "correct": true,
+          "explanation": "SCALING_POLICY determines the scaling policy in auto-scale mode."
+        },
+        {
+          "id": "b",
+          "text": "AUTO_SUSPEND",
+          "correct": false,
+          "explanation": "That suspends the whole warehouse when idle.",
+          "ref": "AUTO_SUSPEND"
+        },
+        {
+          "id": "c",
+          "text": "MAX_CONCURRENCY_LEVEL",
+          "correct": false,
+          "explanation": "That limits concurrent statements per cluster.",
+          "ref": "MAX_CONCURRENCY_LEVEL"
+        },
+        {
+          "id": "d",
+          "text": "WAREHOUSE_SIZE",
+          "correct": false,
+          "explanation": "That sets compute per cluster.",
+          "ref": "Warehouse size"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-warehouse-scaling-pressure-05",
+      "concept": "sf-warehouse-scaling",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "stem": "How does warehouse size affect the maximum number of clusters a multi-cluster warehouse can have?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-multicluster#upper-limit-on-number-of-clusters-for-a-multi-cluster-warehouse",
+      "evidence": "Larger warehouse sizes have lower limits on the number of clusters.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Larger sizes have lower cluster limits",
+          "correct": true,
+          "explanation": "Larger warehouse sizes have lower limits on the number of clusters."
+        },
+        {
+          "id": "b",
+          "text": "Larger sizes allow more clusters",
+          "correct": false,
+          "explanation": "It's the other way around.",
+          "ref": "Multi-cluster warehouse"
+        },
+        {
+          "id": "c",
+          "text": "Size has no effect on the limit",
+          "correct": false,
+          "explanation": "The maximum depends on size.",
+          "ref": "Multi-cluster warehouse"
+        },
+        {
+          "id": "d",
+          "text": "Every size is capped at 2 clusters",
+          "correct": false,
+          "explanation": "Limits vary by size.",
+          "ref": "Multi-cluster warehouse"
+        }
+      ]
+    },
+    {
       "id": "s1-sf-warehouse-practices-gap-01",
       "concept": "sf-warehouse-practices",
       "round_type": "architecture_gap",
@@ -2449,6 +2953,132 @@
           "correct": false,
           "explanation": "It can, with 0 or NULL.",
           "ref": "AUTO_SUSPEND"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-warehouse-practices-pressure-03",
+      "concept": "sf-warehouse-practices",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "stem": "Which affects a query's compute needs more: the overall size of the tables or their number of rows?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations#how-does-query-composition-impact-warehouse-processing",
+      "evidence": "The overall size of the tables being queried has more impact than the number of rows.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The overall size of the tables",
+          "correct": true,
+          "explanation": "Overall table size has more impact than the number of rows."
+        },
+        {
+          "id": "b",
+          "text": "The number of rows",
+          "correct": false,
+          "explanation": "Size matters more than row count.",
+          "ref": "Warehouse sizing"
+        },
+        {
+          "id": "c",
+          "text": "They matter equally",
+          "correct": false,
+          "explanation": "Size has more impact.",
+          "ref": "Warehouse sizing"
+        },
+        {
+          "id": "d",
+          "text": "Neither; only the number of users",
+          "correct": false,
+          "explanation": "Table size matters too.",
+          "ref": "Concurrency"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-warehouse-practices-pressure-04",
+      "concept": "sf-warehouse-practices",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "stem": "Snowflake bills warehouses per second. What does it suggest about choosing a warehouse size?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations",
+      "evidence": "Don’t focus on warehouse size. Snowflake utilizes per-second billing, so you can run larger warehouses (Large, X-Large, 2X-Large, etc.) and simply suspend them when not in use.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Don't focus on size; run larger and suspend when idle",
+          "correct": true,
+          "explanation": "With per-second billing you can run larger warehouses and suspend them when not in use."
+        },
+        {
+          "id": "b",
+          "text": "Always start with X-Small",
+          "correct": false,
+          "explanation": "The advice is not to focus on size.",
+          "ref": "Warehouse sizing"
+        },
+        {
+          "id": "c",
+          "text": "Pick the largest size and never suspend",
+          "correct": false,
+          "explanation": "Suspending when idle is part of the advice.",
+          "ref": "Auto-suspend"
+        },
+        {
+          "id": "d",
+          "text": "Size by the number of tables",
+          "correct": false,
+          "explanation": "Workload and testing decide size.",
+          "ref": "Warehouse sizing"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-warehouse-practices-pressure-05",
+      "concept": "sf-warehouse-practices",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "stem": "For large, complex queries, how does performance generally change with warehouse size?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations#how-does-query-composition-impact-warehouse-processing",
+      "evidence": "For the most part, queries scale linearly with respect to warehouse size, particularly for larger, more complex queries.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "It scales roughly linearly",
+          "correct": true,
+          "explanation": "Queries scale linearly with warehouse size, particularly larger, more complex ones."
+        },
+        {
+          "id": "b",
+          "text": "It doesn't change",
+          "correct": false,
+          "explanation": "Bigger warehouses help complex queries.",
+          "ref": "Warehouse sizing"
+        },
+        {
+          "id": "c",
+          "text": "It gets slower on bigger warehouses",
+          "correct": false,
+          "explanation": "More compute generally helps.",
+          "ref": "Warehouse sizing"
+        },
+        {
+          "id": "d",
+          "text": "It only improves with more clusters",
+          "correct": false,
+          "explanation": "Clusters help concurrency; size helps complex queries.",
+          "ref": "Multi-cluster warehouse"
         }
       ]
     },
@@ -3067,6 +3697,132 @@
       ]
     },
     {
+      "id": "s1-sf-table-types-pressure-03",
+      "concept": "sf-table-types",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "stem": "A session creates a temporary table with the same name as a permanent table in the same schema. Which table do that session's queries use?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tables-temp-transient#potential-naming-conflicts-with-other-table-types",
+      "evidence": "However, note that the temporary table takes precedence in the session over any other table with the same name in the same schema.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The temporary table",
+          "correct": true,
+          "explanation": "The temporary table takes precedence in the session over any table with the same name in the same schema."
+        },
+        {
+          "id": "b",
+          "text": "The permanent table",
+          "correct": false,
+          "explanation": "The temporary table hides it in that session.",
+          "ref": "Permanent table"
+        },
+        {
+          "id": "c",
+          "text": "Snowflake rejects the CREATE because the name is taken",
+          "correct": false,
+          "explanation": "Temporary tables aren't bound by the same uniqueness rules.",
+          "ref": "Temporary table"
+        },
+        {
+          "id": "d",
+          "text": "Whichever table was created first",
+          "correct": false,
+          "explanation": "Creation order doesn't matter; the temporary one wins.",
+          "ref": "Temporary table"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-table-types-pressure-04",
+      "concept": "sf-table-types",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "stem": "Do you need the CREATE TABLE privilege on a schema to create a temporary table in it?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tables-temp-transient#creating-a-temporary-table",
+      "evidence": "Note that creating a temporary table does not require the CREATE TABLE privilege on the schema in which the object is created.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No",
+          "correct": true,
+          "explanation": "Creating a temporary table doesn't require CREATE TABLE on the schema."
+        },
+        {
+          "id": "b",
+          "text": "Yes, the same as any table",
+          "correct": false,
+          "explanation": "Temporary tables are the exception.",
+          "ref": "CREATE TABLE privilege"
+        },
+        {
+          "id": "c",
+          "text": "Only OWNERSHIP of the schema",
+          "correct": false,
+          "explanation": "No schema privilege is needed for this.",
+          "ref": "OWNERSHIP privilege"
+        },
+        {
+          "id": "d",
+          "text": "Only CREATE TEMPORARY TABLE, a separate privilege",
+          "correct": false,
+          "explanation": "There's no such privilege; none is needed.",
+          "ref": "Temporary table"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-table-types-pressure-05",
+      "concept": "sf-table-types",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "stem": "Can a hybrid table be temporary or transient?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/tables-temp-transient",
+      "evidence": "You cannot create hybrid tables that are temporary or transient.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No",
+          "correct": true,
+          "explanation": "You cannot create hybrid tables that are temporary or transient."
+        },
+        {
+          "id": "b",
+          "text": "Yes, either",
+          "correct": false,
+          "explanation": "Neither is allowed for hybrid tables.",
+          "ref": "Hybrid table"
+        },
+        {
+          "id": "c",
+          "text": "Transient only",
+          "correct": false,
+          "explanation": "Hybrid tables can't be transient.",
+          "ref": "Transient table"
+        },
+        {
+          "id": "d",
+          "text": "Temporary only",
+          "correct": false,
+          "explanation": "Hybrid tables can't be temporary.",
+          "ref": "Temporary table"
+        }
+      ]
+    },
+    {
       "id": "s1-sf-view-types-gap-01",
       "concept": "sf-view-types",
       "round_type": "architecture_gap",
@@ -3358,6 +4114,132 @@
           "correct": false,
           "explanation": "No task is involved.",
           "ref": "Tasks"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-view-types-pressure-03",
+      "concept": "sf-view-types",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "stem": "Which Snowflake edition do materialized views require?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/views-materialized",
+      "evidence": "Materialized views require Enterprise Edition.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Enterprise Edition",
+          "correct": true,
+          "explanation": "Materialized views require Enterprise Edition."
+        },
+        {
+          "id": "b",
+          "text": "Standard Edition",
+          "correct": false,
+          "explanation": "Standard doesn't include materialized views.",
+          "ref": "Standard Edition"
+        },
+        {
+          "id": "c",
+          "text": "Business Critical only",
+          "correct": false,
+          "explanation": "Enterprise is enough.",
+          "ref": "Business Critical Edition"
+        },
+        {
+          "id": "d",
+          "text": "Virtual Private Snowflake only",
+          "correct": false,
+          "explanation": "Enterprise is enough.",
+          "ref": "Virtual Private Snowflake"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-view-types-pressure-04",
+      "concept": "sf-view-types",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "stem": "A view's query names my_table with no database or schema. Where does Snowflake look for the table?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/views-introduction#what-is-a-view",
+      "evidence": "If the schema is not specified, then Snowflake assumes that the table is in the same schema as the view.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "In the same schema as the view",
+          "correct": true,
+          "explanation": "Snowflake assumes the table is in the view's schema."
+        },
+        {
+          "id": "b",
+          "text": "In the querying user's active schema",
+          "correct": false,
+          "explanation": "Then the view could point at different tables for different users.",
+          "ref": "Active schema"
+        },
+        {
+          "id": "c",
+          "text": "In the PUBLIC schema",
+          "correct": false,
+          "explanation": "PUBLIC isn't assumed.",
+          "ref": "PUBLIC schema"
+        },
+        {
+          "id": "d",
+          "text": "CREATE VIEW fails without a qualified name",
+          "correct": false,
+          "explanation": "Unqualified names are allowed.",
+          "ref": "CREATE VIEW"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-view-types-pressure-05",
+      "concept": "sf-view-types",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "stem": "How is a materialized view kept up to date when its base table changes?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/views-materialized#advantages-of-materialized-views",
+      "evidence": "Materialized views are automatically and transparently maintained by Snowflake.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Snowflake maintains it automatically",
+          "correct": true,
+          "explanation": "Materialized views are automatically and transparently maintained by Snowflake."
+        },
+        {
+          "id": "b",
+          "text": "You schedule a task to refresh it",
+          "correct": false,
+          "explanation": "No task is needed.",
+          "ref": "Tasks"
+        },
+        {
+          "id": "c",
+          "text": "You run ALTER VIEW ... REFRESH",
+          "correct": false,
+          "explanation": "There's no manual refresh to run.",
+          "ref": "Materialized view"
+        },
+        {
+          "id": "d",
+          "text": "It isn't; it's a snapshot from creation time",
+          "correct": false,
+          "explanation": "Its data is always current.",
+          "ref": "Materialized view"
         }
       ]
     },
@@ -3956,6 +4838,132 @@
           "correct": false,
           "explanation": "Streamlit builds apps.",
           "ref": "Streamlit in Snowflake"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-app-dev-features-pressure-03",
+      "concept": "sf-app-dev-features",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "stem": "What is Streamlit?",
+      "source_url": "https://docs.snowflake.com/en/developer-guide/streamlit/about-streamlit#what-is-streamlit",
+      "evidence": "Streamlit is an open-source Python library that makes it easy to create and share custom web apps for machine learning and data science.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "An open-source Python library for building web apps",
+          "correct": true,
+          "explanation": "Streamlit is an open-source Python library for creating and sharing custom web apps."
+        },
+        {
+          "id": "b",
+          "text": "A Snowflake-only SQL dialect for dashboards",
+          "correct": false,
+          "explanation": "It's an open-source Python library, not SQL.",
+          "ref": "Streamlit"
+        },
+        {
+          "id": "c",
+          "text": "A Java library for pushing DataFrame work into Snowflake",
+          "correct": false,
+          "explanation": "That describes Snowpark.",
+          "ref": "Snowpark"
+        },
+        {
+          "id": "d",
+          "text": "A notebook environment",
+          "correct": false,
+          "explanation": "Notebooks are a separate feature.",
+          "ref": "Notebooks"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-app-dev-features-pressure-04",
+      "concept": "sf-app-dev-features",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "stem": "Who manages the compute and storage behind a Streamlit in Snowflake app?",
+      "source_url": "https://docs.snowflake.com/en/developer-guide/streamlit/about-streamlit#key-features-of-streamlit-in-snowflake",
+      "evidence": "Snowflake manages the underlying compute and storage for your Streamlit app.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Snowflake",
+          "correct": true,
+          "explanation": "Snowflake manages the underlying compute and storage for the app."
+        },
+        {
+          "id": "b",
+          "text": "Your team, on its own web server",
+          "correct": false,
+          "explanation": "The app runs on Snowflake; no server to run.",
+          "ref": "Streamlit in Snowflake"
+        },
+        {
+          "id": "c",
+          "text": "Streamlit Community Cloud",
+          "correct": false,
+          "explanation": "That's a different hosting service.",
+          "ref": "Streamlit in Snowflake"
+        },
+        {
+          "id": "d",
+          "text": "The app's viewers, in their browsers",
+          "correct": false,
+          "explanation": "Viewers only open the app.",
+          "ref": "Streamlit in Snowflake"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-app-dev-features-pressure-05",
+      "concept": "sf-app-dev-features",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 1,
+      "stem": "How is access to a Streamlit in Snowflake app controlled?",
+      "source_url": "https://docs.snowflake.com/en/developer-guide/streamlit/about-streamlit#key-features-of-streamlit-in-snowflake",
+      "evidence": "Snowflake stores your source code and environment configuration within a Snowflake object that uses Role-based Access Control (RBAC) to manage access to your Streamlit app.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "With role-based access control on the app's Snowflake object",
+          "correct": true,
+          "explanation": "The app is a Snowflake object, and RBAC manages access to it."
+        },
+        {
+          "id": "b",
+          "text": "With a password set in the app's code",
+          "correct": false,
+          "explanation": "Access goes through Snowflake roles.",
+          "ref": "Role-based access control"
+        },
+        {
+          "id": "c",
+          "text": "Anyone with the link can open it",
+          "correct": false,
+          "explanation": "Access is managed with RBAC.",
+          "ref": "Role-based access control"
+        },
+        {
+          "id": "d",
+          "text": "With a network policy only",
+          "correct": false,
+          "explanation": "Network policies limit where logins come from; RBAC grants access to the app.",
+          "ref": "Network policy"
         }
       ]
     }

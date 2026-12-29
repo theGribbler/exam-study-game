@@ -782,6 +782,132 @@
       ]
     },
     {
+      "id": "s2-sf-database-secondary-roles-pressure-03",
+      "concept": "sf-database-secondary-roles",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 2,
+      "stem": "Who can create custom database roles in a database?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#custom-roles",
+      "evidence": "Custom database roles can be created by the database owner (that is, the role that has the OWNERSHIP privilege on the database).",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The database owner, the role with OWNERSHIP on it",
+          "correct": true,
+          "explanation": "Custom database roles can be created by the role that owns the database."
+        },
+        {
+          "id": "b",
+          "text": "Only ACCOUNTADMIN",
+          "correct": false,
+          "explanation": "The database owner can do it.",
+          "ref": "ACCOUNTADMIN"
+        },
+        {
+          "id": "c",
+          "text": "Any role with USAGE on the database",
+          "correct": false,
+          "explanation": "USAGE isn't enough.",
+          "ref": "USAGE privilege"
+        },
+        {
+          "id": "d",
+          "text": "Only Snowflake Support",
+          "correct": false,
+          "explanation": "Customers create their own database roles.",
+          "ref": "Database roles"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-database-secondary-roles-pressure-04",
+      "concept": "sf-database-secondary-roles",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 2,
+      "stem": "Which statement changes the secondary roles active in your session?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#active-roles",
+      "evidence": "Executing a USE ROLE or USE SECONDARY ROLES statement activates a different primary role or secondary roles, respectively.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "USE SECONDARY ROLES",
+          "correct": true,
+          "explanation": "USE SECONDARY ROLES activates different secondary roles."
+        },
+        {
+          "id": "b",
+          "text": "USE ROLE",
+          "correct": false,
+          "explanation": "USE ROLE changes the primary role.",
+          "ref": "USE ROLE"
+        },
+        {
+          "id": "c",
+          "text": "ALTER SESSION SET SECONDARY_ROLE",
+          "correct": false,
+          "explanation": "There's no such session parameter.",
+          "ref": "USE SECONDARY ROLES"
+        },
+        {
+          "id": "d",
+          "text": "GRANT ROLE ... TO SESSION",
+          "correct": false,
+          "explanation": "Roles are granted to users or roles, not sessions.",
+          "ref": "GRANT ROLE"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-database-secondary-roles-pressure-05",
+      "concept": "sf-database-secondary-roles",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 2,
+      "stem": "Can an account role be granted to a database role?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#database-roles-and-role-hierarchies",
+      "evidence": "Account roles cannot be granted to database roles in a role hierarchy.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No",
+          "correct": true,
+          "explanation": "Account roles cannot be granted to database roles."
+        },
+        {
+          "id": "b",
+          "text": "Yes, always",
+          "correct": false,
+          "explanation": "It's not allowed.",
+          "ref": "Role hierarchy"
+        },
+        {
+          "id": "c",
+          "text": "Yes, if both are in the same database",
+          "correct": false,
+          "explanation": "Account roles aren't in a database, and it isn't allowed.",
+          "ref": "Account roles"
+        },
+        {
+          "id": "d",
+          "text": "Only SYSADMIN can be",
+          "correct": false,
+          "explanation": "No account role can be.",
+          "ref": "SYSADMIN"
+        }
+      ]
+    },
+    {
       "id": "s2-sf-network-policies-gap-01",
       "concept": "sf-network-policies",
       "round_type": "architecture_gap",
@@ -1039,6 +1165,132 @@
           "correct": false,
           "explanation": "Precedence follows the level, not creation order.",
           "ref": "Network policies"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-network-policies-pressure-03",
+      "concept": "sf-network-policies",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 2,
+      "stem": "What do network policies control?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/network-policies",
+      "evidence": "You can use network policies to control inbound access to the Snowflake service and internal stage.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Inbound access to Snowflake and its internal stages",
+          "correct": true,
+          "explanation": "Network policies control inbound access to the Snowflake service and internal stage."
+        },
+        {
+          "id": "b",
+          "text": "Outbound calls from UDFs to the internet",
+          "correct": false,
+          "explanation": "That's handled by external access integrations, not network policies.",
+          "ref": "External access integration"
+        },
+        {
+          "id": "c",
+          "text": "Which roles can read a table",
+          "correct": false,
+          "explanation": "That's role-based access control.",
+          "ref": "Role-based access control"
+        },
+        {
+          "id": "d",
+          "text": "Which rows a query returns",
+          "correct": false,
+          "explanation": "That's a row access policy.",
+          "ref": "Row access policy"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-network-policies-pressure-04",
+      "concept": "sf-network-policies",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 2,
+      "stem": "A network policy's allowed list has an IPv4 rule with one address. What happens to other IPv4 addresses?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/network-policies#interaction-between-allowed-lists-and-blocked-lists",
+      "evidence": "For example, if you add an IPv4 network rule with a single IP address to the allowed list, all other IPv4 addresses are blocked.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "They're blocked",
+          "correct": true,
+          "explanation": "Only allowed identifiers have access, so all other IPv4 addresses are blocked."
+        },
+        {
+          "id": "b",
+          "text": "They're allowed unless also added to the blocked list",
+          "correct": false,
+          "explanation": "No blocked list entry is needed.",
+          "ref": "Blocked list"
+        },
+        {
+          "id": "c",
+          "text": "They're allowed with a warning",
+          "correct": false,
+          "explanation": "They're blocked.",
+          "ref": "Allowed list"
+        },
+        {
+          "id": "d",
+          "text": "Only addresses in the same /24 range are allowed",
+          "correct": false,
+          "explanation": "Only the listed address is allowed.",
+          "ref": "Network rules"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-network-policies-pressure-05",
+      "concept": "sf-network-policies",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 2,
+      "stem": "An IP address is in both ALLOWED_IP_LIST and BLOCKED_IP_LIST of a network policy. What happens?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/network-policies#interaction-between-allowed-lists-and-blocked-lists",
+      "evidence": "Snowflake blocks the IP address, and including it in ALLOWED_IP_LIST doesn’t override the block.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Snowflake blocks it",
+          "correct": true,
+          "explanation": "Blocked values take precedence; the allowed entry doesn't override the block."
+        },
+        {
+          "id": "b",
+          "text": "Snowflake allows it",
+          "correct": false,
+          "explanation": "The block wins.",
+          "ref": "ALLOWED_IP_LIST"
+        },
+        {
+          "id": "c",
+          "text": "The policy can't be saved",
+          "correct": false,
+          "explanation": "It saves, and the block applies.",
+          "ref": "Network policies"
+        },
+        {
+          "id": "d",
+          "text": "Whichever list was edited last wins",
+          "correct": false,
+          "explanation": "Blocked always takes precedence.",
+          "ref": "BLOCKED_IP_LIST"
         }
       ]
     },
@@ -2862,6 +3114,132 @@
           "correct": false,
           "explanation": "Each step is approximately double.",
           "ref": "Warehouse sizes"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-credits-account-usage-pressure-03",
+      "concept": "sf-credits-account-usage",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 2,
+      "stem": "Does a suspended warehouse use credits?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/cost-understanding-compute#virtual-warehouse-credit-usage",
+      "evidence": "When a warehouse is suspended, it does not use any credits.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No",
+          "correct": true,
+          "explanation": "A suspended warehouse does not use any credits."
+        },
+        {
+          "id": "b",
+          "text": "Yes, at half rate",
+          "correct": false,
+          "explanation": "There's no reduced rate; it uses none.",
+          "ref": "Warehouse billing"
+        },
+        {
+          "id": "c",
+          "text": "Yes, for the 60-second minimum",
+          "correct": false,
+          "explanation": "The minimum applies when it starts or resumes.",
+          "ref": "60-second minimum"
+        },
+        {
+          "id": "d",
+          "text": "Only for its cache",
+          "correct": false,
+          "explanation": "Suspended warehouses use no credits.",
+          "ref": "Warehouse cache"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-credits-account-usage-pressure-04",
+      "concept": "sf-credits-account-usage",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 2,
+      "stem": "How far behind real time are most ACCOUNT_USAGE views?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/account-usage#data-latency",
+      "evidence": "For most of the views, the latency is 2 hours (120 minutes).",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "About 2 hours",
+          "correct": true,
+          "explanation": "Most account usage views have 2 hours of latency."
+        },
+        {
+          "id": "b",
+          "text": "None; they're real time",
+          "correct": false,
+          "explanation": "That's closer to Information Schema.",
+          "ref": "Information Schema"
+        },
+        {
+          "id": "c",
+          "text": "About 24 hours",
+          "correct": false,
+          "explanation": "Most views lag 2 hours.",
+          "ref": "ACCOUNT_USAGE"
+        },
+        {
+          "id": "d",
+          "text": "About 7 days",
+          "correct": false,
+          "explanation": "Latency is hours, not days.",
+          "ref": "ACCOUNT_USAGE"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-credits-account-usage-pressure-05",
+      "concept": "sf-credits-account-usage",
+      "round_type": "pressure",
+      "level": 1,
+      "domain": 2,
+      "stem": "Which database holds the ACCOUNT_USAGE schema?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/account-usage",
+      "evidence": "In the SNOWFLAKE database, the ACCOUNT_USAGE and READER_ACCOUNT_USAGE schemas enable querying object metadata",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "SNOWFLAKE",
+          "correct": true,
+          "explanation": "ACCOUNT_USAGE is a schema in the SNOWFLAKE database."
+        },
+        {
+          "id": "b",
+          "text": "INFORMATION_SCHEMA",
+          "correct": false,
+          "explanation": "INFORMATION_SCHEMA is a schema in every database, not the home of ACCOUNT_USAGE.",
+          "ref": "Information Schema"
+        },
+        {
+          "id": "c",
+          "text": "SNOWFLAKE_SAMPLE_DATA",
+          "correct": false,
+          "explanation": "That holds sample data sets.",
+          "ref": "SNOWFLAKE_SAMPLE_DATA"
+        },
+        {
+          "id": "d",
+          "text": "Each database has its own copy",
+          "correct": false,
+          "explanation": "There's one, in the SNOWFLAKE database.",
+          "ref": "ACCOUNT_USAGE"
         }
       ]
     }
