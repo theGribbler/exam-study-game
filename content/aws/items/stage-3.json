@@ -2607,7 +2607,7 @@
           "evidence": "When Lambda discards a batch of records that's too old or has exhausted all retries, Lambda sends details about the batch to the queue or topic."
         }
       ],
-      "verified_on": "2026-12-23"
+      "verified_on": "2026-12-29"
     },
     {
       "id": "s3-dynamodb-vector-metadata-pressure-03",

@@ -3805,30 +3805,30 @@
       "round_type": "service_duel",
       "level": 2,
       "domain": 2,
-      "stem": "Sort each Ridgeline requirement to the supervisor collaboration mode that fits it.",
+      "stem": "Ridgeline's supervisor agent has a trails agent and an orders agent as collaborators. The two modes differ in who sends the final answer: in Supervisor mode the supervisor combines the collaborators' replies and answers; with routing it passes a request to one collaborator, which answers. Sort each requirement to the mode that fits it.",
       "duel": {
         "left": "Supervisor",
         "right": "Supervisor with routing"
       },
       "cards": [
         {
-          "text": "A trip-planning request needs input from the trails agent and the orders agent, combined into one answer.",
+          "text": "The supervisor asks both the trails agent and the orders agent, then writes one combined answer itself.",
           "answer": "left",
           "explanation": "In Supervisor mode the supervisor coordinates responses from the collaborator agents and outputs the response.",
           "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/create-multi-agent-collaboration.html",
           "evidence": "If you want supervisor agent to coordinate responses from the collaborator agents, select Supervisor."
         },
         {
-          "text": "A simple order-status question should go straight to the orders agent, which sends the final answer.",
+          "text": "The supervisor hands an order-status question to the orders agent, and the orders agent sends the final answer.",
           "answer": "right",
           "explanation": "Supervisor with routing routes information to the appropriate collaborator agent to send the final response.",
           "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/create-multi-agent-collaboration.html",
           "evidence": "Specify SUPERVISOR_ROUTER if you want supervisor agent to route information to the appropriate collaborator agent to send the final response."
         },
         {
-          "text": "Keep latency as low as possible for questions that clearly belong to one agent.",
+          "text": "Answer single-agent questions faster by having the supervisor only pass them on instead of coordinating the reply.",
           "answer": "right",
-          "explanation": "AWS notes that assigning the supervisor the task of routing information reduces latency.",
+          "explanation": "AWS notes that assigning the supervisor the task of routing information reduces latency, because the collaborator sends the final response.",
           "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/create-multi-agent-collaboration.html",
           "evidence": "Assigning the supervisor agent the task of routing information reduces the latency."
         },
@@ -3842,7 +3842,7 @@
       ],
       "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/create-multi-agent-collaboration.html",
       "evidence": "Specify SUPERVISOR if you want the supervisor agent to coordinate responses from collaborator agents and output the response. Specify SUPERVISOR_ROUTER if you want supervisor agent to route information to the appropriate collaborator agent to send the final response.",
-      "verified_on": "2026-12-14"
+      "verified_on": "2026-12-29"
     },
     {
       "id": "s2-bedrock-multi-agent-collaboration-pressure-01",
