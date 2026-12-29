@@ -345,6 +345,48 @@
       ]
     },
     {
+      "id": "s4-sf-query-profile-mock-02",
+      "concept": "sf-query-profile",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "A query spills heavily to remote storage. Besides processing less data, what does Snowflake recommend?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-memory#recommendations",
+      "evidence": "Using a larger warehouse (effectively increasing the available memory/local storage space for the operation)",
+      "verified_on": "2026-12-29",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use a larger warehouse for more memory and local storage",
+          "correct": true,
+          "explanation": "A larger warehouse gives more memory and local storage, reducing spilling."
+        },
+        {
+          "id": "b",
+          "text": "Add clusters with a multi-cluster warehouse",
+          "correct": false,
+          "explanation": "More clusters help concurrency, not one query's memory.",
+          "ref": "Multi-cluster warehouses"
+        },
+        {
+          "id": "c",
+          "text": "Turn off the result cache",
+          "correct": false,
+          "explanation": "Caching doesn't cause spilling.",
+          "ref": "Result cache"
+        },
+        {
+          "id": "d",
+          "text": "Lower the auto-suspend time",
+          "correct": false,
+          "explanation": "Suspension doesn't change memory per query.",
+          "ref": "Auto-suspend"
+        }
+      ]
+    },
+    {
       "id": "s4-sf-query-history-attribution-gap-01",
       "concept": "sf-query-history-attribution",
       "round_type": "architecture_gap",
@@ -679,6 +721,48 @@
           "correct": false,
           "explanation": "Usage-based attribution is possible.",
           "ref": "Cost attribution"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-query-history-attribution-mock-02",
+      "concept": "sf-query-history-attribution",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "New users keep joining, and someone has to remember to tag each one with a cost center. How can the tags be applied automatically?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/cost-attributing#automating-user-tags-with-scim",
+      "evidence": "With SCIM, you can automatically apply cost attribution tags to users",
+      "verified_on": "2026-12-29",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Provision users through a SCIM identity provider that applies the tags",
+          "correct": true,
+          "explanation": "With SCIM provisioning, cost attribution tags can be applied to users automatically."
+        },
+        {
+          "id": "b",
+          "text": "Use query tags in each user's session",
+          "correct": false,
+          "explanation": "Query tags are for one shared app.",
+          "ref": "Query tags"
+        },
+        {
+          "id": "c",
+          "text": "Tag the PUBLIC role",
+          "correct": false,
+          "explanation": "Cost attribution tags go on users or warehouses.",
+          "ref": "PUBLIC role"
+        },
+        {
+          "id": "d",
+          "text": "A resource monitor per user",
+          "correct": false,
+          "explanation": "Monitors cap credits; they don't tag.",
+          "ref": "Resource monitors"
         }
       ]
     },
@@ -1842,6 +1926,48 @@
       ]
     },
     {
+      "id": "s4-sf-search-optimization-mock-02",
+      "concept": "sf-search-optimization",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "Query insights flag a LIKE '%widget' filter that starts with a wildcard, and the pattern can't change. What does Snowflake suggest?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/query-insights#like-filter-with-leading-wildcard",
+      "evidence": "consider enabling search optimization",
+      "verified_on": "2026-12-29",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Enable search optimization for the column",
+          "correct": true,
+          "explanation": "If a leading-wildcard pattern is needed, Snowflake suggests considering search optimization."
+        },
+        {
+          "id": "b",
+          "text": "Add a clustering key on the column",
+          "correct": false,
+          "explanation": "Clustering doesn't help leading-wildcard matches.",
+          "ref": "Clustering keys"
+        },
+        {
+          "id": "c",
+          "text": "Use a larger warehouse",
+          "correct": false,
+          "explanation": "That doesn't reduce data scanned.",
+          "ref": "Virtual warehouse"
+        },
+        {
+          "id": "d",
+          "text": "Wrap the column in UPPER()",
+          "correct": false,
+          "explanation": "That doesn't help the scan.",
+          "ref": "LIKE"
+        }
+      ]
+    },
+    {
       "id": "s4-sf-result-cache-gap-01",
       "concept": "sf-result-cache",
       "round_type": "architecture_gap",
@@ -2228,6 +2354,48 @@
       ]
     },
     {
+      "id": "s4-sf-result-cache-mock-02",
+      "concept": "sf-result-cache",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "Role A runs a SHOW query. Role B runs the identical SHOW query right after. Can B reuse A's cached result?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results#retrieval-optimization",
+      "evidence": "If the query was a SHOW query, the role executing the query must match the role that generated the cached results.",
+      "verified_on": "2026-12-29",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No; for SHOW queries the role must match the one that produced the result",
+          "correct": true,
+          "explanation": "SHOW results are reused only when the executing role matches the one that generated them."
+        },
+        {
+          "id": "b",
+          "text": "Yes, if B has the same privileges",
+          "correct": false,
+          "explanation": "That rule is for SELECT; SHOW needs the same role.",
+          "ref": "Result cache"
+        },
+        {
+          "id": "c",
+          "text": "Yes, the result cache ignores roles",
+          "correct": false,
+          "explanation": "Roles matter for reuse.",
+          "ref": "Result cache"
+        },
+        {
+          "id": "d",
+          "text": "Only within 31 days",
+          "correct": false,
+          "explanation": "Timing isn't the blocker here.",
+          "ref": "Persisted results"
+        }
+      ]
+    },
+    {
       "id": "s4-sf-warehouse-metadata-cache-gap-01",
       "concept": "sf-warehouse-metadata-cache",
       "round_type": "architecture_gap",
@@ -2610,6 +2778,90 @@
           "correct": false,
           "explanation": "Clustering affects pruning, not cache hits.",
           "ref": "Clustering keys"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-warehouse-metadata-cache-mock-02",
+      "concept": "sf-warehouse-metadata-cache",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "An admin runs ALTER WAREHOUSE bi_wh SET AUTO_SUSPEND = 10, meaning 10 minutes. What actually happens?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-cache#how-to-configure-auto-suspension",
+      "evidence": "which is specified in seconds",
+      "verified_on": "2026-12-29",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "It suspends after 10 seconds, because the value is in seconds",
+          "correct": true,
+          "explanation": "AUTO_SUSPEND in ALTER WAREHOUSE is specified in seconds, so 10-minute intent needs 600."
+        },
+        {
+          "id": "b",
+          "text": "It suspends after 10 minutes",
+          "correct": false,
+          "explanation": "The unit is seconds.",
+          "ref": "AUTO_SUSPEND"
+        },
+        {
+          "id": "c",
+          "text": "The statement fails; the minimum is 60",
+          "correct": false,
+          "explanation": "The issue is the unit, not an error.",
+          "ref": "AUTO_SUSPEND"
+        },
+        {
+          "id": "d",
+          "text": "It never suspends",
+          "correct": false,
+          "explanation": "10 is a valid value.",
+          "ref": "Auto-suspend"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-warehouse-metadata-cache-mock-03",
+      "concept": "sf-warehouse-metadata-cache",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "To keep its cache warm, a team never lets a lightly used warehouse suspend. What's the cost tradeoff?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-cache#cost-considerations",
+      "evidence": "Keep in mind that a running warehouse consumes credits even if it is not processing queries.",
+      "verified_on": "2026-12-29",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "It consumes credits while running, even when idle",
+          "correct": true,
+          "explanation": "A running warehouse consumes credits even when it isn't processing queries."
+        },
+        {
+          "id": "b",
+          "text": "None; idle warehouses are free",
+          "correct": false,
+          "explanation": "Running warehouses use credits.",
+          "ref": "Virtual warehouse"
+        },
+        {
+          "id": "c",
+          "text": "Only cloud services credits are charged",
+          "correct": false,
+          "explanation": "Warehouse compute credits accrue while it runs.",
+          "ref": "Cloud services"
+        },
+        {
+          "id": "d",
+          "text": "The cache expires after 24 hours anyway",
+          "correct": false,
+          "explanation": "24 hours is the result cache.",
+          "ref": "Result cache"
         }
       ]
     },

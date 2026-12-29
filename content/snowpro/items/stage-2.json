@@ -387,6 +387,48 @@
       ]
     },
     {
+      "id": "s2-sf-access-control-model-mock-02",
+      "concept": "sf-access-control-model",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 2,
+      "stem": "Which role can create a custom database role in a database?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#custom-roles",
+      "evidence": "Custom database roles can be created by the database owner (that is, the role that has the OWNERSHIP privilege on the database).",
+      "verified_on": "2026-12-29",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The role that owns the database",
+          "correct": true,
+          "explanation": "Custom database roles can be created by the database owner."
+        },
+        {
+          "id": "b",
+          "text": "Only ORGADMIN",
+          "correct": false,
+          "explanation": "ORGADMIN works at the organization level.",
+          "ref": "ORGADMIN"
+        },
+        {
+          "id": "c",
+          "text": "Any role with USAGE on the database",
+          "correct": false,
+          "explanation": "USAGE doesn't allow creating roles.",
+          "ref": "USAGE privilege"
+        },
+        {
+          "id": "d",
+          "text": "PUBLIC",
+          "correct": false,
+          "explanation": "PUBLIC is granted to everyone and isn't the database owner.",
+          "ref": "PUBLIC role"
+        }
+      ]
+    },
+    {
       "id": "s2-sf-system-defined-roles-gap-01",
       "concept": "sf-system-defined-roles",
       "round_type": "architecture_gap",
@@ -770,6 +812,48 @@
           "correct": false,
           "explanation": "It depends on privileges, not a default database.",
           "ref": "ACCOUNTADMIN"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-system-defined-roles-mock-02",
+      "concept": "sf-system-defined-roles",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 2,
+      "stem": "SECURITYADMIN tries to create a database role and gets a privilege error, even though it can grant any privilege. Why?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#system-defined-roles",
+      "evidence": "It does not give the SECURITYADMIN the ability to perform other actions such as creating objects.",
+      "verified_on": "2026-12-29",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "MANAGE GRANTS lets it grant and revoke, not create objects",
+          "correct": true,
+          "explanation": "MANAGE GRANTS doesn't give SECURITYADMIN the ability to create objects; it needs the create privilege too."
+        },
+        {
+          "id": "b",
+          "text": "SECURITYADMIN can only manage users",
+          "correct": false,
+          "explanation": "That's USERADMIN's main job.",
+          "ref": "USERADMIN"
+        },
+        {
+          "id": "c",
+          "text": "Database roles can only be created by ACCOUNTADMIN",
+          "correct": false,
+          "explanation": "The database owner can create them.",
+          "ref": "Database roles"
+        },
+        {
+          "id": "d",
+          "text": "SECURITYADMIN must first be granted to PUBLIC",
+          "correct": false,
+          "explanation": "That would grant it to everyone.",
+          "ref": "PUBLIC role"
         }
       ]
     },
@@ -1933,6 +2017,48 @@
       ]
     },
     {
+      "id": "s2-sf-authentication-mock-02",
+      "concept": "sf-authentication",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 2,
+      "stem": "A user connects with an encrypted private key and enters its passphrase. What happens to the passphrase?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/key-pair-auth#generate-the-private-keys",
+      "evidence": "The passphrase is only used for protecting the private key and will never be sent to Snowflake.",
+      "verified_on": "2026-12-29",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "It only protects the private key and is never sent to Snowflake",
+          "correct": true,
+          "explanation": "The passphrase only protects the private key and is never sent to Snowflake."
+        },
+        {
+          "id": "b",
+          "text": "Snowflake checks it against the user's RSA_PUBLIC_KEY",
+          "correct": false,
+          "explanation": "Snowflake never receives the passphrase.",
+          "ref": "RSA_PUBLIC_KEY"
+        },
+        {
+          "id": "c",
+          "text": "It's sent as the second factor for MFA",
+          "correct": false,
+          "explanation": "It isn't an MFA factor.",
+          "ref": "MFA"
+        },
+        {
+          "id": "d",
+          "text": "Snowflake stores it to rotate the key later",
+          "correct": false,
+          "explanation": "It's never sent to Snowflake.",
+          "ref": "Key-pair rotation"
+        }
+      ]
+    },
+    {
       "id": "s2-sf-masking-row-access-gap-01",
       "concept": "sf-masking-row-access",
       "round_type": "architecture_gap",
@@ -2315,6 +2441,48 @@
           "correct": false,
           "explanation": "Masking does this at query time.",
           "ref": "Tri-Secret Secure"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-masking-row-access-mock-02",
+      "concept": "sf-masking-row-access",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 2,
+      "stem": "Two row access policy designs work: a CASE on CURRENT_ROLE(), or a lookup in a mapping table. Which generally performs better?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-row-intro#policy-performance-guidelines",
+      "evidence": "Policies with simple SQL expressions, such as CASE statements, generally perform better than policies that access mapping",
+      "verified_on": "2026-12-29",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The simple CASE expression",
+          "correct": true,
+          "explanation": "Policies with simple expressions such as CASE generally perform better than mapping-table lookups."
+        },
+        {
+          "id": "b",
+          "text": "The mapping table, because it's cached",
+          "correct": false,
+          "explanation": "Mapping lookups usually cost more.",
+          "ref": "Mapping table"
+        },
+        {
+          "id": "c",
+          "text": "They always perform the same",
+          "correct": false,
+          "explanation": "Simple expressions generally perform better.",
+          "ref": "Row access policy"
+        },
+        {
+          "id": "d",
+          "text": "Neither; row access policies disable pruning",
+          "correct": false,
+          "explanation": "They don't; the design choice affects cost.",
+          "ref": "Pruning"
         }
       ]
     },
@@ -3475,6 +3643,48 @@
           "text": "It isn't possible; all schemas always replicate",
           "correct": false,
           "explanation": "That's only the default.",
+          "ref": "Replication"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-replication-failover-mock-02",
+      "concept": "sf-replication-failover",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 2,
+      "stem": "A failover group includes a database holding an object type that replication doesn't support. What happens to that object after failover?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/account-replication-intro#replicated-database-objects",
+      "evidence": "Objects that are not supported for replication are skipped during replication and won’t be available in the target account after failover.",
+      "verified_on": "2026-12-29",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "It's skipped and won't be in the target account",
+          "correct": true,
+          "explanation": "Unsupported objects are skipped and won't be available after failover."
+        },
+        {
+          "id": "b",
+          "text": "The refresh fails until it's removed",
+          "correct": false,
+          "explanation": "Unsupported objects are skipped, not blocking.",
+          "ref": "Replication refresh"
+        },
+        {
+          "id": "c",
+          "text": "It's replicated as read-only",
+          "correct": false,
+          "explanation": "It isn't replicated at all.",
+          "ref": "Secondary objects"
+        },
+        {
+          "id": "d",
+          "text": "It's converted to a supported type",
+          "correct": false,
+          "explanation": "Snowflake doesn't convert objects.",
           "ref": "Replication"
         }
       ]

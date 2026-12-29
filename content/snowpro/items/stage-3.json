@@ -1547,6 +1547,48 @@
       ]
     },
     {
+      "id": "s3-sf-copy-into-loading-mock-02",
+      "concept": "sf-copy-into-loading",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 3,
+      "stem": "A COPY statement sets both FILES = ('a.csv','b.csv') and PATTERN = '.*2026.*'. Which files load?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table#optional-parameters",
+      "evidence": "When the FILES and PATTERN options are used together, only the specified paths in the FILES option are loaded.",
+      "verified_on": "2026-12-29",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the files listed in FILES",
+          "correct": true,
+          "explanation": "With both options, only the paths in FILES load; Snowflake recommends not using them together."
+        },
+        {
+          "id": "b",
+          "text": "Files matching PATTERN only",
+          "correct": false,
+          "explanation": "FILES takes over.",
+          "ref": "PATTERN"
+        },
+        {
+          "id": "c",
+          "text": "Both lists combined",
+          "correct": false,
+          "explanation": "Only FILES paths load.",
+          "ref": "FILES"
+        },
+        {
+          "id": "d",
+          "text": "Nothing; the statement fails",
+          "correct": false,
+          "explanation": "It runs and loads the FILES paths.",
+          "ref": "COPY INTO"
+        }
+      ]
+    },
+    {
       "id": "s3-sf-copy-error-handling-gap-01",
       "concept": "sf-copy-error-handling",
       "round_type": "architecture_gap",
@@ -2306,6 +2348,48 @@
       ]
     },
     {
+      "id": "s3-sf-unloading-mock-02",
+      "concept": "sf-unloading",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 3,
+      "stem": "A team unloads with SINGLE = TRUE and sets FILE_EXTENSION = 'csv' in the file format. What is the output file called?",
+      "source_url": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-location#copy-options-copyoptions",
+      "evidence": "If SINGLE = TRUE, then COPY ignores the FILE_EXTENSION file format option and outputs a file simply named data.",
+      "verified_on": "2026-12-29",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "data, with no extension, unless the path gives a file name",
+          "correct": true,
+          "explanation": "With SINGLE = TRUE, COPY ignores FILE_EXTENSION and names the file data; put a name and extension in the path instead."
+        },
+        {
+          "id": "b",
+          "text": "data.csv",
+          "correct": false,
+          "explanation": "FILE_EXTENSION is ignored with SINGLE = TRUE.",
+          "ref": "FILE_EXTENSION"
+        },
+        {
+          "id": "c",
+          "text": "data_0_0_0.csv",
+          "correct": false,
+          "explanation": "Suffixes are for multi-file unloads.",
+          "ref": "SINGLE"
+        },
+        {
+          "id": "d",
+          "text": "The table's name plus .csv",
+          "correct": false,
+          "explanation": "The default name is data.",
+          "ref": "COPY INTO <location>"
+        }
+      ]
+    },
+    {
       "id": "s3-sf-snowpipe-gap-01",
       "concept": "sf-snowpipe",
       "round_type": "architecture_gap",
@@ -2689,6 +2773,48 @@
           "correct": false,
           "explanation": "The pipe has to be recreated.",
           "ref": "Pipe"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-snowpipe-mock-02",
+      "concept": "sf-snowpipe",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 3,
+      "stem": "Files are staged in order 1, 2, 3 for one pipe. Will Snowpipe load them in that order?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro#load-order",
+      "evidence": "Snowpipe generally loads older files first, but doesn’t guarantee that files load in the order that they were staged.",
+      "verified_on": "2026-12-29",
+      "pool": "mock",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Generally older first, but order isn't guaranteed",
+          "correct": true,
+          "explanation": "Snowpipe generally loads older files first but doesn't guarantee staging order."
+        },
+        {
+          "id": "b",
+          "text": "Yes, strictly in staging order",
+          "correct": false,
+          "explanation": "Order isn't guaranteed.",
+          "ref": "Ingest queue"
+        },
+        {
+          "id": "c",
+          "text": "Newest first",
+          "correct": false,
+          "explanation": "It generally loads older files first.",
+          "ref": "Ingest queue"
+        },
+        {
+          "id": "d",
+          "text": "Alphabetically by file name",
+          "correct": false,
+          "explanation": "Names don't set the order.",
+          "ref": "Snowpipe"
         }
       ]
     },
