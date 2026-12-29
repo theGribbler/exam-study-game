@@ -261,6 +261,132 @@
       ]
     },
     {
+      "id": "s5-sf-time-travel-pressure-03",
+      "concept": "sf-time-travel",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 5,
+      "stem": "A table has DATA_RETENTION_TIME_IN_DAYS = 0. Someone deletes rows by mistake a minute later. Can Time Travel bring them back?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-time-travel#data-retention-period",
+      "evidence": "A retention period of 0 days for an object effectively deactivates Time Travel for the object.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No; a 0-day retention turns Time Travel off for that table",
+          "correct": true,
+          "explanation": "A retention period of 0 days effectively deactivates Time Travel for the object."
+        },
+        {
+          "id": "b",
+          "text": "Yes, for the standard 24 hours",
+          "correct": false,
+          "explanation": "The table's own setting of 0 overrides the default.",
+          "ref": "DATA_RETENTION_TIME_IN_DAYS"
+        },
+        {
+          "id": "c",
+          "text": "Yes, with UNDROP TABLE",
+          "correct": false,
+          "explanation": "UNDROP restores dropped objects within retention; there is none here, and the table wasn't dropped.",
+          "ref": "UNDROP"
+        },
+        {
+          "id": "d",
+          "text": "Yes, from Fail-safe with a query",
+          "correct": false,
+          "explanation": "Fail-safe isn't queryable; only Snowflake can recover from it.",
+          "ref": "Fail-safe"
+        }
+      ]
+    },
+    {
+      "id": "s5-sf-time-travel-pressure-04",
+      "concept": "sf-time-travel",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 5,
+      "stem": "A column was added to a table yesterday. You query the table AT a point three days ago. Which schema does the result use?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-time-travel#introduction-to-time-travel",
+      "evidence": "When querying historical data in a table or non-materialized view, the current table or view schema is used.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The table's current schema",
+          "correct": true,
+          "explanation": "Historical queries on a table or non-materialized view use the current schema."
+        },
+        {
+          "id": "b",
+          "text": "The schema as it was three days ago",
+          "correct": false,
+          "explanation": "Time Travel returns old data in the current schema.",
+          "ref": "AT | BEFORE"
+        },
+        {
+          "id": "c",
+          "text": "The query fails because the schema changed",
+          "correct": false,
+          "explanation": "It runs, using the current schema.",
+          "ref": "AT | BEFORE"
+        },
+        {
+          "id": "d",
+          "text": "Snowflake asks you to choose one",
+          "correct": false,
+          "explanation": "There's no choice; the current schema is used.",
+          "ref": "AT | BEFORE"
+        }
+      ]
+    },
+    {
+      "id": "s5-sf-time-travel-pressure-05",
+      "concept": "sf-time-travel",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 5,
+      "stem": "A long-running Time Travel query is still running when a table's retention period ends. What happens?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/data-time-travel#introduction-to-time-travel",
+      "evidence": "A long-running Time Travel query will delay moving any data and objects (tables, schemas, and databases) in the account into Fail-safe",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Moving the data into Fail-safe waits until the query finishes",
+          "correct": true,
+          "explanation": "A long-running Time Travel query delays moving data into Fail-safe until it completes."
+        },
+        {
+          "id": "b",
+          "text": "The query is cancelled",
+          "correct": false,
+          "explanation": "It keeps running; the move waits.",
+          "ref": "Time Travel"
+        },
+        {
+          "id": "c",
+          "text": "The query returns partial results",
+          "correct": false,
+          "explanation": "The data stays available to it.",
+          "ref": "Time Travel"
+        },
+        {
+          "id": "d",
+          "text": "The retention period is extended by 90 days",
+          "correct": false,
+          "explanation": "Retention doesn't change; only the move is delayed.",
+          "ref": "DATA_RETENTION_TIME_IN_DAYS"
+        }
+      ]
+    },
+    {
       "id": "s5-sf-fail-safe-gap-01",
       "concept": "sf-fail-safe",
       "round_type": "architecture_gap",
@@ -903,6 +1029,132 @@
           "correct": false,
           "explanation": "The source keeps its grants.",
           "ref": "Clone privileges"
+        }
+      ]
+    },
+    {
+      "id": "s5-sf-cloning-pressure-03",
+      "concept": "sf-cloning",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 5,
+      "stem": "A table's column default uses a sequence in a different schema. You clone only the table. Which sequence does the clone use?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/object-clone#cloning-and-default-sequences",
+      "evidence": "For example, if the sequence is defined in a different database or schema, the cloned table references the source sequence.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The source sequence",
+          "correct": true,
+          "explanation": "When the sequence is in a different database or schema, the clone references the source sequence."
+        },
+        {
+          "id": "b",
+          "text": "A new cloned sequence",
+          "correct": false,
+          "explanation": "Only cloning the database or schema holding both clones the sequence.",
+          "ref": "Sequences"
+        },
+        {
+          "id": "c",
+          "text": "None; the default is dropped",
+          "correct": false,
+          "explanation": "The clone still references a sequence.",
+          "ref": "Sequences"
+        },
+        {
+          "id": "d",
+          "text": "A sequence restarted at 1",
+          "correct": false,
+          "explanation": "No new sequence is created.",
+          "ref": "Sequences"
+        }
+      ]
+    },
+    {
+      "id": "s5-sf-cloning-pressure-04",
+      "concept": "sf-cloning",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 5,
+      "stem": "You clone a schema. Files were sitting in its tables' table stages. Are those files in the clone?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/object-clone#cloning-and-stages",
+      "evidence": "Any data files that were present in a table stage in the source database or schema aren’t copied to the clone (that is, the cloned table stages are empty).",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No; the cloned table stages are empty",
+          "correct": true,
+          "explanation": "Files in table stages aren't copied; the cloned table stages are empty."
+        },
+        {
+          "id": "b",
+          "text": "Yes, all of them",
+          "correct": false,
+          "explanation": "They aren't copied.",
+          "ref": "Table stage"
+        },
+        {
+          "id": "c",
+          "text": "Only files not yet loaded",
+          "correct": false,
+          "explanation": "None are copied.",
+          "ref": "Table stage"
+        },
+        {
+          "id": "d",
+          "text": "Only with INCLUDE INTERNAL STAGES",
+          "correct": false,
+          "explanation": "That clause is about internal named stages.",
+          "ref": "INCLUDE INTERNAL STAGES"
+        }
+      ]
+    },
+    {
+      "id": "s5-sf-cloning-pressure-05",
+      "concept": "sf-cloning",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 5,
+      "stem": "When you clone a database, how do you also clone its internal named stages?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/object-clone#cloning-and-stages",
+      "evidence": "Internal named stages are cloned if you use the INCLUDE INTERNAL STAGES clause.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add the INCLUDE INTERNAL STAGES clause",
+          "correct": true,
+          "explanation": "Internal named stages are cloned if you use INCLUDE INTERNAL STAGES."
+        },
+        {
+          "id": "b",
+          "text": "They're always cloned",
+          "correct": false,
+          "explanation": "Only with the clause.",
+          "ref": "Internal named stage"
+        },
+        {
+          "id": "c",
+          "text": "Clone each stage separately afterwards",
+          "correct": false,
+          "explanation": "The clause does it in the same clone.",
+          "ref": "Internal named stage"
+        },
+        {
+          "id": "d",
+          "text": "Use COPY GRANTS",
+          "correct": false,
+          "explanation": "COPY GRANTS copies privileges, not stages.",
+          "ref": "COPY GRANTS"
         }
       ]
     },

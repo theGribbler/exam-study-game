@@ -1934,6 +1934,132 @@
       ]
     },
     {
+      "id": "s4-sf-result-cache-pressure-03",
+      "concept": "sf-result-cache",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "A query ran earlier. Now the same query runs again, but with a table alias added. The data hasn't changed. Will it reuse the cached result?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results#retrieval-optimization",
+      "evidence": "Any difference in syntax, including lowercase versus uppercase, or the use of table aliases, will inhibit 100% cache reuse.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No; the alias makes it a different query",
+          "correct": true,
+          "explanation": "Any syntax difference, including table aliases, inhibits 100% cache reuse."
+        },
+        {
+          "id": "b",
+          "text": "Yes; the logic is the same",
+          "correct": false,
+          "explanation": "The text must match exactly.",
+          "ref": "Result cache"
+        },
+        {
+          "id": "c",
+          "text": "Yes, if run by the same user",
+          "correct": false,
+          "explanation": "The alias still prevents reuse.",
+          "ref": "Result cache"
+        },
+        {
+          "id": "d",
+          "text": "Only on the same warehouse",
+          "correct": false,
+          "explanation": "The warehouse doesn't matter; the text does.",
+          "ref": "Warehouse cache"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-result-cache-pressure-04",
+      "concept": "sf-result-cache",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "A report query uses RANDOM(). The data hasn't changed. Will a rerun come from the result cache?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results#retrieval-optimization",
+      "evidence": "UUID_STRING, RANDOM, and RANDSTR are good examples of non-reusable functions.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No; RANDOM is a non-reusable function",
+          "correct": true,
+          "explanation": "RANDOM returns different results on each run, so the result isn't reused."
+        },
+        {
+          "id": "b",
+          "text": "Yes, within 24 hours",
+          "correct": false,
+          "explanation": "Non-reusable functions block reuse.",
+          "ref": "Result cache"
+        },
+        {
+          "id": "c",
+          "text": "Yes, if the seed is the same",
+          "correct": false,
+          "explanation": "It's still a non-reusable function.",
+          "ref": "RANDOM"
+        },
+        {
+          "id": "d",
+          "text": "Only for ACCOUNTADMIN",
+          "correct": false,
+          "explanation": "Roles don't change this.",
+          "ref": "Result cache"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-result-cache-pressure-05",
+      "concept": "sf-result-cache",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "An app fetches a large persisted result (over 100 KB) 7 hours after the query ran. What has expired?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/querying-persisted-results",
+      "evidence": "Note that the security token used to access large persisted query results (i.e. greater than 100 KB in size) expires after 6 hours.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The security token; a new one can be retrieved while the result is cached",
+          "correct": true,
+          "explanation": "The token for large results expires after 6 hours; the result itself lasts 24 hours."
+        },
+        {
+          "id": "b",
+          "text": "The result itself",
+          "correct": false,
+          "explanation": "Results stay cached for 24 hours.",
+          "ref": "Result cache"
+        },
+        {
+          "id": "c",
+          "text": "Nothing; tokens never expire",
+          "correct": false,
+          "explanation": "The token expires after 6 hours.",
+          "ref": "Result cache"
+        },
+        {
+          "id": "d",
+          "text": "The user's session",
+          "correct": false,
+          "explanation": "It's the result's token, not the session.",
+          "ref": "Sessions"
+        }
+      ]
+    },
+    {
       "id": "s4-sf-warehouse-metadata-cache-gap-01",
       "concept": "sf-warehouse-metadata-cache",
       "round_type": "architecture_gap",
@@ -2443,6 +2569,132 @@
           "correct": false,
           "explanation": "Values come back as VARIANT until you cast them.",
           "ref": "Casting"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-semi-structured-pressure-03",
+      "concept": "sf-semi-structured",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "src:vehicle is a JSON array. Which path returns the price of its first vehicle?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/querying-semistructured#retrieving-a-single-instance-of-a-repeating-element",
+      "evidence": "Retrieve a specific numbered instance of a child element in a repeating array by adding a numbered predicate (starting from 0) to the array reference.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "src:vehicle[0].price",
+          "correct": true,
+          "explanation": "Array positions start from 0, so [0] is the first vehicle."
+        },
+        {
+          "id": "b",
+          "text": "src:vehicle[1].price",
+          "correct": false,
+          "explanation": "Numbering starts from 0, so [1] is the second vehicle.",
+          "ref": "Array index"
+        },
+        {
+          "id": "c",
+          "text": "src:vehicle.first.price",
+          "correct": false,
+          "explanation": "There's no 'first' element; use a numbered predicate.",
+          "ref": "Array index"
+        },
+        {
+          "id": "d",
+          "text": "src:vehicle(price)",
+          "correct": false,
+          "explanation": "That isn't path syntax.",
+          "ref": "Path notation"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-semi-structured-pressure-04",
+      "concept": "sf-semi-structured",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "A query must return every element of a repeating array as its own row. What does it need?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/querying-semistructured#retrieving-a-single-instance-of-a-repeating-element",
+      "evidence": "Note that to retrieve all instances of a child element in a repeating array, it is necessary to flatten the array.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "FLATTEN on the array",
+          "correct": true,
+          "explanation": "To retrieve all instances in a repeating array, you must flatten it."
+        },
+        {
+          "id": "b",
+          "text": "A numbered predicate like [0]",
+          "correct": false,
+          "explanation": "That returns one element, not all of them.",
+          "ref": "Array index"
+        },
+        {
+          "id": "c",
+          "text": "Casting the array to VARCHAR",
+          "correct": false,
+          "explanation": "That returns one string, not rows.",
+          "ref": "Cast"
+        },
+        {
+          "id": "d",
+          "text": "Bracket notation instead of dot notation",
+          "correct": false,
+          "explanation": "Both return a single path's value.",
+          "ref": "Bracket notation"
+        }
+      ]
+    },
+    {
+      "id": "s4-sf-semi-structured-pressure-05",
+      "concept": "sf-semi-structured",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 4,
+      "stem": "What data type are the values stored inside an ARRAY or an OBJECT?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/semistructured-intro#about-hierarchical-data",
+      "evidence": "An ARRAY or OBJECT holds a value of type VARIANT.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "VARIANT",
+          "correct": true,
+          "explanation": "An ARRAY or OBJECT holds values of type VARIANT."
+        },
+        {
+          "id": "b",
+          "text": "VARCHAR",
+          "correct": false,
+          "explanation": "Values are VARIANT, which can hold strings and more.",
+          "ref": "VARCHAR"
+        },
+        {
+          "id": "c",
+          "text": "Whatever type the first element has",
+          "correct": false,
+          "explanation": "Each value is a VARIANT.",
+          "ref": "ARRAY"
+        },
+        {
+          "id": "d",
+          "text": "JSON text",
+          "correct": false,
+          "explanation": "They're VARIANT values, not text.",
+          "ref": "VARIANT"
         }
       ]
     },

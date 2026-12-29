@@ -522,6 +522,132 @@
       ]
     },
     {
+      "id": "s2-sf-system-defined-roles-pressure-03",
+      "concept": "sf-system-defined-roles",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 2,
+      "stem": "SECURITYADMIN has the MANAGE GRANTS privilege. Can it create a database role with only that?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#system-defined-roles",
+      "evidence": "It does not give the SECURITYADMIN the ability to perform other actions such as creating objects.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No; it also needs the privilege to create the object",
+          "correct": true,
+          "explanation": "MANAGE GRANTS doesn't let SECURITYADMIN create objects; it needs CREATE DATABASE ROLE too."
+        },
+        {
+          "id": "b",
+          "text": "Yes; MANAGE GRANTS covers everything",
+          "correct": false,
+          "explanation": "It covers granting and revoking only.",
+          "ref": "MANAGE GRANTS"
+        },
+        {
+          "id": "c",
+          "text": "Yes, because SECURITYADMIN inherits SYSADMIN",
+          "correct": false,
+          "explanation": "SECURITYADMIN inherits USERADMIN, not SYSADMIN.",
+          "ref": "Role hierarchy"
+        },
+        {
+          "id": "d",
+          "text": "Only ACCOUNTADMIN can ever create database roles",
+          "correct": false,
+          "explanation": "The database owner can too.",
+          "ref": "Database roles"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-system-defined-roles-pressure-04",
+      "concept": "sf-system-defined-roles",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 2,
+      "stem": "How many users does Snowflake recommend assigning the ACCOUNTADMIN role to?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-considerations#control-the-assignment-of-the-accountadmin-role-to-users",
+      "evidence": "Assign this role to at least two users.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "At least two",
+          "correct": true,
+          "explanation": "Assign ACCOUNTADMIN to at least two users, since resetting its password can take up to two business days."
+        },
+        {
+          "id": "b",
+          "text": "Exactly one",
+          "correct": false,
+          "explanation": "A single admin is a lockout risk.",
+          "ref": "ACCOUNTADMIN"
+        },
+        {
+          "id": "c",
+          "text": "Every administrator",
+          "correct": false,
+          "explanation": "Keep it to a small number of trusted users.",
+          "ref": "ACCOUNTADMIN"
+        },
+        {
+          "id": "d",
+          "text": "None; use SYSADMIN instead",
+          "correct": false,
+          "explanation": "Someone must hold it.",
+          "ref": "SYSADMIN"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-system-defined-roles-pressure-05",
+      "concept": "sf-system-defined-roles",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 2,
+      "stem": "Can ACCOUNTADMIN view and manage every object in the account automatically?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-considerations#using-the-accountadmin-role",
+      "evidence": "Note that ACCOUNTADMIN is not a superuser role.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No; it isn't a superuser role",
+          "correct": true,
+          "explanation": "ACCOUNTADMIN only sees objects when it, or a role below it, has the privileges."
+        },
+        {
+          "id": "b",
+          "text": "Yes; it's a superuser",
+          "correct": false,
+          "explanation": "It isn't a superuser role.",
+          "ref": "ACCOUNTADMIN"
+        },
+        {
+          "id": "c",
+          "text": "Yes, but only read-only",
+          "correct": false,
+          "explanation": "Access still comes from privileges.",
+          "ref": "ACCOUNTADMIN"
+        },
+        {
+          "id": "d",
+          "text": "Only objects in its default database",
+          "correct": false,
+          "explanation": "It depends on privileges, not a default database.",
+          "ref": "ACCOUNTADMIN"
+        }
+      ]
+    },
+    {
       "id": "s2-sf-database-secondary-roles-gap-01",
       "concept": "sf-database-secondary-roles",
       "round_type": "architecture_gap",
@@ -2076,6 +2202,132 @@
       ]
     },
     {
+      "id": "s2-sf-object-tagging-pressure-03",
+      "concept": "sf-object-tagging",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 2,
+      "stem": "Can a single tag be assigned to a warehouse and a table at the same time?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/object-tagging/introduction#what-is-a-tag",
+      "evidence": "A single tag can be assigned to different object types at the same time (for example, a warehouse and a table simultaneously).",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes",
+          "correct": true,
+          "explanation": "A single tag can be assigned to different object types at the same time."
+        },
+        {
+          "id": "b",
+          "text": "No, a tag works with one object type",
+          "correct": false,
+          "explanation": "Different object types can share it.",
+          "ref": "Object tagging"
+        },
+        {
+          "id": "c",
+          "text": "Only if they're in the same schema",
+          "correct": false,
+          "explanation": "Warehouses aren't in schemas, and it still works.",
+          "ref": "Object tagging"
+        },
+        {
+          "id": "d",
+          "text": "Only with a multi-value tag",
+          "correct": false,
+          "explanation": "Any tag can be assigned across object types.",
+          "ref": "Multi-value tags"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-object-tagging-pressure-04",
+      "concept": "sf-object-tagging",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 2,
+      "stem": "What kind of object is a tag?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/object-tagging/introduction#what-is-a-tag",
+      "evidence": "A tag is a schema-level object that can be assigned to another Snowflake object.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "A schema-level object you assign to other objects",
+          "correct": true,
+          "explanation": "A tag is a schema-level object that can be assigned to another object."
+        },
+        {
+          "id": "b",
+          "text": "An account-level setting",
+          "correct": false,
+          "explanation": "Tags live in a schema.",
+          "ref": "Account parameters"
+        },
+        {
+          "id": "c",
+          "text": "A column property with no object of its own",
+          "correct": false,
+          "explanation": "A tag is its own schema-level object.",
+          "ref": "Object tagging"
+        },
+        {
+          "id": "d",
+          "text": "A type of masking policy",
+          "correct": false,
+          "explanation": "Tags can be linked to masking policies but aren't policies.",
+          "ref": "Masking policy"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-object-tagging-pressure-05",
+      "concept": "sf-object-tagging",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 2,
+      "stem": "A primary database with tagged tables is replicated. What happens to the tags in the secondary database?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/object-tagging/introduction#highlights",
+      "evidence": "Snowflake replicates tags and their assignments within the primary database to the secondary database.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The tags and their assignments are replicated too",
+          "correct": true,
+          "explanation": "Snowflake replicates tags and their assignments to the secondary database."
+        },
+        {
+          "id": "b",
+          "text": "They're dropped; you re-create them",
+          "correct": false,
+          "explanation": "They're replicated.",
+          "ref": "Replication"
+        },
+        {
+          "id": "c",
+          "text": "Only the tag definitions replicate, not assignments",
+          "correct": false,
+          "explanation": "Assignments replicate too.",
+          "ref": "Replication"
+        },
+        {
+          "id": "d",
+          "text": "Tags block replication",
+          "correct": false,
+          "explanation": "They replicate along with the database.",
+          "ref": "Replication"
+        }
+      ]
+    },
+    {
       "id": "s2-sf-encryption-keys-gap-01",
       "concept": "sf-encryption-keys",
       "round_type": "architecture_gap",
@@ -2333,6 +2585,132 @@
           "correct": false,
           "explanation": "The threshold is 30 days.",
           "ref": "Key rotation"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-encryption-keys-pressure-03",
+      "concept": "sf-encryption-keys",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 2,
+      "stem": "Snowflake rotates a key: the old key is retired and a new one becomes active. What is the retired key used for?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-encryption-manage#encryption-key-rotation",
+      "evidence": "When retired, the key is used solely to decrypt",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only to decrypt data it encrypted earlier",
+          "correct": true,
+          "explanation": "A retired key is used solely to decrypt."
+        },
+        {
+          "id": "b",
+          "text": "To encrypt new data alongside the new key",
+          "correct": false,
+          "explanation": "Only the active key encrypts.",
+          "ref": "Active key"
+        },
+        {
+          "id": "c",
+          "text": "Nothing; it's destroyed right away",
+          "correct": false,
+          "explanation": "It's destroyed later, once no longer needed.",
+          "ref": "Destroyed key"
+        },
+        {
+          "id": "d",
+          "text": "To sign the new key",
+          "correct": false,
+          "explanation": "Its only job is decrypting older data.",
+          "ref": "Key rotation"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-encryption-keys-pressure-04",
+      "concept": "sf-encryption-keys",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 2,
+      "stem": "Periodic rekeying is enabled. When does Snowflake rekey a table's data?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-encryption-manage#periodic-rekeying",
+      "evidence": "If periodic rekeying is enabled, then when the retired encryption key for a table is older than one year, Snowflake automatically creates",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "When the table's retired key is more than a year old",
+          "correct": true,
+          "explanation": "With periodic rekeying, data is rekeyed once its retired key is older than one year."
+        },
+        {
+          "id": "b",
+          "text": "Every 30 days",
+          "correct": false,
+          "explanation": "30 days is the rotation age for active keys.",
+          "ref": "Key rotation"
+        },
+        {
+          "id": "c",
+          "text": "Only when you run ALTER TABLE ... REKEY",
+          "correct": false,
+          "explanation": "Rekeying is automatic once enabled.",
+          "ref": "Periodic rekeying"
+        },
+        {
+          "id": "d",
+          "text": "Whenever a row is updated",
+          "correct": false,
+          "explanation": "It's driven by key age, not DML.",
+          "ref": "Periodic rekeying"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-encryption-keys-pressure-05",
+      "concept": "sf-encryption-keys",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 2,
+      "stem": "A user PUTs files to an internal stage. When are they first encrypted?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-encryption-end-to-end#overview",
+      "evidence": "data files are automatically encrypted by the Snowflake client on the user’s local machine prior to being transmitted to the internal stage",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "On the user's machine, by the Snowflake client, before upload",
+          "correct": true,
+          "explanation": "Files for an internal stage are encrypted by the client on the local machine before they're sent."
+        },
+        {
+          "id": "b",
+          "text": "Only after they're loaded into a table",
+          "correct": false,
+          "explanation": "They're encrypted before upload too.",
+          "ref": "Internal stage"
+        },
+        {
+          "id": "c",
+          "text": "Only if the user turns on client-side encryption",
+          "correct": false,
+          "explanation": "For internal stages it's automatic.",
+          "ref": "Client-side encryption"
+        },
+        {
+          "id": "d",
+          "text": "Never; internal stages are unencrypted",
+          "correct": false,
+          "explanation": "Files are encrypted before and after loading.",
+          "ref": "End-to-end encryption"
         }
       ]
     },
@@ -2854,6 +3232,132 @@
           "correct": false,
           "explanation": "No monitor applies the adjustment.",
           "ref": "Account-level resource monitor"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-resource-monitors-pressure-03",
+      "concept": "sf-resource-monitors",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 2,
+      "stem": "An admin wants a second monitor that watches all warehouses in the account. Is that possible?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/resource-monitors#monitor-type",
+      "evidence": "An account can only have one account monitor.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No; an account can have only one account monitor",
+          "correct": true,
+          "explanation": "An account can only have one account monitor."
+        },
+        {
+          "id": "b",
+          "text": "Yes, up to five",
+          "correct": false,
+          "explanation": "Only one account monitor is allowed.",
+          "ref": "Account monitor"
+        },
+        {
+          "id": "c",
+          "text": "Yes, if they cover different intervals",
+          "correct": false,
+          "explanation": "Still only one account monitor.",
+          "ref": "Account monitor"
+        },
+        {
+          "id": "d",
+          "text": "Yes, with ACCOUNTADMIN",
+          "correct": false,
+          "explanation": "The limit applies to everyone.",
+          "ref": "Account monitor"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-resource-monitors-pressure-04",
+      "concept": "sf-resource-monitors",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 2,
+      "stem": "Warehouse WH1 is assigned to resource monitor A. Can it also be assigned to monitor B?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/resource-monitors#monitor-type",
+      "evidence": "A warehouse monitor can have one or more warehouses assigned to it, but each warehouse can only be assigned to one resource monitor.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "No; each warehouse can be assigned to only one resource monitor",
+          "correct": true,
+          "explanation": "A warehouse can only be assigned to one resource monitor."
+        },
+        {
+          "id": "b",
+          "text": "Yes; the stricter limit applies",
+          "correct": false,
+          "explanation": "A second assignment isn't allowed.",
+          "ref": "Warehouse monitor"
+        },
+        {
+          "id": "c",
+          "text": "Yes; both monitors count its credits",
+          "correct": false,
+          "explanation": "Only one monitor per warehouse.",
+          "ref": "Warehouse monitor"
+        },
+        {
+          "id": "d",
+          "text": "Only if B is an account monitor",
+          "correct": false,
+          "explanation": "Account monitors cover all warehouses anyway; assignment is still one.",
+          "ref": "Account monitor"
+        }
+      ]
+    },
+    {
+      "id": "s2-sf-resource-monitors-pressure-05",
+      "concept": "sf-resource-monitors",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 2,
+      "stem": "A resource monitor is created but never set to monitor the account or any warehouse. What does it track?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/resource-monitors#monitor-type",
+      "evidence": "If this property is not set, the resource monitor doesn’t monitor any credit usage. It simply remains dormant.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing; it stays dormant",
+          "correct": true,
+          "explanation": "Without that property set, the monitor doesn't monitor any credit usage."
+        },
+        {
+          "id": "b",
+          "text": "All warehouses by default",
+          "correct": false,
+          "explanation": "That needs it set as the account monitor.",
+          "ref": "Account monitor"
+        },
+        {
+          "id": "c",
+          "text": "The warehouse of the role that created it",
+          "correct": false,
+          "explanation": "It monitors nothing until assigned.",
+          "ref": "Warehouse monitor"
+        },
+        {
+          "id": "d",
+          "text": "Serverless features",
+          "correct": false,
+          "explanation": "Resource monitors work for warehouses only.",
+          "ref": "Budgets"
         }
       ]
     },

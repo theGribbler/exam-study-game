@@ -2837,6 +2837,132 @@
       ]
     },
     {
+      "id": "s3-sf-streams-pressure-03",
+      "concept": "sf-streams",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 3,
+      "stem": "What happens to a table when the first stream on it is created?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro#offset-storage",
+      "evidence": "When the first stream for a table is created, several hidden columns are added to the source table and begin storing change tracking metadata.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hidden columns are added to store change tracking metadata",
+          "correct": true,
+          "explanation": "Creating the first stream adds hidden change tracking columns to the table."
+        },
+        {
+          "id": "b",
+          "text": "Nothing changes in the table",
+          "correct": false,
+          "explanation": "Hidden columns are added.",
+          "ref": "Change tracking"
+        },
+        {
+          "id": "c",
+          "text": "A full copy of the table is made",
+          "correct": false,
+          "explanation": "Streams store no table data.",
+          "ref": "Streams"
+        },
+        {
+          "id": "d",
+          "text": "The table becomes read-only",
+          "correct": false,
+          "explanation": "DML continues as normal.",
+          "ref": "Streams"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-streams-pressure-04",
+      "concept": "sf-streams",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 3,
+      "stem": "A team wants a stream on a view. What must be in place?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro#offset-storage",
+      "evidence": "Note that for streams on views, change tracking must be enabled explicitly for the view and underlying tables",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Change tracking enabled on the view and its underlying tables",
+          "correct": true,
+          "explanation": "Streams on views need change tracking enabled explicitly on the view and its tables."
+        },
+        {
+          "id": "b",
+          "text": "A materialized view",
+          "correct": false,
+          "explanation": "Streams work on regular views with change tracking.",
+          "ref": "Materialized view"
+        },
+        {
+          "id": "c",
+          "text": "Nothing beyond CREATE STREAM",
+          "correct": false,
+          "explanation": "Change tracking must be enabled explicitly.",
+          "ref": "Change tracking"
+        },
+        {
+          "id": "d",
+          "text": "An append-only stream",
+          "correct": false,
+          "explanation": "Stream type doesn't replace change tracking.",
+          "ref": "Append-only stream"
+        }
+      ]
+    },
+    {
+      "id": "s3-sf-streams-pressure-05",
+      "concept": "sf-streams",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 3,
+      "stem": "Rows are loaded into a table with COPY INTO. Does a standard stream on the table capture them?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/streams-intro",
+      "evidence": "A stream object records data manipulation language (DML) changes made to tables, including inserts (including COPY INTO), updates, and deletes",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes; COPY INTO counts as inserts",
+          "correct": true,
+          "explanation": "Streams record inserts, including COPY INTO."
+        },
+        {
+          "id": "b",
+          "text": "No; streams only see INSERT statements",
+          "correct": false,
+          "explanation": "COPY INTO is included.",
+          "ref": "COPY INTO"
+        },
+        {
+          "id": "c",
+          "text": "Only with Snowpipe",
+          "correct": false,
+          "explanation": "Bulk COPY INTO is captured too.",
+          "ref": "Snowpipe"
+        },
+        {
+          "id": "d",
+          "text": "Only if the stream is append-only",
+          "correct": false,
+          "explanation": "Standard streams capture it as well.",
+          "ref": "Append-only stream"
+        }
+      ]
+    },
+    {
       "id": "s3-sf-tasks-gap-01",
       "concept": "sf-tasks",
       "round_type": "architecture_gap",

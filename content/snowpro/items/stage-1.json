@@ -1365,6 +1365,132 @@
       ]
     },
     {
+      "id": "s1-sf-object-hierarchy-pressure-03",
+      "concept": "sf-object-hierarchy",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 1,
+      "stem": "In a regular (not managed access) schema, who can grant other roles privileges on a table?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#securable-objects",
+      "evidence": "In a regular schema, the owner role has all privileges on the object by default, including the ability to grant or revoke privileges on the object to other roles.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "The role that owns the table",
+          "correct": true,
+          "explanation": "In a regular schema, the owner role can grant and revoke privileges on its object."
+        },
+        {
+          "id": "b",
+          "text": "Only the schema owner",
+          "correct": false,
+          "explanation": "That's the managed access rule.",
+          "ref": "Managed access schema"
+        },
+        {
+          "id": "c",
+          "text": "Only ACCOUNTADMIN",
+          "correct": false,
+          "explanation": "The object's owner can grant too.",
+          "ref": "ACCOUNTADMIN"
+        },
+        {
+          "id": "d",
+          "text": "Any role with SELECT on the table",
+          "correct": false,
+          "explanation": "Using an object doesn't let you grant it.",
+          "ref": "SELECT privilege"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-object-hierarchy-pressure-04",
+      "concept": "sf-object-hierarchy",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 1,
+      "stem": "How many roles own a given securable object at one time?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#securable-objects",
+      "evidence": "Each securable object is owned by a single role",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "One",
+          "correct": true,
+          "explanation": "Each securable object is owned by a single role."
+        },
+        {
+          "id": "b",
+          "text": "One per database it's used in",
+          "correct": false,
+          "explanation": "Ownership belongs to a single role.",
+          "ref": "OWNERSHIP privilege"
+        },
+        {
+          "id": "c",
+          "text": "Any number of roles can share it",
+          "correct": false,
+          "explanation": "There's exactly one owner role.",
+          "ref": "OWNERSHIP privilege"
+        },
+        {
+          "id": "d",
+          "text": "None; Snowflake owns every object",
+          "correct": false,
+          "explanation": "A role owns each object.",
+          "ref": "Discretionary access control"
+        }
+      ]
+    },
+    {
+      "id": "s1-sf-object-hierarchy-pressure-05",
+      "concept": "sf-object-hierarchy",
+      "round_type": "pressure",
+      "level": 2,
+      "domain": 1,
+      "stem": "A role has no grant on a table. What happens when it tries to query it?",
+      "source_url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview#access-control-framework",
+      "evidence": "Unless allowed by a grant, access is denied.",
+      "verified_on": "2026-12-29",
+      "pool": "session",
+      "response": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Access is denied",
+          "correct": true,
+          "explanation": "Unless allowed by a grant, access is denied."
+        },
+        {
+          "id": "b",
+          "text": "It can read but not change the table",
+          "correct": false,
+          "explanation": "There's no default read access.",
+          "ref": "Securable object"
+        },
+        {
+          "id": "c",
+          "text": "It can read it if it's in the same database",
+          "correct": false,
+          "explanation": "Location doesn't grant access.",
+          "ref": "Securable object"
+        },
+        {
+          "id": "d",
+          "text": "It's allowed until someone revokes it",
+          "correct": false,
+          "explanation": "Access starts denied.",
+          "ref": "Role-based access control"
+        }
+      ]
+    },
+    {
       "id": "s1-sf-parameters-gap-01",
       "concept": "sf-parameters",
       "round_type": "architecture_gap",
