@@ -1225,13 +1225,13 @@
       "round_type": "distractor_strike",
       "level": 3,
       "domain": 3,
-      "stem": "Security wants another layer in front of Ridgeline's REST API. Requests that contain SQL injection patterns must be stopped before any Lambda authorizer runs, and a new rule must first run against live traffic for a week without affecting any request. What should you do?",
+      "stem": "Security wants another layer in front of Ridgeline's REST API. Requests that contain SQL injection patterns must be stopped before any Lambda authorizer runs. Before the new rule blocks anything, it must run against live traffic for a week so the team can see what it would catch. What should you do?",
       "options": [
         {
           "id": "a",
-          "text": "Associate an AWS WAF web ACL with the API stage and set the new rule's action to Count during the trial",
+          "text": "Associate an AWS WAF web ACL with the API stage, add a SQL injection rule, and set the rule's action to Count for the trial week before switching it to Block",
           "correct": true,
-          "explanation": "AWS WAF rules are evaluated before other access controls such as Lambda authorizers. Count records matches without allowing or blocking, so the rule can be tested before it is switched to Block."
+          "explanation": "The SQL injection rule is what detects the attack, and AWS WAF evaluates it before Lambda authorizers. Count is only for the trial: it records which requests the rule matches without allowing or blocking them. After the week, switching the action to Block stops those requests."
         },
         {
           "id": "b",
@@ -1262,11 +1262,15 @@
       "evidence": "Count – AWS WAF counts the request but does not determine whether to allow it or block it.",
       "extra_sources": [
         {
+          "url": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-sqli-match.html",
+          "evidence": "An SQL injection rule statement inspects for malicious SQL code."
+        },
+        {
           "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-control-access-aws-waf.html",
           "evidence": "When AWS WAF is enabled on an API, AWS WAF rules are evaluated before other access control features, such as resource policies, IAM policies, Lambda authorizers, and Amazon Cognito authorizers."
         }
       ],
-      "verified_on": "2026-12-01"
+      "verified_on": "2027-01-01"
     },
     {
       "id": "s4-apigw-response-filtering-duel-01",

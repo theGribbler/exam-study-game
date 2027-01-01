@@ -526,13 +526,13 @@
       "round_type": "distractor_strike",
       "level": 3,
       "domain": 1,
-      "stem": "Ridgeline rebuilds each conversation from DynamoDB before calling Converse. A customer uploaded a photo of a torn tent earlier in the chat. When the history is replayed, the code places the image block inside an assistant-role message, and Converse rejects the request. The fix must keep the photo in context and keep the shared Converse format. What should the engineer do?",
+      "stem": "Ridgeline's chat assistant sends the whole conversation to Converse as a list of messages. A customer uploaded a photo of a torn tent, but the code puts that image block in an assistant-role message, and Converse rejects the request. The fix must keep the photo in the conversation and keep the shared Converse format. What should the engineer do?",
       "options": [
         {
           "id": "a",
-          "text": "Replay the image block in the user-role message where the customer originally sent it",
+          "text": "Put the image block in a user-role message",
           "correct": true,
-          "explanation": "Images and documents can only be included in messages whose role is user. Putting the photo back in the user turn keeps it in context and makes the request valid."
+          "explanation": "Converse allows images and documents only in messages whose role is user. Moving the photo into a user message keeps it in the conversation and makes the request valid."
         },
         {
           "id": "b",
@@ -561,7 +561,7 @@
       ],
       "source_url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Message.html",
       "evidence": "You can only include images and documents if the role is user.",
-      "verified_on": "2026-12-01"
+      "verified_on": "2027-01-01"
     },
     {
       "id": "s2-converse-conversation-formatting-pressure-03",
@@ -3842,7 +3842,7 @@
       ],
       "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/create-multi-agent-collaboration.html",
       "evidence": "Specify SUPERVISOR if you want the supervisor agent to coordinate responses from collaborator agents and output the response. Specify SUPERVISOR_ROUTER if you want supervisor agent to route information to the appropriate collaborator agent to send the final response.",
-      "verified_on": "2026-12-29"
+      "verified_on": "2027-01-01"
     },
     {
       "id": "s2-bedrock-multi-agent-collaboration-pressure-01",

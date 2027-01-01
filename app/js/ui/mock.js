@@ -14,7 +14,7 @@ import {
   domainPasses,
   composeLongerSet,
 } from "../engine/readiness.js";
-import { recordItemAnswer } from "../engine/record.js";
+import { recordItemAnswer, recordCompletedSession } from "../engine/record.js";
 import { scoreAnswer } from "../engine/scoring.js";
 import { flagItem } from "../engine/flags.js";
 import { unlockedThrough } from "../engine/stages.js";
@@ -171,21 +171,29 @@ function startLongerSet(ctx) {
   };
 
   const finish = () => {
+    // Each answer already updated its concept; this adds the set to the per-day counts.
+    const saved = queueSave(ctx.store, (p) =>
+      recordCompletedSession(p, { items: set.length, correct: correctCount }, new Date()),
+    );
     const home = h("button", { type: "button", class: "primary", onclick: () => ctx.goHome("Pressure set saved.") }, "Back home");
+    const longer = h("button", { type: "button", onclick: () => showLonger(ctx) }, "Longer");
+    const buttons = [home, longer];
+    buttons.forEach((b) => (b.disabled = true));
     setScreen(
       h("section", { class: "panel done" },
         h("h2", {}, "Pressure set complete"),
         h("p", { class: "lead" }, `${correctCount} of ${set.length} correct.`),
         h("p", {}, "Anything you missed comes back as a repair next session."),
-        h("div", { class: "actions" },
-          home,
-          h("button", { type: "button", onclick: () => showLonger(ctx) }, "Longer")),
+        h("div", { class: "actions" }, ...buttons),
       ),
     );
     setKeys((event) => {
-      if (event.key === "Enter") ctx.goHome("Pressure set saved.");
+      if (event.key === "Enter" && !home.disabled) ctx.goHome("Pressure set saved.");
     });
-    home.focus();
+    saved.then(() => {
+      buttons.forEach((b) => (b.disabled = false));
+      home.focus();
+    });
   };
 
   if (set.length === 0) return showLonger(ctx);
